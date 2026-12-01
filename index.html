@@ -28,323 +28,295 @@
 
 *{box-sizing:border-box}
 
-html{scroll-behavior:smooth}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
 
 body{
 
-margin:0;background:
+background:radial-gradient(ellipse at 15% -10%,#29204b66,transparent 45%),
 
-radial-gradient(ellipse at 15% -10%,#29204b66,transparent 45%),
-
-radial-gradient(ellipse at 100% 40%,#102b4560,transparent 40%),
-
-var(--bg);
+radial-gradient(ellipse at 100% 40%,#102b4560,transparent 40%),var(--bg);
 
 color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
 
-padding-bottom:110px;min-height:100vh;
+display:flex;flex-direction:column;
+
+padding-bottom:env(safe-area-inset-bottom);
 
 }
 
-button,input{font:inherit}
+button,input,select{font:inherit}
 
-button{transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+button{cursor:pointer;transition:transform .18s,background .18s,border-color .18s}
 
 button:active{transform:scale(.97)}
 
 header{
 
-padding:25px 22px 17px;display:flex;justify-content:space-between;
+flex:none;padding:13px 19px 10px;display:flex;justify-content:space-between;
 
-align-items:center;max-width:590px;margin:auto;
+align-items:center;max-width:650px;width:100%;margin:auto;
 
 }
 
-.brand{display:flex;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}
 
 .logo-mark{
 
-width:45px;height:45px;border-radius:15px;display:grid;place-items:center;
+width:39px;height:39px;border-radius:13px;display:grid;place-items:center;
 
 background:linear-gradient(145deg,#34265d,#172a48);
 
 border:1px solid #8c76d94d;box-shadow:0 5px 25px #7655d52c;
 
-position:relative;overflow:hidden;
-
 }
 
-.logo-mark:after{
+.logo-mark svg{width:27px;height:27px}
 
-content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,#ffffff20 50%,transparent 60%);
-
-transform:translateX(-100%);animation:shimmer 5s infinite;
-
-}
-
-.logo-mark svg{width:30px;height:30px;position:relative;z-index:1}
-
-.logo{font-size:25px;font-weight:850;letter-spacing:-1.2px}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1.2px}
 
 .logo span{background:linear-gradient(100deg,#c3a6ff,#76c7ff);background-clip:text;color:transparent}
 
-.sub{font-size:9px;color:var(--muted);letter-spacing:2.1px;margin-top:5px;font-weight:700}
+.sub{font-size:9px;color:var(--muted);letter-spacing:1.8px;margin-top:3px;font-weight:750}
 
-#saved{
+#saved{font-size:10px;color:#a9e9c0;background:#18312680;border:1px solid #2b66454d;padding:6px 9px;border-radius:30px}
 
-font-size:11px;color:#a9e9c0;background:#18312680;border:1px solid #2b66454d;
+main{
 
-padding:7px 10px;border-radius:30px;
+flex:1;min-height:0;width:100%;max-width:650px;margin:auto;padding:0 17px 8px;
 
 }
 
-main{max-width:540px;margin:auto;padding:12px 22px}
+.section{display:none;height:100%;min-height:0;flex-direction:column;animation:pageIn .25s ease}
 
-.section{display:none;animation:pageIn .45s cubic-bezier(.2,.8,.2,1)}
+.section.active{display:flex}
 
-.section.active{display:block}
+@keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
-@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+h1{font-size:clamp(23px,6vw,29px);letter-spacing:-1.2px;margin:5px 0 3px;font-weight:830}
 
-@keyframes shimmer{to{transform:translateX(100%)}}
+h2{letter-spacing:-.6px}
 
-@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
-
-@keyframes float{50%{transform:translateY(-7px)}}
-
-@keyframes glow{50%{box-shadow:0 20px 70px #7954e65c,0 0 30px #4f9bff20}}
-
-@keyframes equalize{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
-
-@keyframes spin{to{transform:rotate(360deg)}}
-
-h1{font-size:32px;letter-spacing:-1.5px;margin:14px 0 8px;font-weight:820}
-
-h2{letter-spacing:-.7px}
-
-h3{margin-top:30px;font-size:17px;letter-spacing:-.3px}
+h3{font-size:14px;margin:14px 0 8px}
 
 .muted{color:var(--muted)}
 
-.intro{font-size:14px;line-height:1.6}
+.intro{font-size:12px;line-height:1.4;margin:0}
 
-.hero-line{width:44px;height:3px;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--blue));margin:17px 0}
+.hero-line{width:36px;height:3px;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--blue));margin:9px 0}
+
+.discover-content{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:8px;scrollbar-width:thin}
 
 .art{
 
-width:min(76vw,320px);aspect-ratio:1;margin:27px auto 25px;
+width:min(39vw,175px);aspect-ratio:1;margin:8px auto 9px;
 
-border-radius:27px;overflow:hidden;position:relative;
+border-radius:21px;overflow:hidden;position:relative;
 
 background:linear-gradient(145deg,#30234f,#131b31 60%,#263c5c);
 
-display:grid;place-items:center;
+display:grid;place-items:center;box-shadow:0 12px 38px #0009,0 0 25px #8059e52b;
 
-box-shadow:0 20px 65px #0009,0 0 35px #8059e52b;
-
-border:1px solid #ffffff16;animation:glow 5s ease-in-out infinite;
+border:1px solid #ffffff16;flex:none;
 
 }
 
-.art:before{
+.art:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff16,transparent 40%,#8e7aff18)}
 
-content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+.art img{width:100%;height:100%;object-fit:cover}
 
-background:linear-gradient(135deg,#ffffff16,transparent 35%,transparent 70%,#8e7aff18);
-
-}
-
-.art img{width:100%;height:100%;object-fit:cover;animation:artIn .6s ease}
-
-@keyframes artIn{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
-
-.art.empty:after{content:"♪";font-size:110px;color:#c3a9fa;animation:float 3s ease-in-out infinite;text-shadow:0 0 35px #b28aff88}
+.art.empty:before{content:"♪";font-size:75px;color:#c3a9fa;text-shadow:0 0 30px #b28aff88}
 
 .song{text-align:center}
 
-.song h2{font-size:26px;margin:9px 0 5px;font-weight:800}
+.song .sub{font-size:8px}
 
-.song p{color:var(--muted);margin:0;font-size:14px}
+.song h2{font-size:clamp(18px,5vw,23px);margin:4px 0 3px;font-weight:800;line-height:1.15}
 
-.album{font-size:11px;color:var(--muted);margin-top:8px}
+.song p{color:var(--muted);margin:0;font-size:12px}
+
+.album{font-size:10px;color:var(--muted);margin-top:4px}
 
 .why{
 
-margin:20px 0 0;padding:16px;background:linear-gradient(135deg,#1b1c30,#151827);
+margin:9px 0 0;padding:9px 12px;background:linear-gradient(135deg,#1b1c30,#151827);
 
-border:1px solid #9d83ff35;border-radius:17px;text-align:left;
-
-box-shadow:0 8px 25px #0002;
+border:1px solid #9d83ff35;border-radius:13px;text-align:left;
 
 }
 
-.why-label{font-size:9px;letter-spacing:1.8px;color:#c0a7ff;font-weight:850}
+.why-label{font-size:8px;letter-spacing:1.6px;color:#c0a7ff;font-weight:850}
 
-.why p{font-size:12px;line-height:1.65;color:#c8c9dc;margin:9px 0 0}
+.why p{font-size:10px;line-height:1.45;color:#c8c9dc;margin:5px 0 0}
 
-.rating-title{text-align:center;font-size:17px;font-weight:750;margin-top:30px}
+.rating-area{margin:11px 0 0;padding:10px 12px;background:#151827b8;border:1px solid #ffffff10;border-radius:15px}
 
-.ratings{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:15px}
+.rating-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 
-.ratings button{
+.rating-title{font-size:12px;font-weight:750}
 
-background:#171a29;border:1px solid #30344a;color:var(--text);
+.rating-value{font-size:17px;font-weight:850;color:#c4a9ff;min-width:43px;text-align:right}
 
-padding:12px 0;border-radius:10px;font-size:12px;font-weight:650;
+input[type=range]{
 
-}
+width:100%;height:23px;margin:6px 0 0;accent-color:#b69aff;
 
-.ratings button.selected{
-
-background:linear-gradient(140deg,#c0a4ff,#79bdff);color:#111321;
-
-border-color:transparent;box-shadow:0 0 18px #a78bfa55;
+cursor:pointer;display:block;
 
 }
 
-.rate-label{text-align:center;color:var(--muted);margin-top:13px;font-size:12px}
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:9px;margin-top:-2px}
 
 .primary,.secondary,.spotify-button{
 
-width:100%;border-radius:14px;padding:16px;font-size:14px;font-weight:750;cursor:pointer;
+width:100%;border-radius:12px;padding:12px;font-size:12px;font-weight:750;cursor:pointer;
 
 }
 
-.primary{
-
-background:linear-gradient(105deg,#b69aff,#80bfff);color:#111321;border:0;
-
-margin-top:18px;box-shadow:0 7px 22px #9674ed35;
-
-}
+.primary{background:linear-gradient(105deg,#b69aff,#80bfff);color:#111321;border:0;margin-top:8px;box-shadow:0 7px 22px #9674ed35}
 
 .primary:disabled{opacity:.4;box-shadow:none}
 
-.secondary{
+.secondary{background:linear-gradient(140deg,#1c2032,#171a29);color:var(--text);border:1px solid #353950;margin-top:7px}
 
-background:linear-gradient(140deg,#1c2032,#171a29);color:var(--text);
+.spotify-button{background:var(--spotify);color:#071b0d;border:0;margin-top:9px}
 
-border:1px solid #353950;margin-top:10px;
+button:disabled{opacity:.45;cursor:default}
 
-}
+.status{text-align:center;color:#bca5ff;font-size:10px;line-height:1.4;min-height:14px;margin-top:5px}
 
-.secondary:active{border-color:var(--accent)}
+.discover-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
 
-.spotify-button{background:var(--spotify);color:#071b0d;border:0;margin-top:12px}
+.discover-actions button{margin-top:5px}
 
-button:disabled{opacity:.5}
+details.search-panel{margin-top:9px;border:1px solid #ffffff12;border-radius:13px;background:#15182788}
 
-.search{
+details.search-panel summary{padding:10px 12px;font-size:11px;font-weight:700;color:#c7b5ff;cursor:pointer;list-style:none}
 
-width:100%;padding:16px;border:1px solid #343950;border-radius:14px;
+details.search-panel summary:after{content:"＋";float:right}
 
-background:#151827;color:var(--text);font-size:15px;margin-top:20px;outline:none;
+details.search-panel[open] summary:after{content:"−"}
 
-transition:border-color .2s,box-shadow .2s;
+.search{width:100%;padding:12px;border:1px solid #343950;border-radius:11px;background:#151827;color:var(--text);font-size:13px;outline:none}
 
-}
+.search:focus{border-color:var(--accent)}
 
-.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}
+.search-inner{padding:0 10px 10px}
 
-.result{
+.result{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 
-display:flex;align-items:center;gap:13px;padding:13px 0;
+.result img{width:43px;height:43px;border-radius:8px;object-fit:cover;background:var(--panel)}
 
-border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;
+.result strong{font-size:11px;display:block}
 
-}
+.result small{color:var(--muted);display:block;margin-top:3px;font-size:9px}
 
-.result:active{background:#ffffff08}
+.section-head{flex:none}
 
-.result img{width:59px;height:59px;border-radius:11px;object-fit:cover;background:var(--panel)}
+.scroll-area{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 12px;scrollbar-width:thin}
 
-.result strong{font-size:13px;display:block}
-
-.result small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+.section-description{font-size:11px;margin:0;color:var(--muted)}
 
 .history{
 
-padding:15px 13px;margin:8px 0;background:#151827a8;border:1px solid #ffffff0a;
+padding:10px 11px;margin:6px 0;background:#151827a8;border:1px solid #ffffff0a;
 
-border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;
-
-}
-
-.history strong{display:block;font-size:13px}
-
-.history small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
-
-.score{color:#c2a6ff;font-weight:800}
-
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-
-.stat{
-
-background:linear-gradient(145deg,#1a1d2e,#141725);
-
-border:1px solid #ffffff10;padding:18px;border-radius:17px;
-
-box-shadow:0 8px 25px #0002;
+border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;
 
 }
 
-.stat strong{display:block;font-size:29px;margin-top:10px;letter-spacing:-1px}
+.history strong{display:block;font-size:11px;line-height:1.3}
 
-.tag{
+.history small{color:var(--muted);display:block;margin-top:4px;font-size:9px}
 
-display:inline-block;padding:9px 13px;background:#28213e;border:1px solid #a78bfa25;
+.score{color:#c2a6ff;font-weight:800;font-size:12px;white-space:nowrap}
 
-border-radius:30px;margin:5px 4px 5px 0;color:#d0bcff;font-size:11px;
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
 
-}
+.stat{background:linear-gradient(145deg,#1a1d2e,#141725);border:1px solid #ffffff10;padding:13px;border-radius:14px}
 
-.empty{text-align:center;padding:30px 15px;color:var(--muted);line-height:1.6}
+.stat strong.stat-number{display:block;font-size:25px;margin-top:4px;letter-spacing:-1px}
 
-.status{text-align:center;color:#bca5ff;font-size:12px;line-height:1.5;min-height:22px;margin-top:12px}
+.stat-label{font-size:10px;color:var(--muted)}
+
+.tag{display:inline-block;padding:7px 10px;background:#28213e;border:1px solid #a78bfa25;border-radius:30px;margin:3px;color:#d0bcff;font-size:10px}
+
+.empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:12px;line-height:1.5}
+
+.setting-card{margin-top:9px}
+
+.setting-card p{line-height:1.4;font-size:11px;margin:6px 0}
+
+.setting-card strong{font-size:13px}
+
+.file-input{width:100%;margin-top:10px;color:var(--muted);font-size:11px}
+
+.connection-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:7px}
+
+.connection-dot.on{background:var(--spotify);box-shadow:0 0 10px #1ed76088}
+
+.progress{height:6px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:9px}
+
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#1ed760,#8bffc0);transition:width .2s}
+
+.profile-controls{display:flex;gap:7px;align-items:center;margin-top:9px}
+
+.profile-select{min-width:0;flex:1;padding:11px;border:1px solid #343950;border-radius:11px;background:#151827;color:var(--text);font-size:12px}
+
+.small-button{padding:10px 12px;border-radius:11px;border:1px solid #45405f;background:#28213e;color:#d7caff;font-size:11px;font-weight:700}
 
 nav{
 
-position:fixed;z-index:10;bottom:0;left:0;right:0;
-
-background:#101321eF;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+flex:none;z-index:10;background:#101321ef;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
 
 border-top:1px solid #ffffff13;display:flex;justify-content:space-around;
 
-padding:11px 3px max(15px,env(safe-area-inset-bottom));
-
-box-shadow:0 -10px 35px #0003;
+padding:8px 3px max(10px,env(safe-area-inset-bottom));box-shadow:0 -10px 35px #0003;
 
 }
 
-nav button{
+nav button{background:none;border:0;color:#777f9b;font-size:9px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:50px;font-weight:650;padding:2px 5px}
 
-background:none;border:0;color:#777f9b;font-size:10px;display:flex;
-
-flex-direction:column;gap:5px;align-items:center;min-width:52px;
-
-font-weight:650;padding:2px 5px;
-
-}
-
-nav button b{font-size:21px;font-weight:400;line-height:22px}
+nav button b{font-size:20px;font-weight:400;line-height:21px}
 
 nav button.active{color:#c4a9ff}
 
 nav button.active b{text-shadow:0 0 15px #a78bfa}
 
-.setting-card{margin-top:15px}
+@media(min-height:850px){
 
-.setting-card p{line-height:1.5;font-size:13px}
+.art{width:min(42vw,195px);margin:12px auto}
 
-.file-input{width:100%;margin-top:15px;color:var(--muted)}
+.why{margin-top:12px;padding:11px 13px}
 
-.connection-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#777;margin-right:7px}
+.rating-area{margin-top:14px;padding:12px}
 
-.connection-dot.on{background:var(--spotify);box-shadow:0 0 10px #1ed76088}
+}
 
-.progress{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
+@media(max-height:700px){
 
-.progress div{height:100%;width:0;background:linear-gradient(90deg,#1ed760,#8bffc0);transition:width .2s}
+header{padding-top:7px;padding-bottom:5px}
+
+.logo-mark{width:34px;height:34px}
+
+.logo{font-size:20px}
+
+main{padding-left:13px;padding-right:13px}
+
+h1{font-size:22px;margin-top:2px}
+
+.hero-line{margin:6px 0}
+
+.art{width:min(31vw,125px);margin:5px auto}
+
+.why{margin-top:6px;padding:7px 9px}
+
+.why p{font-size:9px}
+
+.rating-area{margin-top:7px;padding:7px 10px}
+
+.primary,.secondary{padding:9px}
+
+}
 
 @media(prefers-reduced-motion:reduce){
 
@@ -392,11 +364,17 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <section id="discover" class="section active">
 
+<div class="section-head">
+
 <h1>Find your next favorite.</h1>
 
 <p class="muted intro">A new song, chosen for your taste.</p>
 
 <div class="hero-line"></div>
+
+</div>
+
+<div class="discover-content">
 
 <div class="art empty" id="art"></div>
 
@@ -420,19 +398,39 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 </div>
 
+<div class="rating-area">
+
+<div class="rating-top">
+
 <div class="rating-title">How much do you like it?</div>
 
-<div class="ratings" id="ratings"></div>
+<div class="rating-value" id="rateValue">— / 10</div>
 
-<div class="rate-label" id="rateLabel">Choose a rating from 1 to 10</div>
+</div>
+
+<input id="ratingSlider" type="range" min="1" max="10" step="1" value="5">
+
+<div class="range-labels"><span>Not for me</span><span>Love it</span></div>
 
 <button class="primary" id="rateButton" disabled>Rate this song</button>
 
+</div>
+
 <div class="status" id="message"></div>
 
-<button class="secondary" id="anotherButton">Find another song →</button>
+<div class="discover-actions">
 
-<h3>Search Spotify</h3>
+<button class="secondary" id="anotherButton">Find another →</button>
+
+<button class="secondary" id="openSpotifySearch">Search Spotify</button>
+
+</div>
+
+<details class="search-panel" id="searchPanel">
+
+<summary>Search Spotify for a song or artist</summary>
+
+<div class="search-inner">
 
 <input class="search" id="query" placeholder="Try an artist, song or genre">
 
@@ -440,43 +438,63 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <div id="results"></div>
 
+</div>
+
+</details>
+
+</div>
+
 </section>
 
 <section id="library" class="section">
 
+<div class="section-head">
+
 <h1>Your library.</h1>
 
-<p class="muted">Every song you've rated.</p>
+<p class="section-description">Every song you've rated.</p>
 
 <div class="hero-line"></div>
 
-<div id="history"></div>
+</div>
+
+<div class="scroll-area" id="history"></div>
 
 </section>
 
 <section id="favorites" class="section">
 
+<div class="section-head">
+
 <h1>Your favorites.</h1>
 
-<p class="muted">Songs rated 8 or higher.</p>
+<p class="section-description">Songs rated 8 or higher.</p>
 
 <div class="hero-line"></div>
 
-<div id="favs"></div>
+</div>
+
+<div class="scroll-area" id="favs"></div>
 
 </section>
 
 <section id="insights" class="section">
 
+<div class="section-head">
+
 <h1>Your music taste.</h1>
 
-<p class="muted">Your taste profile grows with every rating.</p>
+<p class="section-description">Your taste profile grows with every rating.</p>
+
+</div>
+
+<div class="scroll-area">
 
 <div class="stats">
 
-<div class="stat"><span class="muted">Songs rated</span><strong id="total">0</strong></div>
+<div class="stat"><span class="stat-label">Songs rated</span><strong class="stat-number" id="total">0</strong></div>
 
-<div class="stat"><span class="muted">Average rating</span><strong id="average">—</strong></div>
+<div class="stat"><span class="stat-label">Average rating</span><strong class="stat-number" id="average">—</strong></div>
 
 </div>
 
@@ -492,15 +510,41 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <div id="profile" class="muted"></div>
 
+</div>
+
 </section>
 
 <section id="settings" class="section">
 
+<div class="section-head">
+
 <h1>Settings.</h1>
 
-<p class="muted">Your Spotify connection and TuneTrail data.</p>
+<p class="section-description">Your profiles, Spotify connection and TuneTrail data.</p>
 
 <div class="hero-line"></div>
+
+</div>
+
+<div class="scroll-area">
+
+<div class="stat setting-card">
+
+<strong>Your profiles</strong>
+
+<p class="muted">Each profile has its own Spotify account, ratings, imports and recommendations.</p>
+
+<div class="profile-controls">
+
+<select class="profile-select" id="profileSelect" aria-label="Choose profile"></select>
+
+<button class="small-button" id="addProfileButton">＋ Add</button>
+
+</div>
+
+<p class="muted" id="profileMessage">Your data stays separate between profiles.</p>
+
+</div>
 
 <div class="stat setting-card">
 
@@ -524,7 +568,7 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <div class="progress"><div id="importProgress"></div></div>
 
-<p class="muted" id="importStatus" style="font-size:12px"></p>
+<p class="muted" id="importStatus"></p>
 
 </div>
 
@@ -532,9 +576,9 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <strong>Automatic saving</strong>
 
-<p class="muted">TuneTrail saves your ratings and imported Spotify songs on this device.</p>
+<p class="muted">Your current profile saves automatically on this device.</p>
 
-<button class="secondary" id="exportButton">Export my backup</button>
+<button class="secondary" id="exportButton">Export this profile's backup</button>
 
 </div>
 
@@ -542,7 +586,7 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <strong>Restore backup</strong>
 
-<p class="muted">Restore a previously exported TuneTrail JSON file.</p>
+<p class="muted">Restore a TuneTrail JSON backup into the currently selected profile.</p>
 
 <input class="file-input" type="file" id="importFile" accept=".json,application/json">
 
@@ -554,7 +598,9 @@ nav button.active b{text-shadow:0 0 15px #a78bfa}
 
 <p class="muted">Your personal music discovery journey.</p>
 
-<p class="muted">Version 3.4 · Visual Edition</p>
+<p class="muted">Version 4.0 · Multi-Profile Edition</p>
+
+</div>
 
 </div>
 
@@ -596,6 +642,12 @@ const VERIFIER_KEY="tunetrail-spotify-verifier";
 
 const STATE_KEY="tunetrail-spotify-state";
 
+const PROFILES_KEY="tunetrail-profiles-v1";
+
+const ACTIVE_PROFILE_KEY="tunetrail-active-profile-v1";
+
+const AUTH_PROFILE_KEY="tunetrail-auth-profile-v1";
+
 const STYLE_POOL=[
 
 "synthpop","new wave","electropop","dance pop","indie pop",
@@ -610,13 +662,15 @@ const STYLE_POOL=[
 
 ];
 
-function loadData(){
+function emptyData(){
 
-try{
+return{ratings:[],seen:[],spotifyLiked:[],recommendationMeta:{}};
 
-const saved=JSON.parse(localStorage.getItem(KEY));
+}
 
-if(saved&&Array.isArray(saved.ratings)){
+function cleanData(saved){
+
+if(!saved||!Array.isArray(saved.ratings))return emptyData();
 
 return{
 
@@ -634,13 +688,55 @@ recommendationMeta:saved.recommendationMeta&&typeof saved.recommendationMeta==="
 
 }
 
-}catch(e){console.error(e)}
+function loadProfiles(){
 
-return{ratings:[],seen:[],spotifyLiked:[],recommendationMeta:{}};
+try{
+
+const stored=JSON.parse(localStorage.getItem(PROFILES_KEY)||"null");
+
+if(Array.isArray(stored)&&stored.length){
+
+return stored.map(p=>({
+
+id:String(p.id||"profile-"+Date.now()),
+
+name:String(p.name||"Profile"),
+
+data:cleanData(p.data),
+
+token:p.token&&typeof p.token==="object"?p.token:null
+
+}));
 
 }
 
-let data=loadData();
+}catch(e){console.warn("Profile storage could not be read",e)}
+
+let oldData=emptyData();
+
+let oldToken=null;
+
+try{oldData=cleanData(JSON.parse(localStorage.getItem(KEY)||"null"))}catch(e){}
+
+try{oldToken=JSON.parse(localStorage.getItem(TOKEN_KEY)||"null")}catch(e){}
+
+return[{id:"you",name:"My Profile",data:oldData,token:oldToken}];
+
+}
+
+let profiles=loadProfiles();
+
+let activeProfileId=localStorage.getItem(ACTIVE_PROFILE_KEY)||profiles[0].id;
+
+if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id;
+
+function activeProfile(){
+
+return profiles.find(p=>p.id===activeProfileId)||profiles[0];
+
+}
+
+let data=activeProfile().data;
 
 let current=null;
 
@@ -648,21 +744,141 @@ let selected=0;
 
 let requestNumber=0;
 
+function persistProfiles(){
+
+try{
+
+localStorage.setItem(PROFILES_KEY,JSON.stringify(profiles));
+
+localStorage.setItem(ACTIVE_PROFILE_KEY,activeProfileId);
+
+}catch(e){console.error("Could not save profiles",e);document.getElementById("saved").textContent="Save error"}
+
+}
+
 function save(){
+
+activeProfile().data=data;
+
+persistProfiles();
+
+/* Keep the original v3.4 storage keys current for the original profile. */
+
+if(activeProfileId==="you"){
 
 try{
 
 localStorage.setItem(KEY,JSON.stringify(data));
 
-document.getElementById("saved").textContent="● Saved";
+if(activeProfile().token)localStorage.setItem(TOKEN_KEY,JSON.stringify(activeProfile().token));
 
-}catch(e){
+else localStorage.removeItem(TOKEN_KEY);
 
-document.getElementById("saved").textContent="Save error";
-
-console.error(e);
+}catch(e){}
 
 }
+
+document.getElementById("saved").textContent="● Saved";
+
+}
+
+function saveProfileToken(token){
+
+activeProfile().token=token;
+
+persistProfiles();
+
+if(activeProfileId==="you")localStorage.setItem(TOKEN_KEY,JSON.stringify(token));
+
+updateConnectionUI();
+
+}
+
+function spotifyToken(){
+
+return activeProfile().token||null;
+
+}
+
+function renderProfileSelector(){
+
+const select=document.getElementById("profileSelect");
+
+select.innerHTML="";
+
+profiles.forEach(p=>{
+
+const option=document.createElement("option");
+
+option.value=p.id;
+
+option.textContent=p.name;
+
+select.appendChild(option);
+
+});
+
+select.value=activeProfileId;
+
+}
+
+function switchProfile(id){
+
+if(!profiles.some(p=>p.id===id))return;
+
+activeProfile().data=data;
+
+activeProfileId=id;
+
+data=activeProfile().data;
+
+current=null;
+
+selected=0;
+
+requestNumber++;
+
+renderProfileSelector();
+
+render();
+
+updateConnectionUI();
+
+document.getElementById("title").textContent=spotifyToken()?"Finding your next song...":"Connect Spotify to begin";
+
+document.getElementById("artist").textContent="";
+
+document.getElementById("album").textContent="";
+
+document.getElementById("whyBox").style.display="none";
+
+document.getElementById("message").textContent="Switched to "+activeProfile().name+".";
+
+persistProfiles();
+
+if(spotifyToken())recommend();
+
+}
+
+function addProfile(){
+
+const name=prompt("What should this profile be called?");
+
+if(name===null)return;
+
+const clean=name.trim().slice(0,30);
+
+if(!clean){alert("Please enter a profile name.");return}
+
+const id="profile-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);
+
+profiles.push({id,name:clean,data:emptyData(),token:null});
+
+persistProfiles();
+
+switchProfile(id);
+
+document.getElementById("profileMessage").textContent=clean+" is ready. Connect this profile to its own Spotify account.";
 
 }
 
@@ -694,20 +910,6 @@ return btoa(String.fromCharCode(...new Uint8Array(buffer))).replace(/=/g,"").rep
 
 }
 
-function spotifyToken(){
-
-try{return JSON.parse(localStorage.getItem(TOKEN_KEY)||"null")}catch(e){return null}
-
-}
-
-function saveToken(token){
-
-localStorage.setItem(TOKEN_KEY,JSON.stringify(token));
-
-updateConnectionUI();
-
-}
-
 async function connectSpotify(){
 
 try{
@@ -720,9 +922,15 @@ const challenge=base64url(await sha256(verifier));
 
 const state=randomString(32);
 
-localStorage.setItem(VERIFIER_KEY,verifier);
+const verifierKey=VERIFIER_KEY+"-"+activeProfileId;
 
-localStorage.setItem(STATE_KEY,state);
+const stateKey=STATE_KEY+"-"+activeProfileId;
+
+localStorage.setItem(verifierKey,verifier);
+
+localStorage.setItem(stateKey,state);
+
+localStorage.setItem(AUTH_PROFILE_KEY,activeProfileId);
 
 const params=new URLSearchParams({
 
@@ -760,11 +968,19 @@ return;
 
 if(!code)return;
 
-const expectedState=localStorage.getItem(STATE_KEY);
+const authProfileId=localStorage.getItem(AUTH_PROFILE_KEY)||activeProfileId;
 
-const verifier=localStorage.getItem(VERIFIER_KEY);
+const profile=profiles.find(p=>p.id===authProfileId);
 
-if(!expectedState||returnedState!==expectedState||!verifier){
+const verifierKey=VERIFIER_KEY+"-"+authProfileId;
+
+const stateKey=STATE_KEY+"-"+authProfileId;
+
+const expectedState=localStorage.getItem(stateKey);
+
+const verifier=localStorage.getItem(verifierKey);
+
+if(!profile||!expectedState||returnedState!==expectedState||!verifier){
 
 window.history.replaceState({},document.title,REDIRECT_URI);
 
@@ -792,7 +1008,7 @@ const result=await response.json();
 
 if(!response.ok)throw new Error(result.error_description||result.error||"Spotify token exchange failed.");
 
-saveToken({
+profile.token={
 
 access_token:result.access_token,
 
@@ -800,21 +1016,33 @@ refresh_token:result.refresh_token||"",
 
 expires_at:Date.now()+result.expires_in*1000
 
-});
+};
 
-localStorage.removeItem(VERIFIER_KEY);
+activeProfileId=profile.id;
 
-localStorage.removeItem(STATE_KEY);
+data=profile.data;
+
+localStorage.setItem(ACTIVE_PROFILE_KEY,activeProfileId);
+
+localStorage.removeItem(verifierKey);
+
+localStorage.removeItem(stateKey);
+
+localStorage.removeItem(AUTH_PROFILE_KEY);
+
+persistProfiles();
+
+if(activeProfileId==="you")localStorage.setItem(TOKEN_KEY,JSON.stringify(profile.token));
 
 window.history.replaceState({},document.title,REDIRECT_URI);
+
+renderProfileSelector();
 
 await getSpotifyProfile();
 
 document.getElementById("message").textContent="Spotify connected successfully!";
 
-document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="settings"));
-
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="settings"));
+showTab("settings");
 
 }catch(error){
 
@@ -848,7 +1076,7 @@ const result=await response.json();
 
 if(!response.ok)throw new Error(result.error_description||"Spotify session expired. Please reconnect.");
 
-saveToken({
+saveProfileToken({
 
 access_token:result.access_token,
 
@@ -880,9 +1108,7 @@ let access=await getAccessToken();
 
 let response=await fetch(SPOTIFY_API+path,{
 
-...options,
-
-headers:{...(options.headers||{}),Authorization:"Bearer "+access}
+...options,headers:{...(options.headers||{}),Authorization:"Bearer "+access}
 
 });
 
@@ -892,9 +1118,7 @@ access=await refreshToken();
 
 response=await fetch(SPOTIFY_API+path,{
 
-...options,
-
-headers:{...(options.headers||{}),Authorization:"Bearer "+access}
+...options,headers:{...(options.headers||{}),Authorization:"Bearer "+access}
 
 });
 
@@ -946,25 +1170,15 @@ const artists=track.artists||[];
 
 return{
 
-id:String(track.id||""),
-
-title:track.name||"Unknown song",
+id:String(track.id||""),title:track.name||"Unknown song",
 
 artist:artists.map(a=>a.name).join(", ")||"Unknown artist",
 
-album:album.name||"",
+album:album.name||"",artwork:album.images?.[0]?.url||"",
 
-artwork:album.images?.[0]?.url||"",
+preview:"",link:track.external_urls?.spotify||"https://open.spotify.com",
 
-preview:"",
-
-link:track.external_urls?.spotify||"https://open.spotify.com",
-
-genre:"Spotify",
-
-date:album.release_date||"",
-
-source:"spotify"
+genre:"Spotify",date:album.release_date||"",source:"spotify"
 
 };
 
@@ -1016,15 +1230,9 @@ function alreadySeen(song){
 
 const m=getMeta();
 
-return data.seen.includes(String(song.id))||
+return data.seen.includes(String(song.id))||alreadyRated(song)||isSpotifyLiked(song)||
 
-alreadyRated(song)||
-
-isSpotifyLiked(song)||
-
-m.recentTrackIds.includes(String(song.id))||
-
-m.recentTrackKeys.includes(trackKey(song));
+m.recentTrackIds.includes(String(song.id))||m.recentTrackKeys.includes(trackKey(song));
 
 }
 
@@ -1036,33 +1244,21 @@ const status=document.getElementById("importStatus");
 
 const progress=document.getElementById("importProgress");
 
-button.disabled=true;
-
-status.textContent="Connecting to Spotify...";
-
-progress.style.width="0%";
+button.disabled=true;status.textContent="Connecting to Spotify...";progress.style.width="0%";
 
 try{
 
-let imported=[];
-
-let offset=0;
-
-let total=null;
-
-const limit=50;
+let imported=[],offset=0,total=null;
 
 while(total===null||offset<total){
 
-const page=await spotifyRequest("/me/tracks?limit="+limit+"&offset="+offset);
+const page=await spotifyRequest("/me/tracks?limit=50&offset="+offset);
 
 total=page.total||0;
 
 const tracks=(page.items||[]).map(item=>item.track).filter(track=>track&&!track.is_local&&track.id).map(normaliseSpotify);
 
-imported.push(...tracks);
-
-offset+=page.items?.length||0;
+imported.push(...tracks);offset+=page.items?.length||0;
 
 const percent=total?Math.min(100,Math.round(imported.length/total*100)):100;
 
@@ -1074,29 +1270,13 @@ if(!page.items||page.items.length===0)break;
 
 }
 
-data.spotifyLiked=imported;
-
-save();
-
-updateConnectionUI();
+data.spotifyLiked=imported;save();render();
 
 status.textContent="Finished! Imported "+imported.length+" Liked Songs.";
 
-document.getElementById("likedCount").textContent=imported.length.toLocaleString()+" Spotify songs imported.";
+}catch(error){console.error(error);status.textContent=error.message}
 
-document.getElementById("message").textContent="Your Spotify Liked Songs are ready to use.";
-
-}catch(error){
-
-console.error(error);
-
-status.textContent=error.message;
-
-}finally{
-
-button.disabled=!spotifyToken();
-
-}
+finally{button.disabled=!spotifyToken()}
 
 }
 
@@ -1122,31 +1302,19 @@ const score=Number(r.score??r.rating??0);
 
 if(!score)return;
 
-const names=String(r.artist||"").split(/\s*,\s*/).filter(Boolean);
-
-names.forEach(name=>{
+String(r.artist||"").split(/\s*,\s*/).filter(Boolean).forEach(name=>{
 
 const key=name.toLowerCase();
 
-if(!artists[key])artists[key]={name:name,total:0,count:0};
+if(!artists[key])artists[key]={name,total:0,count:0};
 
-artists[key].total+=score;
-
-artists[key].count++;
+artists[key].total+=score;artists[key].count++;
 
 });
 
 });
 
-return Object.values(artists).map(a=>({
-
-name:a.name,
-
-average:a.total/a.count,
-
-count:a.count
-
-})).sort((a,b)=>b.average-a.average);
+return Object.values(artists).map(a=>({name:a.name,average:a.total/a.count,count:a.count})).sort((a,b)=>b.average-a.average);
 
 }
 
@@ -1174,11 +1342,7 @@ return String(song.artist||"").split(/\s*,\s*/).map(x=>x.trim().toLowerCase()).f
 
 }
 
-function artistMatchesSong(name,song){
-
-return songArtistNames(song).includes(String(name).toLowerCase());
-
-}
+function artistMatchesSong(name,song){return songArtistNames(song).includes(String(name).toLowerCase())}
 
 function artistAverage(song,profile){
 
@@ -1186,9 +1350,7 @@ const names=songArtistNames(song);
 
 const matches=profile.filter(a=>names.includes(a.name.toLowerCase()));
 
-if(!matches.length)return null;
-
-return matches.reduce((sum,a)=>sum+a.average,0)/matches.length;
+return matches.length?matches.reduce((sum,a)=>sum+a.average,0)/matches.length:null;
 
 }
 
@@ -1226,9 +1388,7 @@ return result;
 
 function chooseStyles(count){
 
-const meta=getMeta();
-
-const recent=new Set(meta.recentStyles);
+const meta=getMeta(),recent=new Set(meta.recentStyles);
 
 let choices=shuffle(STYLE_POOL.filter(s=>!recent.has(s)));
 
@@ -1240,63 +1400,15 @@ return choices.slice(0,count);
 
 function buildSearchPlans(){
 
-const p=getRatingProfile();
+const p=getRatingProfile(),plans=[];
 
-const plans=[];
+shuffle(p.loved).slice(0,3).forEach(a=>plans.push({query:'artist:"'+a.name.replace(/"/g,"")+'"',type:"favorite",artist:a.name,weight:a.average,count:a.count}));
 
-const loved=shuffle(p.loved).slice(0,3);
+shuffle(p.liked).slice(0,1).forEach(a=>plans.push({query:'artist:"'+a.name.replace(/"/g,"")+'"',type:"liked",artist:a.name,weight:a.average,count:a.count}));
 
-const liked=shuffle(p.liked).slice(0,1);
+chooseStyles(data.ratings.length<5?4:3).forEach(style=>plans.push({query:style,type:"style",style,weight:0}));
 
-loved.forEach(a=>{
-
-plans.push({
-
-query:'artist:"'+a.name.replace(/"/g,"")+'"',
-
-type:"favorite",
-
-artist:a.name,
-
-weight:a.average,
-
-count:a.count
-
-});
-
-});
-
-liked.forEach(a=>{
-
-plans.push({
-
-query:'artist:"'+a.name.replace(/"/g,"")+'"',
-
-type:"liked",
-
-artist:a.name,
-
-weight:a.average,
-
-count:a.count
-
-});
-
-});
-
-const styleCount=data.ratings.length<5?4:3;
-
-chooseStyles(styleCount).forEach(style=>{
-
-plans.push({query:style,type:"style",style:style,weight:0});
-
-});
-
-const artistPlans=plans.filter(p=>p.type!=="style");
-
-const stylePlans=plans.filter(p=>p.type==="style");
-
-const ordered=[];
+const artistPlans=plans.filter(p=>p.type!=="style"),stylePlans=plans.filter(p=>p.type==="style"),ordered=[];
 
 while(artistPlans.length||stylePlans.length){
 
@@ -1324,23 +1436,11 @@ return"You've rated "+best.name+" an average of "+best.average.toFixed(1)+"/10 a
 
 }
 
-if(plan.type==="favorite"&&exactPlanMatch){
+if(plan.type==="favorite"&&exactPlanMatch)return"You've rated "+plan.artist+" an average of "+plan.weight.toFixed(1)+"/10 across "+plan.count+" songs. TuneTrail is exploring more music from an artist you already enjoy.";
 
-return"You've rated "+plan.artist+" an average of "+plan.weight.toFixed(1)+"/10 across "+plan.count+" "+(plan.count===1?"song":"songs")+". You haven't rated this particular track, so TuneTrail is exploring more music from an artist you already enjoy.";
+if(plan.type==="liked"&&exactPlanMatch)return"You've rated "+plan.artist+" positively before. This is another track by that artist for you to judge.";
 
-}
-
-if(plan.type==="liked"&&exactPlanMatch){
-
-return"You've rated "+plan.artist+" positively before. This is another track by that artist for you to judge.";
-
-}
-
-if(plan.type==="favorite"||plan.type==="liked"){
-
-return"Spotify returned this while TuneTrail was searching for "+plan.artist+". The result isn't confirmed to be musically similar; it's a chance to discover something new.";
-
-}
+if(plan.type==="favorite"||plan.type==="liked")return"Spotify returned this while TuneTrail was searching for "+plan.artist+". The result isn't confirmed to be musically similar; it's a chance to discover something new.";
 
 return'This is a style exploration from the "'+plan.style+'" search. TuneTrail is testing this area of music, not claiming it has verified that the song matches your listening taste.';
 
@@ -1394,43 +1494,25 @@ document.getElementById("album").textContent=[song.album,song.genre==="Spotify"?
 
 const art=document.getElementById("art");
 
-art.innerHTML="";
-
-art.classList.remove("empty");
+art.innerHTML="";art.classList.remove("empty");
 
 if(song.artwork){
 
-const img=document.createElement("img");
+const img=document.createElement("img");img.src=song.artwork;img.alt="Album artwork";art.appendChild(img);
 
-img.src=song.artwork;
-
-img.alt="Album artwork";
-
-art.appendChild(img);
-
-}else{
-
-art.classList.add("empty");
-
-}
+}else{art.classList.add("empty")}
 
 const whyBox=document.getElementById("whyBox");
 
-if(reason){
+if(reason){document.getElementById("whyText").textContent=reason;whyBox.style.display="block"}
 
-document.getElementById("whyText").textContent=reason;
+else{whyBox.style.display="none"}
 
-whyBox.style.display="block";
+const slider=document.getElementById("ratingSlider");
 
-}else{
+slider.value="5";
 
-whyBox.style.display="none";
-
-}
-
-document.querySelectorAll(".ratings button").forEach(button=>button.classList.remove("selected"));
-
-document.getElementById("rateLabel").textContent="Choose a rating from 1 to 10";
+document.getElementById("rateValue").textContent="— / 10";
 
 document.getElementById("rateButton").disabled=true;
 
@@ -1466,15 +1548,11 @@ another.disabled=true;
 
 try{
 
-const plans=buildSearchPlans();
-
-const profile=getArtistProfile();
+const plans=buildSearchPlans(),profile=getArtistProfile();
 
 let pool=[];
 
-const maxPlans=Math.min(plans.length,7);
-
-for(let i=0;i<maxPlans;i++){
+for(let i=0;i<Math.min(plans.length,7);i++){
 
 const plan=plans[i];
 
@@ -1484,15 +1562,9 @@ const results=await searchSpotify(plan.query,10);
 
 if(thisRequest!==requestNumber)return;
 
-const fresh=results.filter(song=>!alreadySeen(song)&&!artistIsDisliked(song,profile));
+results.filter(song=>!alreadySeen(song)&&!artistIsDisliked(song,profile)).forEach(song=>pool.push({song,plan}));
 
-fresh.forEach(song=>pool.push({song,plan}));
-
-}catch(error){
-
-console.warn("Recommendation search failed:",plan.query,error);
-
-}
+}catch(error){console.warn("Recommendation search failed:",plan.query,error)}
 
 if(pool.length>=45)break;
 
@@ -1510,13 +1582,7 @@ return;
 
 const unique=new Map();
 
-pool.forEach(item=>{
-
-const key=item.song.id||trackKey(item.song);
-
-if(!unique.has(key))unique.set(key,item);
-
-});
+pool.forEach(item=>{const key=item.song.id||trackKey(item.song);if(!unique.has(key))unique.set(key,item)});
 
 pool=Array.from(unique.values());
 
@@ -1524,25 +1590,15 @@ const meta=getMeta();
 
 pool.forEach(item=>{
 
-const song=item.song;
+const song=item.song,plan=item.plan;
 
-const plan=item.plan;
-
-const matches=matchingRatedArtists(song,profile);
-
-const avg=artistAverage(song,profile);
+const matches=matchingRatedArtists(song,profile),avg=artistAverage(song,profile);
 
 let score=0;
 
 if(avg!==null){
 
-if(avg>=9)score+=7;
-
-else if(avg>=8)score+=5;
-
-else if(avg>=7)score+=2.5;
-
-else if(avg>=5)score+=0.5;
+if(avg>=9)score+=7;else if(avg>=8)score+=5;else if(avg>=7)score+=2.5;else if(avg>=5)score+=.5;
 
 }
 
@@ -1554,21 +1610,13 @@ if(plan.type==="liked")score+=2.5;
 
 }
 
-if(plan.type==="style")score+=0.5;
+if(plan.type==="style")score+=.5;
 
 if(!matches.length)score+=1.25;
 
-const recentlySeenArtist=songArtistNames(song).some(name=>
+if(songArtistNames(song).some(name=>meta.recentArtists.some(old=>old.toLowerCase()===name)))score-=2.5;
 
-meta.recentArtists.some(old=>old.toLowerCase()===name)
-
-);
-
-if(recentlySeenArtist)score-=2.5;
-
-score+=Math.random()*1.8;
-
-item.score=score;
+item.score=score+Math.random()*1.8;
 
 });
 
@@ -1588,9 +1636,7 @@ message.textContent="Recommendation shaped by your ratings and recent discoverie
 
 }catch(error){
 
-console.error(error);
-
-message.textContent=error.message;
+console.error(error);message.textContent=error.message;
 
 }finally{
 
@@ -1600,31 +1646,15 @@ if(thisRequest===requestNumber)another.disabled=false;
 
 }
 
-const ratingsBox=document.getElementById("ratings");
+document.getElementById("ratingSlider").addEventListener("input",e=>{
 
-for(let i=1;i<=10;i++){
+selected=Number(e.target.value);
 
-const button=document.createElement("button");
+document.getElementById("rateValue").textContent=selected+" / 10";
 
-button.textContent=i;
+document.getElementById("rateButton").disabled=!current;
 
-button.type="button";
-
-button.onclick=()=>{
-
-selected=i;
-
-document.querySelectorAll(".ratings button").forEach(b=>b.classList.toggle("selected",b===button));
-
-document.getElementById("rateLabel").textContent=i+" / 10";
-
-document.getElementById("rateButton").disabled=false;
-
-};
-
-ratingsBox.appendChild(button);
-
-}
+});
 
 document.getElementById("rateButton").onclick=()=>{
 
@@ -1640,11 +1670,9 @@ return;
 
 data.ratings.unshift({...current,score:selected,date:new Date().toISOString()});
 
-if(!data.seen.includes(current.id))data.seen.push(current.id);
+if(current.id&&!data.seen.includes(current.id))data.seen.push(current.id);
 
-save();
-
-render();
+save();render();
 
 document.getElementById("message").textContent="Your rating has been saved ✓";
 
@@ -1672,45 +1700,29 @@ const songs=await searchSpotify(query,10);
 
 box.innerHTML="";
 
-if(!songs.length){
-
-box.innerHTML='<div class="empty">No songs found. Try another search.</div>';
-
-return;
-
-}
+if(!songs.length){box.innerHTML='<div class="empty">No songs found. Try another search.</div>';return}
 
 songs.forEach(song=>{
 
-const row=document.createElement("div");
+const row=document.createElement("div");row.className="result";
 
-row.className="result";
-
-const img=document.createElement("img");
-
-img.src=song.artwork;
-
-img.alt="";
+const img=document.createElement("img");img.src=song.artwork;img.alt="";
 
 const info=document.createElement("div");
 
-const title=document.createElement("strong");
+const title=document.createElement("strong");title.textContent=song.title;
 
-title.textContent=song.title;
+const artist=document.createElement("small");artist.textContent=song.artist+" · "+song.album;
 
-const artist=document.createElement("small");
-
-artist.textContent=song.artist+" · "+song.album;
-
-info.append(title,artist);
-
-row.append(img,info);
+info.append(title,artist);row.append(img,info);
 
 row.onclick=()=>{
 
 showSong(song,"You selected this song from your Spotify search. Rate it and TuneTrail will use your feedback in future recommendations.");
 
-window.scrollTo({top:0,behavior:"smooth"});
+document.getElementById("searchPanel").open=false;
+
+document.querySelector(".discover-content").scrollTo({top:0,behavior:"smooth"});
 
 };
 
@@ -1720,15 +1732,9 @@ box.appendChild(row);
 
 }catch(error){
 
-console.error(error);
-
 box.innerHTML='<div class="empty">'+escapeHTML(error.message)+'</div>';
 
-}finally{
-
-document.getElementById("searchButton").disabled=false;
-
-}
+}finally{document.getElementById("searchButton").disabled=false}
 
 }
 
@@ -1737,6 +1743,14 @@ document.getElementById("searchButton").onclick=searchSongs;
 document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchSongs()});
 
 document.getElementById("anotherButton").onclick=recommend;
+
+document.getElementById("openSpotifySearch").onclick=()=>{
+
+document.getElementById("searchPanel").open=true;
+
+document.getElementById("query").focus();
+
+};
 
 function historyRow(r){
 
@@ -1772,75 +1786,61 @@ const score=Number(r.score??r.rating??0);
 
 if(!genres[r.genre])genres[r.genre]={total:0,count:0};
 
-genres[r.genre].total+=score;
-
-genres[r.genre].count++;
+genres[r.genre].total+=score;genres[r.genre].count++;
 
 });
 
-const strongest=Object.entries(genres)
+const strongest=Object.entries(genres).map(([name,v])=>({name,average:v.total/v.count}))
 
-.map(([name,v])=>({name,average:v.total/v.count}))
+.filter(g=>g.average>=6).sort((a,b)=>b.average-a.average).slice(0,8);
 
-.filter(g=>g.average>=6)
-
-.sort((a,b)=>b.average-a.average)
-
-.slice(0,8);
-
-document.getElementById("taste").innerHTML=strongest.length
-
-?strongest.map(g=>`<span class="tag">${escapeHTML(g.name)}</span>`).join("")
-
-:'<p>Rate more songs to discover your strongest genres.</p>';
+document.getElementById("taste").innerHTML=strongest.length?strongest.map(g=>`<span class="tag">${escapeHTML(g.name)}</span>`).join(""):'<p class="muted">Rate more songs to discover your strongest genres.</p>';
 
 const counts=Array(10).fill(0);
 
-data.ratings.forEach(r=>{
+data.ratings.forEach(r=>{const score=Number(r.score??r.rating);if(score>=1&&score<=10)counts[score-1]++});
 
-const score=Number(r.score??r.rating);
+document.getElementById("breakdown").innerHTML=counts.map((count,i)=>`<p style="font-size:11px;margin:5px 0">${i+1}/10 — ${count} songs</p>`).join("");
 
-if(score>=1&&score<=10)counts[score-1]++;
+const profile=getRatingProfile(),parts=[];
 
-});
+if(profile.loved.length)parts.push("Your favorites: "+profile.loved.slice(0,6).map(a=>a.name+" ("+a.average.toFixed(1)+"/10)").join(", "));
 
-document.getElementById("breakdown").innerHTML=counts.map((count,i)=>`<p>${i+1}/10 — ${count} songs</p>`).join("");
+if(profile.liked.length)parts.push("Artists you're enjoying: "+profile.liked.slice(0,5).map(a=>a.name).join(", "));
 
-const profile=getRatingProfile();
+if(profile.disliked.length)parts.push("Artists TuneTrail is steering away from: "+profile.disliked.slice(0,5).map(a=>a.name).join(", "));
 
-const profileParts=[];
+if(!parts.length)parts.push("Rate more songs to help TuneTrail identify your favorite artists and learn what to avoid.");
 
-if(profile.loved.length)profileParts.push("Your favorites: "+profile.loved.slice(0,6).map(a=>a.name+" ("+a.average.toFixed(1)+"/10)").join(", "));
+parts.push("Recommendations rotate between artists you've rated and new style explorations. Style searches are discovery experiments, not confirmed sound-alike matches.");
 
-if(profile.liked.length)profileParts.push("Artists you're enjoying: "+profile.liked.slice(0,5).map(a=>a.name).join(", "));
-
-if(profile.disliked.length)profileParts.push("Artists TuneTrail is steering away from: "+profile.disliked.slice(0,5).map(a=>a.name).join(", "));
-
-if(!profileParts.length)profileParts.push("Rate more songs to help TuneTrail identify your favorite artists and learn what to avoid.");
-
-profileParts.push("Recommendations rotate between artists you've rated and new style explorations. Style searches are discovery experiments, not confirmed sound-alike matches.");
-
-document.getElementById("profile").innerHTML=profileParts.map(x=>"<p>"+escapeHTML(x)+"</p>").join("");
+document.getElementById("profile").innerHTML=parts.map(x=>"<p style='font-size:11px;line-height:1.5'>"+escapeHTML(x)+"</p>").join("");
 
 document.getElementById("likedCount").textContent=data.spotifyLiked.length?data.spotifyLiked.length.toLocaleString()+" Spotify songs imported.":"No Spotify songs imported yet.";
 
+renderProfileSelector();
+
 }
 
-document.querySelectorAll("nav button").forEach(button=>{
+function showTab(tab){
 
-button.onclick=()=>{
-
-const tab=button.dataset.tab;
-
-document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===button));
+document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
 
 document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));
 
 render();
 
-};
+}
+
+document.querySelectorAll("nav button").forEach(button=>{
+
+button.onclick=()=>showTab(button.dataset.tab);
 
 });
+
+document.getElementById("profileSelect").onchange=e=>switchProfile(e.target.value);
+
+document.getElementById("addProfileButton").onclick=addProfile;
 
 function updateConnectionUI(){
 
@@ -1864,9 +1864,13 @@ document.getElementById("connectButton").onclick=connectSpotify;
 
 document.getElementById("disconnectButton").onclick=()=>{
 
-if(!confirm("Disconnect Spotify from TuneTrail? Your imported songs and ratings will remain saved."))return;
+if(!confirm("Disconnect Spotify from "+activeProfile().name+"? Its imported songs and ratings will remain saved."))return;
 
-localStorage.removeItem(TOKEN_KEY);
+activeProfile().token=null;
+
+persistProfiles();
+
+if(activeProfileId==="you")localStorage.removeItem(TOKEN_KEY);
 
 updateConnectionUI();
 
@@ -1874,9 +1878,11 @@ document.getElementById("connectionText").textContent="Not connected";
 
 document.getElementById("title").textContent="Connect Spotify to begin";
 
+document.getElementById("artist").textContent="";
+
 document.getElementById("whyBox").style.display="none";
 
-document.getElementById("message").textContent="Spotify disconnected.";
+document.getElementById("message").textContent="Spotify disconnected for this profile.";
 
 };
 
@@ -1884,7 +1890,21 @@ document.getElementById("importButton").onclick=importLikedSongs;
 
 function exportData(){
 
-const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+const backup={
+
+format:"TuneTrail profile backup",
+
+version:4,
+
+profileName:activeProfile().name,
+
+exportedAt:new Date().toISOString(),
+
+...data
+
+};
+
+const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
 
 const url=URL.createObjectURL(blob);
 
@@ -1892,13 +1912,9 @@ const a=document.createElement("a");
 
 a.href=url;
 
-a.download="tunetrail-backup.json";
+a.download="tunetrail-"+activeProfile().name.replace(/[^a-z0-9]/gi,"-").toLowerCase()+"-backup.json";
 
-document.body.appendChild(a);
-
-a.click();
-
-a.remove();
+document.body.appendChild(a);a.click();a.remove();
 
 setTimeout(()=>URL.revokeObjectURL(url),1000);
 
@@ -1918,39 +1934,21 @@ const imported=JSON.parse(await file.text());
 
 if(!Array.isArray(imported.ratings))throw new Error("Invalid backup");
 
-if(!confirm("Restore this backup? Your current TuneTrail data will be replaced.")){
+if(!confirm("Restore this backup into "+activeProfile().name+"? Its current TuneTrail data will be replaced.")){
 
-e.target.value="";
-
-return;
+e.target.value="";return;
 
 }
 
-data={
+data=cleanData(imported);
 
-...imported,
+activeProfile().data=data;
 
-ratings:imported.ratings,
-
-seen:Array.isArray(imported.seen)?imported.seen:[],
-
-spotifyLiked:Array.isArray(imported.spotifyLiked)?imported.spotifyLiked:[],
-
-recommendationMeta:imported.recommendationMeta&&typeof imported.recommendationMeta==="object"?imported.recommendationMeta:{}
-
-};
-
-save();
-
-render();
+save();render();
 
 alert("TuneTrail backup restored successfully!");
 
-}catch(error){
-
-alert("Unable to restore this backup. Please check the file.");
-
-}
+}catch(error){alert("Unable to restore this backup. Please check the file.")}
 
 e.target.value="";
 
@@ -1959,6 +1957,8 @@ e.target.value="";
 async function startApp(){
 
 document.getElementById("importButton").disabled=true;
+
+renderProfileSelector();
 
 updateConnectionUI();
 
