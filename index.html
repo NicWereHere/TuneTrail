@@ -370,7 +370,7 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 <div class="stat setting-card"><strong>Restore backup</strong><p>Restore a TuneTrail JSON backup into the selected profile.</p><input class="file-input" type="file" id="importFile" accept=".json,application/json"></div>
 
-<div class="stat setting-card"><strong>About TuneTrail</strong><p>Your personal music discovery journey.</p><p>Version 8.6 · Random Catalog Discovery</p></div>
+<div class="stat setting-card"><strong>About TuneTrail</strong><p>Your personal music discovery journey.</p><p>Version 8.7 · Rate-Limit Fix</p></div>
 
 </div>
 
@@ -402,7 +402,7 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 const SUPABASE_URL="https://dfbpibcfhjvenguqwygb.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f0B0r4iB4";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f4B0r4B4";
 
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
@@ -410,49 +410,21 @@ const CLIENT_ID="e2e07b4868b645a99630d59df92489cd",REDIRECT_URI="https://nicwere
 
 const KEY="tunetrail-data",TOKEN_KEY="tunetrail-spotify-token",VERIFIER_KEY="tunetrail-spotify-verifier",STATE_KEY="tunetrail-spotify-state",PROFILES_KEY="tunetrail-profiles-v1",ACTIVE_PROFILE_KEY="tunetrail-active-profile-v1",AUTH_PROFILE_KEY="tunetrail-auth-profile-v1";
 
-/* These lists are used by Duo Bracket's broad searches. */
-
 const DISCOVERY_SEARCHES=["genre:pop","genre:rock","genre:electronic","genre:r-n-b","genre:indie","genre:disco","genre:funk","genre:new-wave","genre:alternative","genre:dance","genre:soul","genre:hip-hop","genre:post-punk","genre:synth-pop","genre:house","genre:indie-pop","genre:classic-rock","genre:britpop","genre:electropop","genre:garage-rock","genre:trip-hop"];
 
 const DECADES=[{query:"year:1980-1989"},{query:"year:1990-1999"},{query:"year:2000-2009"},{query:"year:2010-2019"},{query:"year:2020-2026"}];
 
-/* Random discovery sampling. Neither ratings nor Liked Songs are used here. */
+const RANDOM_GENRES=["pop","rock","electronic","r-n-b","indie","disco","funk","new-wave","alternative","dance","soul","hip-hop","post-punk","synth-pop","house","indie-pop","classic-rock","britpop","electropop","garage-rock","trip-hop","folk","metal","punk","latin","jazz","reggae","blues","country","grunge","shoegaze","techno","trance","drum-and-bass","dubstep","ska","gospel","afrobeat","k-pop","j-pop","ambient","industrial","singer-songwriter"];
 
-const RANDOM_GENRES=[
-
-"pop","rock","electronic","r-n-b","indie","disco","funk","new-wave",
-
-"alternative","dance","soul","hip-hop","post-punk","synth-pop","house",
-
-"indie-pop","classic-rock","britpop","electropop","garage-rock","trip-hop",
-
-"folk","metal","punk","latin","jazz","reggae","blues","country","grunge",
-
-"shoegaze","techno","trance","drum-and-bass","dubstep","ska","gospel",
-
-"afrobeat","k-pop","j-pop","ambient","industrial","singer-songwriter"
-
-];
-
-const RANDOM_TERMS=[
-
-"love","night","time","heart","life","dream","dance","world","home","blue",
-
-"fire","light","run","baby","summer","feel","girl","boy","rain","city",
-
-"music","good","wild","gold","black","white","beautiful","forever","tonight",
-
-"way","one","day","mind","eyes","party","sun","moon","water","fall","stay",
-
-"move","free","high","sweet","hard","true","alive","dreams","road","change",
-
-"heaven","rock","stars","magic","people","never","always","young","money",
-
-"angel","river","ocean","shadow","electric","beautiful","lonely","happy"
-
-];
+const RANDOM_TERMS=["love","night","time","heart","life","dream","dance","world","home","blue","fire","light","run","baby","summer","feel","girl","boy","rain","city","music","good","wild","gold","black","white","beautiful","forever","tonight","way","one","day","mind","eyes","party","sun","moon","water","fall","stay","move","free","high","sweet","hard","true","alive","dreams","road","change","heaven","rock","stars","magic","people","never","always","young","money","angel","river","ocean","shadow","electric","lonely","happy"];
 
 let duoRoomCode="",duoRoomId="",duoPollHandle=null,duoBusy=false,duoLastState=null,bracketSelected=null,bracketActionBusy=false;
+
+let spotifyRequestQueue=Promise.resolve(),spotifyCooldownUntil=0,spotifyLastRequestAt=0;
+
+let recommendBusy=false;
+
+const discoveryPools=new Map(),discoveryFillPromises=new Map();
 
 function emptyData(){return{ratings:[],seen:[],spotifyLiked:[],recommendationMeta:{},ratingScale:100}}
 
@@ -498,31 +470,85 @@ async function refreshToken(){let t=spotifyToken();if(!t?.refresh_token)throw Er
 
 async function getAccessToken(){let t=spotifyToken();if(!t?.access_token)throw Error("Connect Spotify first.");return Date.now()>t.expires_at-60000?refreshToken():t.access_token}
 
-async function spotifyRequest(path){
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
 
-  let token=await getAccessToken(),r;
+async function spotifyRequestNow(path){
 
-  for(let attempt=0;attempt<4;attempt++){
+  if(Date.now()<spotifyCooldownUntil){
 
-    r=await fetch(SPOTIFY_API+path,{headers:{Authorization:"Bearer "+token}});
+    let remaining=spotifyCooldownUntil-Date.now();
 
-    if(r.status===401&&attempt===0){token=await refreshToken();continue}
-
-    if(r.status!==429)break;
-
-    let retryAfter=Number(r.headers.get("Retry-After"));
-
-    if(!Number.isFinite(retryAfter)||retryAfter<=0)retryAfter=Math.min(30,2**(attempt+1));
-
-    if(attempt===3)break;
-
-    await new Promise(resolve=>setTimeout(resolve,Math.min(retryAfter,60)*1000));
+    await wait(remaining);
 
   }
 
-  if(!r.ok){let j={};try{j=await r.json()}catch(e){}if(r.status===429){let wait=Number(r.headers.get("Retry-After"));throw Error("Spotify is rate-limiting TuneTrail. Wait "+(Number.isFinite(wait)&&wait>0?Math.ceil(wait):"a little")+" seconds, then try again. TuneTrail will now retry automatically when Spotify provides a wait time.")}throw Error(j.error?.message||"Spotify request failed ("+r.status+").")}
+  let gap=350-(Date.now()-spotifyLastRequestAt);
+
+  if(gap>0)await wait(gap);
+
+  let token=await getAccessToken();
+
+  let r=await fetch(SPOTIFY_API+path,{headers:{Authorization:"Bearer "+token}});
+
+  spotifyLastRequestAt=Date.now();
+
+  if(r.status===401){
+
+    token=await refreshToken();
+
+    await wait(350);
+
+    r=await fetch(SPOTIFY_API+path,{headers:{Authorization:"Bearer "+token}});
+
+    spotifyLastRequestAt=Date.now();
+
+  }
+
+  if(r.status===429){
+
+    let retryHeader=r.headers.get("Retry-After"),retryAfter=Number(retryHeader);
+
+    if(!Number.isFinite(retryAfter)||retryAfter<=0)retryAfter=30;
+
+    spotifyCooldownUntil=Math.max(spotifyCooldownUntil,Date.now()+retryAfter*1000);
+
+    let body={};try{body=await r.json()}catch(e){}
+
+    let details=JSON.stringify(body).toLowerCase();
+
+    if(details.includes("quota_exceeded")){
+
+      throw Error("Spotify has blocked this app because it reached a developer API quota limit. Waiting will not fix this particular restriction. The app owner needs to review the Spotify Developer Dashboard.");
+
+    }
+
+    throw Error("Spotify is rate-limiting TuneTrail. I've paused new Spotify requests for about "+Math.ceil(retryAfter)+" seconds. Wait for the cooldown, then try again.");
+
+  }
+
+  if(!r.ok){
+
+    let j={};try{j=await r.json()}catch(e){}
+
+    let details=JSON.stringify(j).toLowerCase();
+
+    if(details.includes("quota_exceeded"))throw Error("Spotify has blocked this app because it reached a developer API quota limit. The app owner needs to review the Spotify Developer Dashboard.");
+
+    throw Error(j.error?.message||"Spotify request failed ("+r.status+").");
+
+  }
 
   return r.json();
+
+}
+
+function spotifyRequest(path){
+
+  const task=spotifyRequestQueue.then(()=>spotifyRequestNow(path));
+
+  spotifyRequestQueue=task.catch(()=>{});
+
+  return task;
 
 }
 
@@ -538,11 +564,7 @@ function updateSongLinks(s){["artLink","songLink","spotifyButton"].forEach(id=>{
 
 function meta(){if(!data.recommendationMeta)data.recommendationMeta={};let m=data.recommendationMeta;["recentTrackIds","recentTrackKeys","recentArtists","recentLikedArtists","recentDiscoveryQueries"].forEach(k=>{if(!Array.isArray(m[k]))m[k]=[]});return m}
 
-/* This is an exclusion filter only. It never influences which artists or genres are searched. */
-
 function alreadySeen(s){let m=meta(),key=trackKey(s);return data.seen.includes(String(s.id))||data.ratings.some(x=>String(x.id)===String(s.id)||trackKey(x)===key)||data.spotifyLiked.some(x=>String(x.id)===String(s.id)||trackKey(x)===key)||m.recentTrackIds.includes(String(s.id))||m.recentTrackKeys.includes(key)}
-
-/* These two profile functions are retained for Duo Bracket only. */
 
 function artistProfile(){let a={};data.ratings.forEach(r=>{let n=Number(r.score||0);String(r.artist||"").split(/\s*,\s*/).forEach(name=>{if(!name)return;let k=name.toLowerCase();if(!a[k])a[k]={name,total:0,count:0};a[k].total+=n;a[k].count++})});return Object.values(a).map(x=>({...x,average:x.total/x.count})).sort((x,y)=>y.average-x.average)}
 
@@ -552,41 +574,21 @@ function shuffle(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.flo
 
 function quoteArtist(n){return'artist:"'+String(n).replace(/"/g,"").slice(0,80)+'"'}
 
-/* Randomize genre, era, year, and track-keyword searches on every request. */
-
 function randomOffset(){return Math.floor(Math.random()*20)*50}
 
 function randomCatalogPlans(count=10){
 
   const plans=[];
 
-  const genres=shuffle(RANDOM_GENRES).slice(0,4);
-
-  genres.forEach(genre=>plans.push({query:"genre:"+genre,type:"random",offset:randomOffset()}));
+  shuffle(RANDOM_GENRES).slice(0,4).forEach(genre=>plans.push({query:"genre:"+genre,type:"random",offset:randomOffset()}));
 
   const decadeStarts=[1950,1960,1970,1980,1990,2000,2010,2020];
 
-  shuffle(decadeStarts).slice(0,2).forEach(start=>{
+  shuffle(decadeStarts).slice(0,2).forEach(start=>plans.push({query:"year:"+start+"-"+Math.min(start+9,2026),type:"random",offset:randomOffset()}));
 
-    const end=Math.min(start+9,2026);
+  for(let i=0;i<2;i++){let year=1950+Math.floor(Math.random()*77);plans.push({query:"year:"+year,type:"random",offset:randomOffset()})}
 
-    plans.push({query:"year:"+start+"-"+end,type:"random",offset:randomOffset()});
-
-  });
-
-  for(let i=0;i<2;i++){
-
-    const year=1950+Math.floor(Math.random()*77);
-
-    plans.push({query:"year:"+year,type:"random",offset:randomOffset()});
-
-  }
-
-  shuffle(RANDOM_TERMS).slice(0,2).forEach(term=>{
-
-    plans.push({query:"track:"+term,type:"random",offset:randomOffset()});
-
-  });
+  shuffle(RANDOM_TERMS).slice(0,2).forEach(term=>plans.push({query:"track:"+term,type:"random",offset:randomOffset()}));
 
   return shuffle(plans).slice(0,count);
 
@@ -598,7 +600,7 @@ function plansDiscovery(){return randomCatalogPlans(10)}
 
 async function searchSpotify(term,limit=10,offset=0){
 
-  const safeLimit=Math.max(1,Math.min(10,Number(limit)||10));
+  const safeLimit=Math.max(1,Math.min(50,Number(limit)||10));
 
   const safeOffset=Math.max(0,Math.min(950,Number(offset)||0));
 
@@ -610,49 +612,69 @@ async function searchSpotify(term,limit=10,offset=0){
 
 }
 
-async function candidatePool(plans,max=8){
+async function candidatePool(plans,max=4){
 
-  const found=new Map(),failures=[];
+  const profileId=activeProfileId;
 
-  for(const plan of plans.slice(0,Math.min(max,8))){
+  if(!discoveryPools.has(profileId))discoveryPools.set(profileId,[]);
 
-    try{
+  let pool=discoveryPools.get(profileId);
 
-      const songs=await searchSpotify(plan.query,10,plan.offset||0);
+  pool=pool.filter(x=>x?.song&&!alreadySeen(x.song));
 
-      songs.filter(song=>song.id&&!alreadySeen(song)).forEach(song=>{
+  discoveryPools.set(profileId,pool);
 
-        if(!found.has(song.id))found.set(song.id,{song,plan});
+  if(pool.length>=8)return pool;
 
-      });
+  if(discoveryFillPromises.has(profileId))return discoveryFillPromises.get(profileId);
 
-    }catch(error){
+  const fill=(async()=>{
 
-      failures.push(error);
+    let found=new Map(pool.map(x=>[x.song.id,x]));
 
-      break;
+    let failures=[];
+
+    for(const plan of plans.slice(0,Math.min(max,4))){
+
+      try{
+
+        const songs=await searchSpotify(plan.query,50,plan.offset||0);
+
+        songs.filter(song=>song.id&&!alreadySeen(song)&&!found.has(song.id)).forEach(song=>{
+
+          found.set(song.id,{song,plan});
+
+        });
+
+      }catch(error){
+
+        failures.push(error);
+
+        break;
+
+      }
+
+      if(found.size>=100)break;
+
+      await wait(450);
 
     }
 
-    if(found.size>=35)break;
+    const updated=Array.from(found.values()).filter(x=>!alreadySeen(x.song));
 
-  }
+    discoveryPools.set(profileId,updated);
 
-  if(!found.size&&failures.length){
+    if(!updated.length&&failures.length)throw failures[0];
 
-    const first=failures[0];
+    return updated;
 
-    if(String(first.message).includes("(403)")){
+  })();
 
-      throw Error("Spotify denied the search request (403). Reconnect Spotify to grant the updated permissions. If this app is in Spotify Development Mode, its owner also needs an active Premium subscription.");
+  discoveryFillPromises.set(profileId,fill);
 
-    }
+  try{return await fill}
 
-    throw Error("Spotify search failed: "+first.message);
-
-  }
-
-  return Array.from(found.values());
+  finally{discoveryFillPromises.delete(profileId)}
 
 }
 
@@ -664,9 +686,15 @@ function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.r
 
 async function recommend(){
 
+  if(recommendBusy)return;
+
+  recommendBusy=true;
+
   const msg=document.getElementById("message");
 
   const thisRequest=++requestNumber;
+
+  const profileAtStart=activeProfileId;
 
   if(!spotifyToken()){
 
@@ -674,21 +702,39 @@ async function recommend(){
 
     document.getElementById("title").textContent="Connect Spotify to begin";
 
+    recommendBusy=false;
+
+    document.getElementById("anotherButton").disabled=false;
+
     return;
 
   }
 
-  msg.textContent="Searching random parts of Spotify...";
+  msg.textContent=Date.now()<spotifyCooldownUntil
+
+    ?"Spotify cooldown — TuneTrail is waiting before making another request..."
+
+    :"Looking through random parts of Spotify...";
 
   document.getElementById("anotherButton").disabled=true;
 
   try{
 
-    const plans=currentMode==="forYou"?plansForYou():plansDiscovery();
+    let pool=await candidatePool(currentMode==="forYou"?plansForYou():plansDiscovery(),4);
 
-    const pool=await candidatePool(plans,8);
+    if(thisRequest!==requestNumber||profileAtStart!==activeProfileId)return;
 
-    if(thisRequest!==requestNumber)return;
+    pool=pool.filter(x=>x?.song&&!alreadySeen(x.song));
+
+    if(!pool.length){
+
+      discoveryPools.set(profileAtStart,[]);
+
+      pool=await candidatePool(randomCatalogPlans(10),4);
+
+    }
+
+    if(thisRequest!==requestNumber||profileAtStart!==activeProfileId)return;
 
     if(!pool.length){
 
@@ -698,7 +744,13 @@ async function recommend(){
 
     }
 
-    const x=pool[Math.floor(Math.random()*pool.length)];
+    const index=Math.floor(Math.random()*pool.length);
+
+    const x=pool[index];
+
+    pool.splice(index,1);
+
+    discoveryPools.set(profileAtStart,pool);
 
     showSong(x.song,explainSong(x.song,x.plan));
 
@@ -712,7 +764,11 @@ async function recommend(){
 
   }finally{
 
-    if(thisRequest===requestNumber)document.getElementById("anotherButton").disabled=false;
+    recommendBusy=false;
+
+    document.getElementById("anotherButton").disabled=false;
+
+    if(profileAtStart!==activeProfileId&&spotifyToken())recommend();
 
   }
 
@@ -726,11 +782,7 @@ function setMode(m){
 
   document.getElementById("discoveryMode").classList.toggle("active",m==="discovery");
 
-  document.getElementById("modeCaption").textContent=m==="forYou"
-
-    ?"Random Spotify picks. Your ratings and listening history don't guide them."
-
-    :"Explore random songs from different parts of Spotify's catalog.";
+  document.getElementById("modeCaption").textContent=m==="forYou"?"Random Spotify picks. Your ratings and listening history don't guide them.":"Explore random songs from different parts of Spotify's catalog.";
 
   document.getElementById("songModeLabel").textContent=m==="forYou"?"RANDOM SPOTIFY PICK":"RANDOM DISCOVERY";
 
@@ -862,7 +914,9 @@ async function duoSaveSetup(){if(duoBusy||!duoRoomCode)return;duoSetBusy(true);t
 
 async function duoFingerprint(){let set=new Set();data.spotifyLiked.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.ratings.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.seen.forEach(id=>set.add("id:"+id));let m=meta();m.recentTrackIds.forEach(id=>set.add("id:"+id));m.recentTrackKeys.forEach(k=>set.add("key:"+k));let hashes=[];for(let value of set){let digest=await sha256(value);hashes.push(Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return hashes}
 
-async function duoSubmitReady(){if(duoBusy)return;duoSetBusy(true);try{if(!spotifyToken())throw Error("Connect Spotify on this profile before submitting your Duo taste profile.");if(!data.spotifyLiked.length)throw Error("Import your Spotify Liked Songs first in Settings.");let r=await duoGetRoom(),state=r.tournament_state||{},session=await duoEnsureAuth(),hashes=await duoFingerprint(),taste=duoTasteProfile();state.ready=state.ready||{};state.ready[session.user.id]={ready:true,hashes,taste,submitted_at:new Date().toISOString(),display_name:activeProfile().greeting||"Player"};state.size=Number(document.getElementById("duoSize").value);await duoSaveState(state);document.getElementById("duoReadyStatus").textContent="Your taste profile and known-song history were submitted. Waiting for your partner.";await duoRefreshRoom()}catch(e){document.getElementById("duoReadyStatus").textContent=e.message}finally{duoSetBusy(false)}}
+function duoSubmitReady(){return duoSubmitReadyImpl()}
+
+async function duoSubmitReadyImpl(){if(duoBusy)return;duoSetBusy(true);try{if(!spotifyToken())throw Error("Connect Spotify on this profile before submitting your Duo taste profile.");if(!data.spotifyLiked.length)throw Error("Import your Spotify Liked Songs first in Settings.");let r=await duoGetRoom(),state=r.tournament_state||{},session=await duoEnsureAuth(),hashes=await duoFingerprint(),taste=duoTasteProfile();state.ready=state.ready||{};state.ready[session.user.id]={ready:true,hashes,taste,submitted_at:new Date().toISOString(),display_name:activeProfile().greeting||"Player"};state.size=Number(document.getElementById("duoSize").value);await duoSaveState(state);document.getElementById("duoReadyStatus").textContent="Your taste profile and known-song history were submitted. Waiting for your partner.";await duoRefreshRoom()}catch(e){document.getElementById("duoReadyStatus").textContent=e.message}finally{duoSetBusy(false)}}
 
 async function duoSongFingerprints(s){let values=["id:"+s.id,"key:"+trackKey(s)],out=[];for(let v of values){let d=await sha256(v);out.push(Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return out}
 
@@ -873,8 +927,6 @@ function duoLearningArtists(state){let counts={};(state.sharedPreferences||[]).f
 function duoBuildSearchPlans(ready,state){let combined=duoCombinedTaste(ready),learning=duoLearningArtists(state),plans=[];combined.forEach(a=>{let boost=learning[a.name.toLowerCase()]||0;plans.push({query:quoteArtist(a.name),artist:a.name,weight:a.score+boost,type:"taste",players:a.playersCount})});Object.keys(learning).sort((a,b)=>learning[b]-learning[a]).slice(0,8).forEach(k=>{if(!combined.some(a=>a.name.toLowerCase()===k))plans.push({query:quoteArtist(k),artist:k,weight:learning[k]+1,type:"shared-favorite",players:0})});return{plans:plans.sort((a,b)=>b.weight-a.weight),combined}}
 
 function duoArtistMatch(song,artist){let target=String(artist||"").toLowerCase();return String(song.artist||"").toLowerCase().split(/\s*,\s*/).some(n=>n===target||n.includes(target)||target.includes(n))}
-
-/* Rebuild shared learning from a stable pre-tournament snapshot. */
 
 function duoRecalculateSharedLearning(state){
 
@@ -910,7 +962,7 @@ function duoRecalculateSharedLearning(state){
 
 }
 
-async function duoGenerate(){if(duoBusy)return;duoSetBusy(true);document.getElementById("duoGenerateStatus").textContent="Combining both music profiles and searching Spotify...";try{if(!spotifyToken())throw Error("Connect Spotify on this phone before generating the tournament.");let r=await duoGetRoom(),state=r.tournament_state||{},ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);if(keys.length<2)throw Error("Both players must submit their music profiles first.");if(keys.some(k=>!ready[k].taste))throw Error("Both players need to submit updated taste profiles. Tap Submit my taste & history on both phones.");let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),size=Number(state.size||document.getElementById("duoSize").value),{plans,combined}=duoBuildSearchPlans(ready,state),found=new Map(),searchPlans=plans.slice(0,24),broad=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:world-music"]),queryList=[...searchPlans,...broad.map(query=>({query,type:"broad",weight:0}))];for(let plan of queryList){let songs=[];try{songs=await searchSpotify(plan.query,10)}catch(e){continue}for(let s of songs){if(!s.id||found.has(s.id))continue;let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;if(alreadySeen(s))continue;let matching=combined.filter(a=>duoArtistMatch(s,a.name)),matchScore=matching.reduce((sum,a)=>sum+a.score,0),learned=(state.sharedPreferences||[]).filter(a=>duoArtistMatch(s,a.artist)).reduce((sum,a)=>sum+(Number(a.wins)||0)*2+(Number(a.advances)||0),0),score=plan.type==="taste"?plan.weight+matchScore+learned:matchScore+learned;found.set(s.id,{song:s,score,plan:plan.query})}if(found.size>=size*3)break}let candidates=Array.from(found.values()).sort((a,b)=>b.score-a.score),high=candidates.filter(x=>x.score>0),rest=shuffle(candidates.filter(x=>x.score<=0)),pool=shuffle([...high.slice(0,Math.ceil(size*1.5)),...rest]);if(pool.length<size)throw Error("Spotify only returned "+pool.length+" eligible songs. Try again after both players import their latest Liked Songs.");let chosen=pool.slice(0,size),round=[];for(let i=0;i<chosen.length;i+=2)round.push({id:"m1-"+(i/2),a:chosen[i].song,b:chosen[i+1].song,winner:null});state.size=size;state.status="Tournament in progress";state.bracket={rounds:[round],roundIndex:0,matchIndex:0,champion:null,started_at:new Date().toISOString(),tasteArtists:combined.slice(0,20).map(a=>a.name),learningBase:JSON.parse(JSON.stringify(state.sharedPreferences||[]))};state.history=state.history||[];/* Keep state.ready intact so replacement searches can still exclude both players' known songs. */duoRecalculateSharedLearning(state);await duoSaveState(state);document.getElementById("duoGenerateStatus").textContent="Tournament generated using both players' taste profiles.";await duoRefreshRoom()}catch(e){document.getElementById("duoGenerateStatus").textContent=e.message}finally{duoSetBusy(false)}}
+async function duoGenerate(){if(duoBusy)return;duoSetBusy(true);document.getElementById("duoGenerateStatus").textContent="Combining both music profiles and searching Spotify...";try{if(!spotifyToken())throw Error("Connect Spotify on this phone before generating the tournament.");let r=await duoGetRoom(),state=r.tournament_state||{},ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);if(keys.length<2)throw Error("Both players must submit their music profiles first.");if(keys.some(k=>!ready[k].taste))throw Error("Both players need to submit updated taste profiles. Tap Submit my taste & history on both phones.");let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),size=Number(state.size||document.getElementById("duoSize").value),{plans,combined}=duoBuildSearchPlans(ready,state),found=new Map(),searchPlans=plans.slice(0,24),broad=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:world-music"]),queryList=[...searchPlans,...broad.map(query=>({query,type:"broad",weight:0}))];for(let plan of queryList){let songs=[];try{songs=await searchSpotify(plan.query,10)}catch(e){continue}for(let s of songs){if(!s.id||found.has(s.id))continue;let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;if(alreadySeen(s))continue;let matching=combined.filter(a=>duoArtistMatch(s,a.name)),matchScore=matching.reduce((sum,a)=>sum+a.score,0),learned=(state.sharedPreferences||[]).filter(a=>duoArtistMatch(s,a.artist)).reduce((sum,a)=>sum+(Number(a.wins)||0)*2+(Number(a.advances)||0),0),score=plan.type==="taste"?plan.weight+matchScore+learned:matchScore+learned;found.set(s.id,{song:s,score,plan:plan.query})}if(found.size>=size*3)break}let candidates=Array.from(found.values()).sort((a,b)=>b.score-a.score),high=candidates.filter(x=>x.score>0),rest=shuffle(candidates.filter(x=>x.score<=0)),pool=shuffle([...high.slice(0,Math.ceil(size*1.5)),...rest]);if(pool.length<size)throw Error("Spotify only returned "+pool.length+" eligible songs. Try again after both players import their latest Liked Songs.");let chosen=pool.slice(0,size),round=[];for(let i=0;i<chosen.length;i+=2)round.push({id:"m1-"+(i/2),a:chosen[i].song,b:chosen[i+1].song,winner:null});state.size=size;state.status="Tournament in progress";state.bracket={rounds:[round],roundIndex:0,matchIndex:0,champion:null,started_at:new Date().toISOString(),tasteArtists:combined.slice(0,20).map(a=>a.name),learningBase:JSON.parse(JSON.stringify(state.sharedPreferences||[]))};state.history=state.history||[];duoRecalculateSharedLearning(state);await duoSaveState(state);document.getElementById("duoGenerateStatus").textContent="Tournament generated using both players' taste profiles.";await duoRefreshRoom()}catch(e){document.getElementById("duoGenerateStatus").textContent=e.message}finally{duoSetBusy(false)}}
 
 function currentDuoMatch(state){let b=state.bracket;if(!b||!b.rounds)return null;let round=b.rounds[b.roundIndex];return round?.[b.matchIndex]||null}
 
