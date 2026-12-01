@@ -326,7 +326,7 @@ nav button.active{color:var(--accent)}
 
 <p class="muted">Your personal music discovery journey.</p>
 
-<p class="muted">Version 3.2 · Learning edition</p>
+<p class="muted">Version 3.3 · Smarter Recommendations</p>
 
 </div>
 
@@ -368,6 +368,20 @@ const VERIFIER_KEY="tunetrail-spotify-verifier";
 
 const STATE_KEY="tunetrail-spotify-state";
 
+const STYLE_POOL=[
+
+"synthpop","new wave","electropop","dance pop","indie pop",
+
+"funk pop","indie electronic","alternative dance","vocal house",
+
+"80s dance pop","2000s electronic pop","funky R&B",
+
+"post-disco","dance-rock","electro-funk","synth-funk",
+
+"indie dance","new romantic","alternative pop","nu-disco"
+
+];
+
 function loadData(){
 
 try{
@@ -384,7 +398,9 @@ ratings:saved.ratings,
 
 seen:Array.isArray(saved.seen)?saved.seen:[],
 
-spotifyLiked:Array.isArray(saved.spotifyLiked)?saved.spotifyLiked:[]
+spotifyLiked:Array.isArray(saved.spotifyLiked)?saved.spotifyLiked:[],
+
+recommendationMeta:saved.recommendationMeta&&typeof saved.recommendationMeta==="object"?saved.recommendationMeta:{}
 
 };
 
@@ -392,7 +408,7 @@ spotifyLiked:Array.isArray(saved.spotifyLiked)?saved.spotifyLiked:[]
 
 }catch(e){console.error(e)}
 
-return{ratings:[],seen:[],spotifyLiked:[]};
+return{ratings:[],seen:[],spotifyLiked:[],recommendationMeta:{}};
 
 }
 
@@ -403,8 +419,6 @@ let current=null;
 let selected=0;
 
 let requestNumber=0;
-
-let currentReason="";
 
 function save(){
 
@@ -736,6 +750,24 @@ return String(song.title||"").trim().toLowerCase()+"|"+String(song.artist||"").t
 
 }
 
+function getMeta(){
+
+if(!data.recommendationMeta||typeof data.recommendationMeta!=="object")data.recommendationMeta={};
+
+const m=data.recommendationMeta;
+
+if(!Array.isArray(m.recentStyles))m.recentStyles=[];
+
+if(!Array.isArray(m.recentArtists))m.recentArtists=[];
+
+if(!Array.isArray(m.recentTrackIds))m.recentTrackIds=[];
+
+if(!Array.isArray(m.recentTrackKeys))m.recentTrackKeys=[];
+
+return m;
+
+}
+
 function isSpotifyLiked(song){
 
 if(!song)return false;
@@ -756,7 +788,17 @@ return data.ratings.some(r=>(r.id&&String(r.id)===String(song.id))||trackKey(r)=
 
 function alreadySeen(song){
 
-return data.seen.includes(String(song.id))||alreadyRated(song)||isSpotifyLiked(song);
+const m=getMeta();
+
+return data.seen.includes(String(song.id))||
+
+alreadyRated(song)||
+
+isSpotifyLiked(song)||
+
+m.recentTrackIds.includes(String(song.id))||
+
+m.recentTrackKeys.includes(trackKey(song));
 
 }
 
@@ -832,8 +874,6 @@ button.disabled=!spotifyToken();
 
 }
 
-// Spotify Search currently supports a maximum of 10 results per request.
-
 async function searchSpotify(term,limit=10){
 
 const safeLimit=Math.max(1,Math.min(10,Number(limit)||10));
@@ -846,7 +886,7 @@ return(response.tracks?.items||[]).map(normaliseSpotify);
 
 }
 
-// Build a profile from the user's actual ratings.
+// Build an artist profile from all ratings, including older backup formats.
 
 function getArtistProfile(){
 
@@ -855,6 +895,8 @@ const artists={};
 data.ratings.forEach(r=>{
 
 const score=Number(r.score??r.rating??0);
+
+if(!score)return;
 
 const names=String(r.artist||"").split(/\s*,\s*/).filter(Boolean);
 
@@ -890,9 +932,9 @@ const profile=getArtistProfile();
 
 return{
 
-loved:profile.filter(a=>a.average>=8).slice(0,12),
+loved:profile.filter(a=>a.average>=8),
 
-liked:profile.filter(a=>a.average>=7&&a.average<8).slice(0,10),
+liked:profile.filter(a=>a.average>=7&&a.average<8),
 
 disliked:profile.filter(a=>a.average<=3.5),
 
@@ -902,95 +944,21 @@ neutral:profile.filter(a=>a.average>3.5&&a.average<7)
 
 }
 
-// Search plans combine artists the user loves with adjacent styles.
+function songArtistNames(song){
 
-// These are ordinary Spotify text searches, not unsupported audio-feature calls.
+return String(song.artist||"").split(/\s*,\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
 
-function buildSearchPlans(){
+}
 
-const p=getRatingProfile();
+function artistMatchesSong(name,song){
 
-const plans=[];
-
-p.loved.slice(0,5).forEach(a=>{
-
-plans.push({
-
-query:'artist:"'+a.name.replace(/"/g,"")+'"',
-
-type:"favorite",
-
-artist:a.name,
-
-weight:a.average
-
-});
-
-});
-
-p.liked.slice(0,3).forEach(a=>{
-
-plans.push({
-
-query:'artist:"'+a.name.replace(/"/g,"")+'"',
-
-type:"liked",
-
-artist:a.name,
-
-weight:a.average
-
-});
-
-});
-
-const styles=[
-
-"synthpop",
-
-"new wave",
-
-"electropop",
-
-"dance pop",
-
-"indie pop",
-
-"funk pop",
-
-"indie electronic",
-
-"alternative dance",
-
-"vocal house",
-
-"80s dance pop",
-
-"2000s electronic pop",
-
-"funky R&B"
-
-];
-
-const ratedCount=data.ratings.length;
-
-const styleCount=ratedCount<5?styles.length:Math.max(5,styles.length-2);
-
-const shuffled=styles.slice().sort(()=>Math.random()-.5);
-
-shuffled.slice(0,styleCount).forEach(style=>{
-
-plans.push({query:style,type:"style",style:style,weight:6});
-
-});
-
-return plans.sort(()=>Math.random()-.5);
+return songArtistNames(song).includes(String(name).toLowerCase());
 
 }
 
 function artistAverage(song,profile){
 
-const names=String(song.artist||"").split(/\s*,\s*/).map(x=>x.toLowerCase());
+const names=songArtistNames(song);
 
 const matches=profile.filter(a=>names.includes(a.name.toLowerCase()));
 
@@ -1000,51 +968,203 @@ return matches.reduce((sum,a)=>sum+a.average,0)/matches.length;
 
 }
 
+function matchingRatedArtists(song,profile){
+
+const names=songArtistNames(song);
+
+return profile.filter(a=>names.includes(a.name.toLowerCase()));
+
+}
+
 function artistIsDisliked(song,profile){
 
-const names=String(song.artist||"").split(/\s*,\s*/).map(x=>x.toLowerCase());
+const names=songArtistNames(song);
 
 return profile.some(a=>a.average<=3.5&&names.includes(a.name.toLowerCase()));
 
 }
 
+function shuffle(items){
+
+const result=items.slice();
+
+for(let i=result.length-1;i>0;i--){
+
+const j=Math.floor(Math.random()*(i+1));
+
+[result[i],result[j]]=[result[j],result[i]];
+
+}
+
+return result;
+
+}
+
+// Keep recent styles out of the next few discovery rounds.
+
+function chooseStyles(count){
+
+const meta=getMeta();
+
+const recent=new Set(meta.recentStyles);
+
+let choices=shuffle(STYLE_POOL.filter(s=>!recent.has(s)));
+
+if(choices.length<count)choices=choices.concat(shuffle(STYLE_POOL.filter(s=>recent.has(s))));
+
+return choices.slice(0,count);
+
+}
+
+// Artist searches are prioritized, but style exploration remains part of discovery.
+
+function buildSearchPlans(){
+
+const p=getRatingProfile();
+
+const plans=[];
+
+const loved=shuffle(p.loved).slice(0,3);
+
+const liked=shuffle(p.liked).slice(0,1);
+
+loved.forEach(a=>{
+
+plans.push({
+
+query:'artist:"'+a.name.replace(/"/g,"")+'"',
+
+type:"favorite",
+
+artist:a.name,
+
+weight:a.average,
+
+count:a.count
+
+});
+
+});
+
+liked.forEach(a=>{
+
+plans.push({
+
+query:'artist:"'+a.name.replace(/"/g,"")+'"',
+
+type:"liked",
+
+artist:a.name,
+
+weight:a.average,
+
+count:a.count
+
+});
+
+});
+
+const styleCount=data.ratings.length<5?4:3;
+
+chooseStyles(styleCount).forEach(style=>{
+
+plans.push({query:style,type:"style",style:style,weight:0});
+
+});
+
+// Interleave artist and style searches so neither completely dominates.
+
+const artistPlans=plans.filter(p=>p.type!=="style");
+
+const stylePlans=plans.filter(p=>p.type==="style");
+
+const ordered=[];
+
+while(artistPlans.length||stylePlans.length){
+
+if(artistPlans.length)ordered.push(artistPlans.shift());
+
+if(stylePlans.length)ordered.push(stylePlans.shift());
+
+}
+
+return ordered;
+
+}
+
 function explainRecommendation(song,plan,profile){
 
-const avg=artistAverage(song,profile);
+const matches=matchingRatedArtists(song,profile);
 
-if(plan.type==="favorite"){
+const exactPlanMatch=plan.artist&&artistMatchesSong(plan.artist,song);
 
-return"Your high ratings for "+plan.artist+" helped guide this pick. TuneTrail is exploring more music from an artist you've shown strong appreciation for.";
+if(matches.length){
 
-}
+const best=matches.sort((a,b)=>b.average-a.average)[0];
 
-if(plan.type==="liked"){
-
-return"You've rated "+plan.artist+" positively. TuneTrail is using that artist as a starting point to explore more music you might enjoy.";
+return"You've rated "+best.name+" an average of "+best.average.toFixed(1)+"/10 across "+best.count+" "+(best.count===1?"song":"songs")+". TuneTrail is using your own ratings to give this artist more attention.";
 
 }
 
-if(avg!==null&&avg>=8){
+if(plan.type==="favorite"&&exactPlanMatch){
 
-return"You've rated this artist highly before. TuneTrail is giving artists you've enjoyed a little extra priority.";
-
-}
-
-if(avg!==null&&avg>=7){
-
-return"This artist has received good ratings from you, so TuneTrail is exploring that familiar territory.";
+return"You've rated "+plan.artist+" an average of "+plan.weight.toFixed(1)+"/10 across "+plan.count+" "+(plan.count===1?"song":"songs")." You haven't rated this particular track, so TuneTrail is exploring more music from an artist you already enjoy.";
 
 }
 
-return'This discovery came from the "'+plan.style+'" search. TuneTrail is exploring one of the styles in your music discovery mix while avoiding songs already in your library.';
+if(plan.type==="liked"&&exactPlanMatch){
+
+return"You've rated "+plan.artist+" positively before. This is another track by that artist for you to judge.";
+
+}
+
+if(plan.type==="favorite"||plan.type==="liked"){
+
+return"Spotify returned this while TuneTrail was searching for "+plan.artist+". The result isn't confirmed to be musically similar; it's a chance to discover something new.";
+
+}
+
+return'This is a style exploration from the "'+plan.style+'" search. TuneTrail is testing this area of music, not claiming it has verified that the song matches your listening taste.';
+
+}
+
+function rememberRecommendation(song,plan){
+
+const m=getMeta();
+
+if(plan.type==="style"){
+
+m.recentStyles.unshift(plan.style);
+
+m.recentStyles=[...new Set(m.recentStyles)].slice(0,8);
+
+}
+
+songArtistNames(song).forEach(name=>{
+
+const original=String(song.artist||"").split(/\s*,\s*/).find(a=>a.trim().toLowerCase()===name);
+
+if(original)m.recentArtists.unshift(original);
+
+});
+
+m.recentArtists=[...new Set(m.recentArtists)].slice(0,12);
+
+if(song.id)m.recentTrackIds.unshift(String(song.id));
+
+m.recentTrackIds=m.recentTrackIds.slice(0,40);
+
+m.recentTrackKeys.unshift(trackKey(song));
+
+m.recentTrackKeys=m.recentTrackKeys.slice(0,40);
+
+save();
 
 }
 
 function showSong(song,reason=""){
 
 current=song;
-
-currentReason=reason;
 
 selected=0;
 
@@ -1122,7 +1242,7 @@ return;
 
 }
 
-message.textContent="Learning from your ratings...";
+message.textContent="Building your next discovery...";
 
 another.disabled=true;
 
@@ -1134,9 +1254,7 @@ const profile=getArtistProfile();
 
 let pool=[];
 
-let usedPlans=[];
-
-const maxPlans=Math.min(plans.length,9);
+const maxPlans=Math.min(plans.length,7);
 
 for(let i=0;i<maxPlans;i++){
 
@@ -1150,13 +1268,7 @@ if(thisRequest!==requestNumber)return;
 
 const fresh=results.filter(song=>!alreadySeen(song)&&!artistIsDisliked(song,profile));
 
-if(fresh.length){
-
 fresh.forEach(song=>pool.push({song,plan}));
-
-usedPlans.push(plan);
-
-}
 
 }catch(error){
 
@@ -1164,7 +1276,7 @@ console.warn("Recommendation search failed:",plan.query,error);
 
 }
 
-if(pool.length>=35)break;
+if(pool.length>=45)break;
 
 }
 
@@ -1172,13 +1284,13 @@ if(thisRequest!==requestNumber)return;
 
 if(!pool.length){
 
-message.textContent="No new songs found from those searches. Try a manual Spotify search or import your latest Liked Songs.";
+message.textContent="No fresh songs found this time. Try another discovery or use Spotify search.";
 
 return;
 
 }
 
-// Remove duplicate tracks returned by multiple searches.
+// Deduplicate tracks returned by more than one search.
 
 const unique=new Map();
 
@@ -1192,23 +1304,65 @@ if(!unique.has(key))unique.set(key,item);
 
 pool=Array.from(unique.values());
 
-// Rank candidates using ratings from their artists, plus the search strategy.
+const meta=getMeta();
 
 pool.forEach(item=>{
 
-const avg=artistAverage(item.song,profile);
+const song=item.song;
+
+const plan=item.plan;
+
+const matches=matchingRatedArtists(song,profile);
+
+const avg=artistAverage(song,profile);
 
 let score=0;
 
-if(avg!==null)score+=(avg-5)*1.8;
+// Strongly reward artists the user has rated highly.
 
-if(item.plan.type==="favorite")score+=2.5;
+if(avg!==null){
 
-if(item.plan.type==="liked")score+=1.2;
+if(avg>=9)score+=7;
 
-if(item.plan.type==="style")score+=0.5;
+else if(avg>=8)score+=5;
 
-score+=Math.random()*2.5;
+else if(avg>=7)score+=2.5;
+
+else if(avg>=5)score+=0.5;
+
+}
+
+// Reward results that actually match the artist search.
+
+if(plan.artist&&artistMatchesSong(plan.artist,song)){
+
+if(plan.type==="favorite")score+=4;
+
+if(plan.type==="liked")score+=2.5;
+
+}
+
+// Do not reward a search term as if it were proof of musical similarity.
+
+if(plan.type==="style")score+=0.5;
+
+// Slightly favor unfamiliar artists to keep discovery moving.
+
+if(!matches.length)score+=1.25;
+
+// Avoid repeatedly returning to the same artists.
+
+const recentlySeenArtist=songArtistNames(song).some(name=>
+
+meta.recentArtists.some(old=>old.toLowerCase()===name)
+
+);
+
+if(recentlySeenArtist)score-=2.5;
+
+// Small randomness keeps the results from becoming completely predictable.
+
+score+=Math.random()*1.8;
 
 item.score=score;
 
@@ -1216,17 +1370,19 @@ item.score=score;
 
 pool.sort((a,b)=>b.score-a.score);
 
-// Select randomly from the better candidates to retain variety.
+// Pick from the strongest candidates, not simply the first Spotify result.
 
-const shortlist=pool.slice(0,Math.min(7,pool.length));
+const shortlist=pool.slice(0,Math.min(8,pool.length));
 
 const chosen=shortlist[Math.floor(Math.random()*shortlist.length)];
 
 const reason=explainRecommendation(chosen.song,chosen.plan,profile);
 
+rememberRecommendation(chosen.song,chosen.plan);
+
 showSong(chosen.song,reason);
 
-message.textContent="Recommendation shaped by your ratings.";
+message.textContent="Recommendation shaped by your ratings and recent discoveries.";
 
 }catch(error){
 
@@ -1440,13 +1596,15 @@ const profile=getRatingProfile();
 
 const profileParts=[];
 
-if(profile.loved.length)profileParts.push("Your favorites: "+profile.loved.slice(0,5).map(a=>a.name).join(", "));
+if(profile.loved.length)profileParts.push("Your favorites: "+profile.loved.slice(0,6).map(a=>a.name+" ("+a.average.toFixed(1)+"/10)").join(", "));
 
 if(profile.liked.length)profileParts.push("Artists you're enjoying: "+profile.liked.slice(0,5).map(a=>a.name).join(", "));
 
 if(profile.disliked.length)profileParts.push("Artists TuneTrail is steering away from: "+profile.disliked.slice(0,5).map(a=>a.name).join(", "));
 
 if(!profileParts.length)profileParts.push("Rate more songs to help TuneTrail identify your favorite artists and learn what to avoid.");
+
+profileParts.push("Recommendations now rotate between artists you've rated and new style explorations. Style searches are discovery experiments, not confirmed sound-alike matches.");
 
 document.getElementById("profile").innerHTML=profileParts.map(x=>"<p>"+escapeHTML(x)+"</p>").join("");
 
@@ -1562,7 +1720,9 @@ ratings:imported.ratings,
 
 seen:Array.isArray(imported.seen)?imported.seen:[],
 
-spotifyLiked:Array.isArray(imported.spotifyLiked)?imported.spotifyLiked:[]
+spotifyLiked:Array.isArray(imported.spotifyLiked)?imported.spotifyLiked:[],
+
+recommendationMeta:imported.recommendationMeta&&typeof imported.recommendationMeta==="object"?imported.recommendationMeta:{}
 
 };
 
