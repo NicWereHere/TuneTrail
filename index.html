@@ -10,143 +10,347 @@
 
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 
-<meta name="theme-color" content="#101014">
+<meta name="theme-color" content="#090a12">
 
 <title>TuneTrail</title>
 
 <style>
 
-:root{--bg:#101014;--panel:#1c1b23;--text:#f5f4f8;--muted:#92919e;--accent:#a78bfa;--line:#30303a;--spotify:#1ed760}
+:root{
+
+--bg:#090a12;--panel:#151725;--panel2:#1b1e30;--text:#f5f5ff;
+
+--muted:#9296ad;--accent:#a78bfa;--blue:#69b8ff;--line:#292d43;
+
+--spotify:#1ed760;--glow:#9b7cff;
+
+}
 
 *{box-sizing:border-box}
 
-body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding-bottom:115px}
+html{scroll-behavior:smooth}
 
-header{padding:25px 22px 15px;display:flex;justify-content:space-between;align-items:center}
+body{
 
-.logo{font-size:27px;font-weight:800;letter-spacing:-1px}
+margin:0;background:
 
-.logo span{color:var(--accent)}
+radial-gradient(ellipse at 15% -10%,#29204b66,transparent 45%),
 
-.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+radial-gradient(ellipse at 100% 40%,#102b4560,transparent 40%),
 
-#saved{font-size:13px;color:var(--muted)}
+var(--bg);
+
+color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+padding-bottom:110px;min-height:100vh;
+
+}
+
+button,input{font:inherit}
+
+button{transition:transform .2s,background .2s,border-color .2s,box-shadow .2s}
+
+button:active{transform:scale(.97)}
+
+header{
+
+padding:25px 22px 17px;display:flex;justify-content:space-between;
+
+align-items:center;max-width:590px;margin:auto;
+
+}
+
+.brand{display:flex;align-items:center;gap:12px}
+
+.logo-mark{
+
+width:45px;height:45px;border-radius:15px;display:grid;place-items:center;
+
+background:linear-gradient(145deg,#34265d,#172a48);
+
+border:1px solid #8c76d94d;box-shadow:0 5px 25px #7655d52c;
+
+position:relative;overflow:hidden;
+
+}
+
+.logo-mark:after{
+
+content:"";position:absolute;inset:-50%;background:linear-gradient(110deg,transparent 40%,#ffffff20 50%,transparent 60%);
+
+transform:translateX(-100%);animation:shimmer 5s infinite;
+
+}
+
+.logo-mark svg{width:30px;height:30px;position:relative;z-index:1}
+
+.logo{font-size:25px;font-weight:850;letter-spacing:-1.2px}
+
+.logo span{background:linear-gradient(100deg,#c3a6ff,#76c7ff);background-clip:text;color:transparent}
+
+.sub{font-size:9px;color:var(--muted);letter-spacing:2.1px;margin-top:5px;font-weight:700}
+
+#saved{
+
+font-size:11px;color:#a9e9c0;background:#18312680;border:1px solid #2b66454d;
+
+padding:7px 10px;border-radius:30px;
+
+}
 
 main{max-width:540px;margin:auto;padding:12px 22px}
 
-.section{display:none;animation:fade .3s ease}
+.section{display:none;animation:pageIn .45s cubic-bezier(.2,.8,.2,1)}
 
 .section.active{display:block}
 
-@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 
-h1{font-size:31px;letter-spacing:-1.2px;margin:14px 0 7px}
+@keyframes shimmer{to{transform:translateX(100%)}}
 
-h2{letter-spacing:-.5px}
+@keyframes pulse{50%{transform:scale(1.08);opacity:.7}}
 
-h3{margin-top:30px}
+@keyframes float{50%{transform:translateY(-7px)}}
+
+@keyframes glow{50%{box-shadow:0 20px 70px #7954e65c,0 0 30px #4f9bff20}}
+
+@keyframes equalize{0%,100%{transform:scaleY(.35)}50%{transform:scaleY(1)}}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+
+h1{font-size:32px;letter-spacing:-1.5px;margin:14px 0 8px;font-weight:820}
+
+h2{letter-spacing:-.7px}
+
+h3{margin-top:30px;font-size:17px;letter-spacing:-.3px}
 
 .muted{color:var(--muted)}
 
-.intro{font-size:15px;line-height:1.5}
+.intro{font-size:14px;line-height:1.6}
 
-.art{width:min(76vw,320px);aspect-ratio:1;margin:26px auto 23px;border-radius:24px;overflow:hidden;background:linear-gradient(140deg,#342b55,#171923,#604c82);display:grid;place-items:center;box-shadow:0 20px 60px #0008}
+.hero-line{width:44px;height:3px;border-radius:5px;background:linear-gradient(90deg,var(--accent),var(--blue));margin:17px 0}
 
-.art img{width:100%;height:100%;object-fit:cover}
+.art{
 
-.art.empty:after{content:"♪";font-size:105px;color:#c3a9fa;animation:pulse 2.5s infinite}
+width:min(76vw,320px);aspect-ratio:1;margin:27px auto 25px;
 
-@keyframes pulse{50%{transform:scale(1.12);opacity:.65}}
+border-radius:27px;overflow:hidden;position:relative;
+
+background:linear-gradient(145deg,#30234f,#131b31 60%,#263c5c);
+
+display:grid;place-items:center;
+
+box-shadow:0 20px 65px #0009,0 0 35px #8059e52b;
+
+border:1px solid #ffffff16;animation:glow 5s ease-in-out infinite;
+
+}
+
+.art:before{
+
+content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+
+background:linear-gradient(135deg,#ffffff16,transparent 35%,transparent 70%,#8e7aff18);
+
+}
+
+.art img{width:100%;height:100%;object-fit:cover;animation:artIn .6s ease}
+
+@keyframes artIn{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+
+.art.empty:after{content:"♪";font-size:110px;color:#c3a9fa;animation:float 3s ease-in-out infinite;text-shadow:0 0 35px #b28aff88}
 
 .song{text-align:center}
 
-.song h2{font-size:26px;margin:8px 0}
+.song h2{font-size:26px;margin:9px 0 5px;font-weight:800}
 
-.song p{color:var(--muted);margin:0}
+.song p{color:var(--muted);margin:0;font-size:14px}
 
-.album{font-size:12px;color:var(--muted);margin-top:8px}
+.album{font-size:11px;color:var(--muted);margin-top:8px}
 
-.why{margin:19px 0 0;padding:15px 16px;background:var(--panel);border:1px solid var(--line);border-radius:15px;text-align:left}
+.why{
 
-.why-label{font-size:10px;letter-spacing:1.7px;color:var(--accent);font-weight:750}
+margin:20px 0 0;padding:16px;background:linear-gradient(135deg,#1b1c30,#151827);
 
-.why p{font-size:13px;line-height:1.5;color:#c8c5d1;margin:8px 0 0}
+border:1px solid #9d83ff35;border-radius:17px;text-align:left;
 
-.rating-title{text-align:center;font-size:19px;font-weight:700;margin-top:30px}
+box-shadow:0 8px 25px #0002;
 
-.ratings{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
+}
 
-.ratings button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 0;border-radius:9px;font-size:13px}
+.why-label{font-size:9px;letter-spacing:1.8px;color:#c0a7ff;font-weight:850}
 
-.ratings button.selected{background:var(--accent);color:#17121f;border-color:var(--accent)}
+.why p{font-size:12px;line-height:1.65;color:#c8c9dc;margin:9px 0 0}
 
-.rate-label{text-align:center;color:var(--muted);margin-top:13px;font-size:13px}
+.rating-title{text-align:center;font-size:17px;font-weight:750;margin-top:30px}
 
-.primary,.secondary,.spotify-button{width:100%;border-radius:14px;padding:17px;font-size:16px;font-weight:650;cursor:pointer}
+.ratings{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:15px}
 
-.primary{background:var(--accent);color:#17121f;border:0;margin-top:18px}
+.ratings button{
 
-.primary:disabled{opacity:.4}
+background:#171a29;border:1px solid #30344a;color:var(--text);
 
-.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line);margin-top:10px}
+padding:12px 0;border-radius:10px;font-size:12px;font-weight:650;
+
+}
+
+.ratings button.selected{
+
+background:linear-gradient(140deg,#c0a4ff,#79bdff);color:#111321;
+
+border-color:transparent;box-shadow:0 0 18px #a78bfa55;
+
+}
+
+.rate-label{text-align:center;color:var(--muted);margin-top:13px;font-size:12px}
+
+.primary,.secondary,.spotify-button{
+
+width:100%;border-radius:14px;padding:16px;font-size:14px;font-weight:750;cursor:pointer;
+
+}
+
+.primary{
+
+background:linear-gradient(105deg,#b69aff,#80bfff);color:#111321;border:0;
+
+margin-top:18px;box-shadow:0 7px 22px #9674ed35;
+
+}
+
+.primary:disabled{opacity:.4;box-shadow:none}
+
+.secondary{
+
+background:linear-gradient(140deg,#1c2032,#171a29);color:var(--text);
+
+border:1px solid #353950;margin-top:10px;
+
+}
+
+.secondary:active{border-color:var(--accent)}
 
 .spotify-button{background:var(--spotify);color:#071b0d;border:0;margin-top:12px}
 
 button:disabled{opacity:.5}
 
-.search{width:100%;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:16px;margin-top:20px;outline:none}
+.search{
 
-.search:focus{border-color:var(--accent)}
+width:100%;padding:16px;border:1px solid #343950;border-radius:14px;
 
-.result{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+background:#151827;color:var(--text);font-size:15px;margin-top:20px;outline:none;
 
-.result img{width:60px;height:60px;border-radius:9px;object-fit:cover;background:var(--panel)}
+transition:border-color .2s,box-shadow .2s;
 
-.result strong{font-size:14px;display:block}
+}
 
-.result small{color:var(--muted);display:block;margin-top:5px}
+.search:focus{border-color:var(--accent);box-shadow:0 0 0 3px #a78bfa20}
 
-.history{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.result{
 
-.history strong{display:block;font-size:14px}
+display:flex;align-items:center;gap:13px;padding:13px 0;
 
-.history small{color:var(--muted);display:block;margin-top:5px}
+border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;
 
-.score{color:var(--accent);font-weight:750}
+}
+
+.result:active{background:#ffffff08}
+
+.result img{width:59px;height:59px;border-radius:11px;object-fit:cover;background:var(--panel)}
+
+.result strong{font-size:13px;display:block}
+
+.result small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+
+.history{
+
+padding:15px 13px;margin:8px 0;background:#151827a8;border:1px solid #ffffff0a;
+
+border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+
+}
+
+.history strong{display:block;font-size:13px}
+
+.history small{color:var(--muted);display:block;margin-top:5px;font-size:11px}
+
+.score{color:#c2a6ff;font-weight:800}
 
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
 
-.stat{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px}
+.stat{
 
-.stat strong{display:block;font-size:30px;margin-top:10px}
+background:linear-gradient(145deg,#1a1d2e,#141725);
 
-.tag{display:inline-block;padding:9px 13px;background:var(--panel);border-radius:30px;margin:5px 4px 5px 0;color:#c5afff;font-size:12px}
+border:1px solid #ffffff10;padding:18px;border-radius:17px;
+
+box-shadow:0 8px 25px #0002;
+
+}
+
+.stat strong{display:block;font-size:29px;margin-top:10px;letter-spacing:-1px}
+
+.tag{
+
+display:inline-block;padding:9px 13px;background:#28213e;border:1px solid #a78bfa25;
+
+border-radius:30px;margin:5px 4px 5px 0;color:#d0bcff;font-size:11px;
+
+}
 
 .empty{text-align:center;padding:30px 15px;color:var(--muted);line-height:1.6}
 
-.status{text-align:center;color:var(--accent);font-size:13px;line-height:1.5;min-height:22px;margin-top:12px}
+.status{text-align:center;color:#bca5ff;font-size:12px;line-height:1.5;min-height:22px;margin-top:12px}
 
-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#15151bee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 3px max(15px,env(safe-area-inset-bottom))}
+nav{
 
-nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:6px;align-items:center}
+position:fixed;z-index:10;bottom:0;left:0;right:0;
 
-nav button b{font-size:21px;font-weight:400}
+background:#101321eF;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
 
-nav button.active{color:var(--accent)}
+border-top:1px solid #ffffff13;display:flex;justify-content:space-around;
 
-.setting-card{margin-top:16px}
+padding:11px 3px max(15px,env(safe-area-inset-bottom));
 
-.setting-card p{line-height:1.5}
+box-shadow:0 -10px 35px #0003;
+
+}
+
+nav button{
+
+background:none;border:0;color:#777f9b;font-size:10px;display:flex;
+
+flex-direction:column;gap:5px;align-items:center;min-width:52px;
+
+font-weight:650;padding:2px 5px;
+
+}
+
+nav button b{font-size:21px;font-weight:400;line-height:22px}
+
+nav button.active{color:#c4a9ff}
+
+nav button.active b{text-shadow:0 0 15px #a78bfa}
+
+.setting-card{margin-top:15px}
+
+.setting-card p{line-height:1.5;font-size:13px}
 
 .file-input{width:100%;margin-top:15px;color:var(--muted)}
 
 .connection-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#777;margin-right:7px}
 
-.connection-dot.on{background:var(--spotify)}
+.connection-dot.on{background:var(--spotify);box-shadow:0 0 10px #1ed76088}
 
 .progress{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
 
-.progress div{height:100%;width:0;background:var(--spotify);transition:width .2s}
+.progress div{height:100%;width:0;background:linear-gradient(90deg,#1ed760,#8bffc0);transition:width .2s}
+
+@media(prefers-reduced-motion:reduce){
+
+*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+
+}
 
 </style>
 
@@ -156,11 +360,27 @@ nav button.active{color:var(--accent)}
 
 <header>
 
+<div class="brand">
+
+<div class="logo-mark">
+
+<svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+
+<path d="M5 25V23M12 32V16M19 39V9M26 30V18M33 35V13M40 26V22" stroke="#C9B3FF" stroke-width="3.5" stroke-linecap="round"/>
+
+<path d="M5 25V23M12 32V16M19 39V9M26 30V18M33 35V13M40 26V22" stroke="#77C5FF" stroke-width="1" stroke-linecap="round" opacity=".7"/>
+
+</svg>
+
+</div>
+
 <div>
 
 <div class="logo">Tune<span>Trail</span></div>
 
 <div class="sub">YOUR MUSIC DISCOVERY</div>
+
+</div>
 
 </div>
 
@@ -175,6 +395,8 @@ nav button.active{color:var(--accent)}
 <h1>Find your next favorite.</h1>
 
 <p class="muted intro">A new song, chosen for your taste.</p>
+
+<div class="hero-line"></div>
 
 <div class="art empty" id="art"></div>
 
@@ -226,6 +448,8 @@ nav button.active{color:var(--accent)}
 
 <p class="muted">Every song you've rated.</p>
 
+<div class="hero-line"></div>
+
 <div id="history"></div>
 
 </section>
@@ -235,6 +459,8 @@ nav button.active{color:var(--accent)}
 <h1>Your favorites.</h1>
 
 <p class="muted">Songs rated 8 or higher.</p>
+
+<div class="hero-line"></div>
 
 <div id="favs"></div>
 
@@ -273,6 +499,8 @@ nav button.active{color:var(--accent)}
 <h1>Settings.</h1>
 
 <p class="muted">Your Spotify connection and TuneTrail data.</p>
+
+<div class="hero-line"></div>
 
 <div class="stat setting-card">
 
@@ -326,7 +554,7 @@ nav button.active{color:var(--accent)}
 
 <p class="muted">Your personal music discovery journey.</p>
 
-<p class="muted">Version 3.3 · Smarter Recommendations</p>
+<p class="muted">Version 3.4 · Visual Edition</p>
 
 </div>
 
