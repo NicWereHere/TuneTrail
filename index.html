@@ -20,27 +20,21 @@
 
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 
-:root{
-
---bg:#FFF5E9;--panel:#FFFCF7;--panel2:#F5E9D9;--text:#17264B;--muted:#59647B;
-
---accent:#1554E8;--blue:#1554E8;--orange:#FF702B;--line:#E6D9C8;--spotify:#1DB954;
-
---song-a:#1554E8;--song-b:#FF702B;--song-glow:rgba(21,84,232,.16);
-
-}
+:root{--bg:#FFF5E9;--panel:#FFFCF7;--panel2:#F5E9D9;--text:#17264B;--muted:#59647B;--accent:#1554E8;--blue:#1554E8;--orange:#FF702B;--line:#E6D9C8;--spotify:#1DB954;--song-a:#1554E8;--song-b:#FF702B;--song-glow:rgba(21,84,232,.16)}
 
 *{box-sizing:border-box}
 
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 
-body{background:var(--bg);color:var(--text);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:500;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);transition:background .3s}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
 
 button,input,select{font:inherit}
 
-button{cursor:pointer;transition:transform .18s,background .18s,border-color .18s,box-shadow .18s}
+button{cursor:pointer;transition:transform .18s,background .18s}
 
 button:active{transform:scale(.97)}
 
@@ -50,29 +44,13 @@ header{flex:none;padding:10px 19px 8px;display:flex;justify-content:space-betwee
 
 .brand{display:flex;align-items:center;gap:10px;min-width:0}
 
-.logo-mark{
-
-width:49px;height:49px;flex:none;border-radius:13px;display:grid;place-items:center;
-
-background:#17264B;box-shadow:0 3px 0 #D8C4A9,0 6px 13px #17264B20;
-
-border:2px solid #17264B;overflow:hidden;transform:skewX(-5deg)
-
-}
+.logo-mark{width:49px;height:49px;flex:none;border-radius:13px;display:grid;place-items:center;background:#17264B;box-shadow:0 3px 0 #D8C4A9,0 6px 13px #17264B20;border:2px solid #17264B;overflow:hidden;transform:skewX(-5deg)}
 
 .logo-mark svg{width:45px;height:45px;display:block}
 
 .brand-wordmark{display:flex;flex-direction:column;justify-content:center;min-width:0}
 
-.brand-name{
-
-font-family:'Righteous',sans-serif;font-size:clamp(24px,6vw,31px);line-height:.95;
-
-letter-spacing:-1.1px;color:#1554E8;transform:skewX(-7deg);transform-origin:left center;
-
-text-shadow:1px 2px 0 #FF702B
-
-}
+.brand-name{font-family:'Righteous',sans-serif;font-size:clamp(24px,6vw,31px);line-height:.95;letter-spacing:-1.1px;color:#1554E8;transform:skewX(-7deg);text-shadow:1px 2px 0 #FF702B}
 
 .brand-name span{color:#17264B}
 
@@ -88,13 +66,11 @@ main{flex:1;min-height:0;width:100%;max-width:650px;margin:auto;padding:0 17px 8
 
 @keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
-h1,h2,h3,.logo,.rating-title,.rating-value,.stat-number,.mode-button,.primary,.secondary,nav button{font-family:'Righteous',sans-serif;font-weight:400}
+h1,h2,h3,.rating-title,.rating-value,.stat-number,.mode-button,.primary,.secondary,nav button{font-family:'Righteous',sans-serif;font-weight:400}
 
-h1{font-size:clamp(25px,6vw,32px);letter-spacing:.1px;margin:5px 0 5px;line-height:1.15;color:#17264B}
+h1{font-size:clamp(25px,6vw,32px);margin:5px 0;line-height:1.15;color:#17264B}
 
-h2{letter-spacing:0}
-
-h3{font-size:16px;margin:14px 0 8px;color:#17264B}
+h2{letter-spacing:0}h3{font-size:16px;margin:14px 0 8px;color:#17264B}
 
 .muted{color:var(--muted)}
 
@@ -128,25 +104,21 @@ h3{font-size:16px;margin:14px 0 8px;color:#17264B}
 
 .art.reveal{animation:artReveal .55s ease both}
 
-@keyframes artReveal{0%{opacity:.15;transform:scale(.83) rotateY(-9deg);filter:blur(5px)}65%{opacity:1;transform:scale(1.035) rotateY(2deg);filter:blur(0)}100%{transform:scale(1) rotateY(0)}}
+@keyframes artReveal{0%{opacity:.15;transform:scale(.83) rotateY(-9deg);filter:blur(5px)}65%{opacity:1;transform:scale(1.035) rotateY(2deg)}100%{transform:scale(1)}}
 
-.art.slide-out-left{animation:slideOutLeft .22s ease-in both}
+.art.slide-out-left{animation:slideOutLeft .22s ease-in both}.art.slide-out-right{animation:slideOutRight .22s ease-in both}
 
-.art.slide-out-right{animation:slideOutRight .22s ease-in both}
-
-.art.slide-in-from-right{animation:slideInFromRight .34s cubic-bezier(.2,.75,.25,1) both}
-
-.art.slide-in-from-left{animation:slideInFromLeft .34s cubic-bezier(.2,.75,.25,1) both}
+.art.slide-in-from-right{animation:slideInFromRight .34s ease both}.art.slide-in-from-left{animation:slideInFromLeft .34s ease both}
 
 @keyframes slideOutLeft{to{opacity:0;transform:translateX(-115%) rotate(-8deg) scale(.9)}}
 
 @keyframes slideOutRight{to{opacity:0;transform:translateX(115%) rotate(8deg) scale(.9)}}
 
-@keyframes slideInFromRight{from{opacity:0;transform:translateX(115%) rotate(8deg) scale(.9)}to{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes slideInFromRight{from{opacity:0;transform:translateX(115%)}to{opacity:1;transform:translateX(0)}}
 
-@keyframes slideInFromLeft{from{opacity:0;transform:translateX(-115%) rotate(-8deg) scale(.9)}to{opacity:1;transform:translateX(0) rotate(0) scale(1)}}
+@keyframes slideInFromLeft{from{opacity:0;transform:translateX(-115%)}to{opacity:1;transform:translateX(0)}}
 
-.swipe-hint{text-align:center;font-size:10px;color:#59647B;margin:3px 0 8px;letter-spacing:.1px;font-weight:600}
+.swipe-hint{text-align:center;font-size:10px;color:#59647B;margin:3px 0 8px;font-weight:600}
 
 .song{text-align:center;animation:songReveal .55s ease both}
 
@@ -162,7 +134,7 @@ h3{font-size:16px;margin:14px 0 8px;color:#17264B}
 
 .song-link{color:#17264B;text-decoration:none}
 
-.spotify-button{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;border-radius:13px;padding:12px;font-size:12px;text-decoration:none;background:#1DB954;color:#062E18;border:0;margin-top:10px;box-shadow:0 5px 15px #1DB95425;font-weight:800}
+.spotify-button{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;border-radius:13px;padding:12px;font-size:12px;text-decoration:none;background:#1DB954;color:#062E18;border:0;margin-top:10px;font-weight:800}
 
 .why{margin:10px 0 0;padding:11px 13px;background:#E8EDFF;border:1px solid #B9CAFF;border-radius:14px;text-align:left}
 
@@ -178,9 +150,7 @@ h3{font-size:16px;margin:14px 0 8px;color:#17264B}
 
 .rating-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
 
-.rating-title{font-size:13px;color:#17264B}
-
-.rating-value{font-size:19px;color:#1554E8;min-width:65px;text-align:right}
+.rating-title{font-size:13px;color:#17264B}.rating-value{font-size:19px;color:#1554E8;min-width:65px;text-align:right}
 
 input[type=range]{width:100%;height:23px;margin:6px 0 0;accent-color:#1554E8;cursor:pointer;display:block}
 
@@ -214,33 +184,23 @@ details.search-panel[open] summary:after{content:"−"}
 
 .search{width:100%;padding:12px;border:1px solid #DCCDBA;border-radius:11px;background:#FFF9F1;color:#17264B;font-size:13px;outline:none}
 
-.search::placeholder{color:#737D91}
+.search::placeholder{color:#737D91}.search:focus{border-color:#1554E8;box-shadow:0 0 0 3px #1554E81A}
 
-.search:focus{border-color:#1554E8;box-shadow:0 0 0 3px #1554E81A}
-
-.search-inner{padding:0 10px 10px}
-
-#searchButton{background:#1554E8;border:0;color:white}
+.search-inner{padding:0 10px 10px}#searchButton{background:#1554E8;border:0;color:white}
 
 .result{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
 
 .result img{width:43px;height:43px;border-radius:8px;object-fit:cover;background:var(--panel2)}
 
-.result strong{font-size:11px;display:block;color:#17264B}
+.result strong{font-size:11px;display:block;color:#17264B}.result small{color:#59647B;display:block;margin-top:3px;font-size:9px}
 
-.result small{color:#59647B;display:block;margin-top:3px;font-size:9px}
-
-.section-head{flex:none}
-
-.scroll-area{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 12px;scrollbar-width:thin}
+.section-head{flex:none}.scroll-area{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 1px 12px;scrollbar-width:thin}
 
 .section-description{font-size:11px;margin:0;color:#59647B;font-weight:600}
 
 .history{padding:11px;margin:6px 0;background:#FFFCF7;border:1px solid #E6D9C8;border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:10px;box-shadow:0 2px 8px #17264B08}
 
-.history-main{min-width:0;flex:1}
-
-.history strong{display:block;font-size:11px;line-height:1.4;color:#17264B}
+.history-main{min-width:0;flex:1}.history strong{display:block;font-size:11px;line-height:1.4;color:#17264B}
 
 .history small{color:#59647B;display:block;margin-top:4px;font-size:9px;font-weight:600}
 
@@ -260,9 +220,7 @@ details.search-panel[open] summary:after{content:"−"}
 
 .empty{text-align:center;padding:24px 12px;color:#59647B;font-size:12px;line-height:1.5;font-weight:600}
 
-.setting-card{margin-top:9px}
-
-.setting-card p{line-height:1.5;font-size:11px;margin:6px 0;color:#59647B}
+.setting-card{margin-top:9px}.setting-card p{line-height:1.5;font-size:11px;margin:6px 0;color:#59647B}
 
 .setting-card strong{font-family:'Righteous',sans-serif;font-size:15px;color:#17264B}
 
@@ -286,9 +244,7 @@ details.search-panel[open] summary:after{content:"−"}
 
 #disconnectButton{background:#FCE8E8;border-color:#E9B9B9;color:#9E3030}
 
-#importButton{background:#1554E8;border:0;color:white}
-
-#importButton:disabled{opacity:.4}
+#importButton{background:#1554E8;border:0;color:white}#importButton:disabled{opacity:.4}
 
 #exportButton{background:#FFF0E5;border-color:#F4C8A9;color:#A94314}
 
@@ -296,43 +252,37 @@ details.search-panel[open] summary:after{content:"−"}
 
 .greeting-input::placeholder{color:#737D91}
 
-nav{flex:none;z-index:10;background:#FFFCF7F2;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #E6D9C8;display:flex;justify-content:space-around;padding:8px 3px max(10px,env(safe-area-inset-bottom));box-shadow:0 -5px 22px #17264B0D}
+nav{flex:none;z-index:10;background:#FFFCF7F2;backdrop-filter:blur(22px);border-top:1px solid #E6D9C8;display:flex;justify-content:space-around;padding:8px 2px max(10px,env(safe-area-inset-bottom));box-shadow:0 -5px 22px #17264B0D}
 
-nav button{background:none;border:0;color:#59647B;font-size:10px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:50px;padding:3px 5px;border-radius:10px}
+nav button{background:none;border:0;color:#59647B;font-size:9px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:0;flex:1;padding:3px 1px;border-radius:10px}
 
-nav button b{font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;line-height:21px}
+nav button b{font-family:'DM Sans',sans-serif;font-size:19px;font-weight:700;line-height:21px}
 
 nav button.active{color:#1554E8;background:#E8EDFF}
 
-@media(max-height:700px){
+.duo-card{background:#FFFCF7;border:1px solid #E6D9C8;border-radius:15px;padding:13px;margin:9px 0;box-shadow:0 3px 12px #17264B08}
 
-header{padding-top:7px;padding-bottom:5px}
+.duo-card h3{margin:0 0 7px}
 
-.logo-mark{width:44px;height:44px}
+.duo-card p{font-size:11px;line-height:1.5;color:#59647B;margin:5px 0}
 
-.logo-mark svg{width:40px;height:40px}
+.duo-input,.duo-select{width:100%;padding:12px;border:1px solid #DCCDBA;border-radius:11px;background:#FFF9F1;color:#17264B;font-size:13px;margin-top:8px}
 
-.brand-name{font-size:25px}
+.duo-code{font-family:'Righteous',sans-serif;font-size:32px;letter-spacing:7px;text-align:center;color:#1554E8;background:#E8EDFF;border:1px dashed #9CB5FF;border-radius:13px;padding:15px;margin:10px 0}
 
-main{padding-left:13px;padding-right:13px}
+.duo-player{padding:10px;border-radius:10px;background:#F5E9D9;margin:6px 0;font-size:12px;font-weight:700}
 
-h1{font-size:24px;margin-top:2px}
+.duo-status{font-size:11px;font-weight:700;color:#1554E8;text-align:center;min-height:17px;margin:8px 0}
 
-.hero-line{margin:6px 0}
+.duo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 
-.art-link{width:min(38vw,145px);margin:5px auto 2px}
+.duo-actions button{margin-top:7px}
 
-.swipe-hint{margin-bottom:5px}
+.duo-small{font-size:10px!important;color:#737D91!important}
 
-.why{margin-top:6px;padding:7px 9px}
+#duoRoomPanel[hidden],#duoSetupPanel[hidden],#duoConnectedPanel[hidden]{display:none}
 
-.why p{font-size:9px}
-
-.rating-area{margin-top:7px;padding:7px 10px}
-
-.primary,.secondary{padding:9px}
-
-}
+@media(max-height:700px){header{padding-top:7px;padding-bottom:5px}.logo-mark{width:44px;height:44px}.logo-mark svg{width:40px;height:40px}.brand-name{font-size:25px}main{padding-left:13px;padding-right:13px}h1{font-size:24px;margin-top:2px}.hero-line{margin:6px 0}.art-link{width:min(38vw,145px);margin:5px auto 2px}.swipe-hint{margin-bottom:5px}.why{margin-top:6px;padding:7px 9px}.why p{font-size:9px}.rating-area{margin-top:7px;padding:7px 10px}.primary,.secondary{padding:9px}}
 
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -350,41 +300,13 @@ h1{font-size:24px;margin-top:2px}
 
 <svg viewBox="0 0 100 100" fill="none" role="img" aria-hidden="true">
 
-<path d="M8 22H65" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/>
-
-<path d="M8 34H48" stroke="#FFF5E9" stroke-width="4" stroke-linecap="round"/>
-
-<path d="M8 46H37" stroke="#1554E8" stroke-width="5" stroke-linecap="round"/>
-
-<path d="M56 20V66" stroke="#FFF5E9" stroke-width="7" stroke-linecap="round"/>
-
-<path d="M56 20L83 13V57" stroke="#FF702B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-
-<path d="M56 66C56 74 50 80 42 80C36 80 32 76 32 70C32 63 38 58 46 58C50 58 53 59 56 62" stroke="#FFF5E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-
-<path d="M83 57C83 65 77 71 69 71C63 71 59 67 59 61" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/>
-
-<path d="M69 10H91V32H69Z" fill="#FFF5E9"/>
-
-<path d="M69 10H80V21H69Z" fill="#17264B"/>
-
-<path d="M80 21H91V32H80Z" fill="#17264B"/>
-
-<path d="M69 32H91" stroke="#FF702B" stroke-width="3"/>
-
-<path d="M13 89H87" stroke="#FF702B" stroke-width="4" stroke-linecap="round"/>
+<path d="M8 22H65" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/><path d="M8 34H48" stroke="#FFF5E9" stroke-width="4" stroke-linecap="round"/><path d="M8 46H37" stroke="#1554E8" stroke-width="5" stroke-linecap="round"/><path d="M56 20V66" stroke="#FFF5E9" stroke-width="7" stroke-linecap="round"/><path d="M56 20L83 13V57" stroke="#FF702B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M56 66C56 74 50 80 42 80C36 80 32 76 32 70C32 63 38 58 46 58C50 58 53 59 56 62" stroke="#FFF5E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M83 57C83 65 77 71 69 71C63 71 59 67 59 61" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/><path d="M69 10H91V32H69Z" fill="#FFF5E9"/><path d="M69 10H80V21H69Z" fill="#17264B"/><path d="M80 21H91V32H80Z" fill="#17264B"/><path d="M69 32H91" stroke="#FF702B" stroke-width="3"/><path d="M13 89H87" stroke="#FF702B" stroke-width="4" stroke-linecap="round"/>
 
 </svg>
 
 </div>
 
-<div class="brand-wordmark" aria-label="TuneTrail">
-
-<div class="brand-name">Tune<span>Trail</span></div>
-
-<div class="brand-stripe"></div>
-
-</div>
+<div class="brand-wordmark"><div class="brand-name">Tune<span>Trail</span></div><div class="brand-stripe"></div></div>
 
 </div>
 
@@ -402,21 +324,13 @@ h1{font-size:24px;margin-top:2px}
 
 <h1>Find your next favorite.</h1>
 
-<p class="muted intro">A new song, chosen for your taste.</p>
-
-<div class="hero-line"></div>
+<p class="muted intro">A new song, chosen for your taste.</p><div class="hero-line"></div>
 
 </div>
 
 <div class="discover-content">
 
-<div class="mode-switch">
-
-<button class="mode-button active" id="forYouMode">✦ For You</button>
-
-<button class="mode-button" id="discoveryMode">⌕ Music Discovery</button>
-
-</div>
+<div class="mode-switch"><button class="mode-button active" id="forYouMode">✦ For You</button><button class="mode-button" id="discoveryMode">⌕ Music Discovery</button></div>
 
 <p class="mode-caption" id="modeCaption">Your entire Liked Songs catalog and ratings shape these recommendations.</p>
 
@@ -430,9 +344,7 @@ h1{font-size:24px;margin-top:2px}
 
 <h2><a id="songLink" class="song-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"><span id="title">Checking Spotify connection...</span></a></h2>
 
-<p id="artist"></p>
-
-<div class="album" id="album"></div>
+<p id="artist"></p><div class="album" id="album"></div>
 
 <a id="spotifyButton" class="spotify-button" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">♫ Open in Spotify ↗</a>
 
@@ -454,71 +366,129 @@ h1{font-size:24px;margin-top:2px}
 
 <div class="status" id="message"></div>
 
-<div class="discover-actions">
+<div class="discover-actions"><button class="secondary" id="anotherButton">↻ Find another</button><button class="secondary" id="openSpotifySearch">⌕ Search Spotify</button></div>
 
-<button class="secondary" id="anotherButton">↻ Find another</button>
-
-<button class="secondary" id="openSpotifySearch">⌕ Search Spotify</button>
-
-</div>
-
-<details class="search-panel" id="searchPanel">
-
-<summary>Search Spotify for a song or artist</summary>
-
-<div class="search-inner">
-
-<input class="search" id="query" placeholder="Try an artist, song or genre">
-
-<button class="secondary" id="searchButton">⌕ Search music</button>
-
-<div id="results"></div>
-
-</div>
-
-</details>
+<details class="search-panel" id="searchPanel"><summary>Search Spotify for a song or artist</summary><div class="search-inner"><input class="search" id="query" placeholder="Try an artist, song or genre"><button class="secondary" id="searchButton">⌕ Search music</button><div id="results"></div></div></details>
 
 </div>
 
 </section>
 
-<section id="library" class="section">
+<section id="library" class="section"><div class="section-head"><h1>Your library.</h1><p class="section-description">Every song you've rated.</p><div class="hero-line"></div></div><div class="scroll-area" id="history"></div></section>
 
-<div class="section-head"><h1>Your library.</h1><p class="section-description">Every song you've rated.</p><div class="hero-line"></div></div>
-
-<div class="scroll-area" id="history"></div>
-
-</section>
-
-<section id="favorites" class="section">
-
-<div class="section-head"><h1>Your favorites.</h1><p class="section-description">Songs rated 80 or higher.</p><div class="hero-line"></div></div>
-
-<div class="scroll-area" id="favs"></div>
-
-</section>
+<section id="favorites" class="section"><div class="section-head"><h1>Your favorites.</h1><p class="section-description">Songs rated 80 or higher.</p><div class="hero-line"></div></div><div class="scroll-area" id="favs"></div></section>
 
 <section id="insights" class="section">
 
 <div class="section-head"><h1>Your music taste.</h1><p class="section-description">Your taste profile grows with every rating.</p></div>
 
+<div class="scroll-area"><div class="stats"><div class="stat"><span class="stat-label">Songs rated</span><strong class="stat-number" id="total">0</strong></div><div class="stat"><span class="stat-label">Average rating</span><strong class="stat-number" id="average">—</strong></div></div>
+
+<h3>Your strongest artists</h3><div id="taste"></div><h3>Your rating breakdown</h3><div id="breakdown" class="muted"></div><h3>Your recommendation balance</h3><div id="balance" class="muted"></div><h3>Your recommendation profile</h3><div id="profile" class="muted"></div></div>
+
+</section>
+
+<!-- DUO BRACKET -->
+
+<section id="duo" class="section">
+
+<div class="section-head"><h1>Duo Bracket.</h1><p class="section-description">Discover music together, one matchup at a time.</p><div class="hero-line"></div></div>
+
 <div class="scroll-area">
 
-<div class="stats">
+<div class="duo-card">
 
-<div class="stat"><span class="stat-label">Songs rated</span><strong class="stat-number" id="total">0</strong></div>
+<h3>Two phones. One music tournament.</h3>
 
-<div class="stat"><span class="stat-label">Average rating</span><strong class="stat-number" id="average">—</strong></div>
+<p>Create a room on one phone, then join it from the other phone using the room code. Your Spotify accounts, ratings, and personal libraries stay separate.</p>
+
+<p class="duo-small">Both devices need an internet connection. Keep TuneTrail open while testing the room.</p>
 
 </div>
 
-<h3>Your strongest artists</h3><div id="taste"></div>
+<div id="duoRoomPanel">
 
-<h3>Your rating breakdown</h3><div id="breakdown" class="muted"></div>
+<div class="duo-card">
 
-<h3>Your recommendation balance</h3><div id="balance" class="muted"></div>
+<h3>Create a room</h3>
 
-<h3>Your recommendation profile</h3><div id="profile" class="muted"></div>
+<p>Start a new shared room. You'll receive a six-character invite code.</p>
+
+<input class="duo-input" id="duoNameCreate" maxlength="24" placeholder="Your name in the room">
+
+<button class="primary" id="duoCreateButton">＋ Create Duo Room</button>
+
+</div>
+
+<div class="duo-card">
+
+<h3>Join a room</h3>
+
+<p>Enter the code shown on the other phone.</p>
+
+<input class="duo-input" id="duoNameJoin" maxlength="24" placeholder="Your name in the room">
+
+<input class="duo-input" id="duoJoinCode" maxlength="6" placeholder="Six-character room code" autocapitalize="characters" style="text-transform:uppercase;letter-spacing:3px">
+
+<button class="primary" id="duoJoinButton">Join Room</button>
+
+</div>
+
+</div>
+
+<div id="duoConnectedPanel" hidden>
+
+<div class="duo-card">
+
+<h3>Your shared room</h3>
+
+<div class="duo-code" id="duoRoomCode">------</div>
+
+<div class="duo-actions"><button class="secondary" id="duoCopyButton">Copy invite code</button><button class="secondary" id="duoLeaveButton">Leave room</button></div>
+
+<p id="duoRoomStatus" class="duo-status">Connecting...</p>
+
+<h3>Players</h3>
+
+<div id="duoPlayers"></div>
+
+</div>
+
+<div id="duoSetupPanel" hidden>
+
+<div class="duo-card">
+
+<h3>Tournament setup</h3>
+
+<p>Choose how many songs you want in your tournament. This setting will be shared with both phones.</p>
+
+<select class="duo-select" id="duoSize">
+
+<option value="8">8 songs</option><option value="16">16 songs</option><option value="32">32 songs</option><option value="64">64 songs</option>
+
+</select>
+
+<button class="primary" id="duoSaveSetupButton">Save tournament setup</button>
+
+<p id="duoSetupStatus" class="duo-status"></p>
+
+</div>
+
+<div class="duo-card">
+
+<h3>Shared tournament status</h3>
+
+<div id="duoTournamentSummary"><p>No tournament setup has been saved yet.</p></div>
+
+<p class="duo-small">The next development stage will add shared song selection, matchups, winner decisions, and champion history.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div id="duoMessage" class="duo-status" aria-live="polite"></div>
 
 </div>
 
@@ -530,85 +500,19 @@ h1{font-size:24px;margin-top:2px}
 
 <div class="scroll-area">
 
-<div class="stat setting-card">
+<div class="stat setting-card"><strong>Your greeting</strong><p class="muted">Choose what TuneTrail calls you on the Discover screen.</p><input class="greeting-input" id="greetingInput" maxlength="24" placeholder="Listener"><button class="secondary" id="saveGreetingButton">Save greeting</button></div>
 
-<strong>Your greeting</strong>
+<div class="stat setting-card"><strong>Your profiles</strong><p class="muted">Each profile has its own Spotify account, ratings, imports and recommendations.</p><div class="profile-controls"><select class="profile-select" id="profileSelect" aria-label="Choose profile"></select><button class="small-button" id="addProfileButton">＋ Add</button></div><p class="muted" id="profileMessage">Your data stays separate between profiles.</p></div>
 
-<p class="muted">Choose what TuneTrail calls you on the Discover screen.</p>
+<div class="stat setting-card"><strong>Spotify connection</strong><p class="muted"><span id="connectionDot" class="connection-dot"></span><span id="connectionText">Not connected</span></p><button class="spotify-button" id="connectButton">Connect Spotify</button><button class="secondary" id="disconnectButton">Disconnect Spotify</button></div>
 
-<input class="greeting-input" id="greetingInput" maxlength="24" placeholder="Listener">
+<div class="stat setting-card"><strong>Your Liked Songs</strong><p class="muted" id="likedCount">No Spotify songs imported yet.</p><button class="secondary" id="importButton" disabled>↓ Import my Liked Songs</button><div class="progress"><div id="importProgress"></div></div><p class="muted" id="importStatus"></p></div>
 
-<button class="secondary" id="saveGreetingButton">Save greeting</button>
+<div class="stat setting-card"><strong>Automatic saving</strong><p class="muted">Your current profile saves automatically on this device.</p><button class="secondary" id="exportButton">↓ Export this profile's backup</button></div>
 
-</div>
+<div class="stat setting-card"><strong>Restore backup</strong><p class="muted">Restore a TuneTrail JSON backup into the currently selected profile.</p><input class="file-input" type="file" id="importFile" accept=".json,application/json"></div>
 
-<div class="stat setting-card">
-
-<strong>Your profiles</strong>
-
-<p class="muted">Each profile has its own Spotify account, ratings, imports and recommendations.</p>
-
-<div class="profile-controls"><select class="profile-select" id="profileSelect" aria-label="Choose profile"></select><button class="small-button" id="addProfileButton">＋ Add</button></div>
-
-<p class="muted" id="profileMessage">Your data stays separate between profiles.</p>
-
-</div>
-
-<div class="stat setting-card">
-
-<strong>Spotify connection</strong>
-
-<p class="muted"><span id="connectionDot" class="connection-dot"></span><span id="connectionText">Not connected</span></p>
-
-<button class="spotify-button" id="connectButton">Connect Spotify</button>
-
-<button class="secondary" id="disconnectButton">Disconnect Spotify</button>
-
-</div>
-
-<div class="stat setting-card">
-
-<strong>Your Liked Songs</strong>
-
-<p class="muted" id="likedCount">No Spotify songs imported yet.</p>
-
-<button class="secondary" id="importButton" disabled>↓ Import my Liked Songs</button>
-
-<div class="progress"><div id="importProgress"></div></div>
-
-<p class="muted" id="importStatus"></p>
-
-</div>
-
-<div class="stat setting-card">
-
-<strong>Automatic saving</strong>
-
-<p class="muted">Your current profile saves automatically on this device.</p>
-
-<button class="secondary" id="exportButton">↓ Export this profile's backup</button>
-
-</div>
-
-<div class="stat setting-card">
-
-<strong>Restore backup</strong>
-
-<p class="muted">Restore a TuneTrail JSON backup into the currently selected profile.</p>
-
-<input class="file-input" type="file" id="importFile" accept=".json,application/json">
-
-</div>
-
-<div class="stat setting-card">
-
-<strong>About TuneTrail</strong>
-
-<p class="muted">Your personal music discovery journey.</p>
-
-<p class="muted">Version 7.2 · Retro Edition</p>
-
-</div>
+<div class="stat setting-card"><strong>About TuneTrail</strong><p class="muted">Your personal music discovery journey.</p><p class="muted">Version 7.3 · Duo Room Preview</p></div>
 
 </div>
 
@@ -626,6 +530,8 @@ h1{font-size:24px;margin-top:2px}
 
 <button data-tab="insights"><b>⌁</b>Insights</button>
 
+<button data-tab="duo"><b>⚔</b>Duo</button>
+
 <button data-tab="settings"><b>⚙</b>Settings</button>
 
 </nav>
@@ -633,6 +539,16 @@ h1{font-size:24px;margin-top:2px}
 <script>
 
 "use strict";
+
+/* SUPABASE CONFIGURATION */
+
+const SUPABASE_URL="https://dfbpibcfhjvenguqwygb.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f0bR4iB4";
+
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+let duoRoomCode="",duoRoomId="",duoPollHandle=null,duoBusy=false,duoLastState=null;
 
 const CLIENT_ID="e2e07b4868b645a99630d59df92489cd";
 
@@ -806,8 +722,6 @@ document.getElementById("anotherButton").onclick=()=>recommend();
 
 document.getElementById("openSpotifySearch").onclick=()=>{document.getElementById("searchPanel").open=true;document.getElementById("query").focus()};
 
-/* Artwork swipe gestures. */
-
 let artPointerStart=null,suppressArtClick=false;
 
 const artLink=document.getElementById("artLink");
@@ -830,7 +744,7 @@ function attachEditHandlers(container){container.querySelectorAll("[data-rating-
 
 function render(){const history=document.getElementById("history");history.innerHTML=data.ratings.length?data.ratings.map((r,i)=>historyRow(r,i)).join(""):'<div class="empty">Your discoveries will appear here.</div>';attachEditHandlers(history);const fav=data.ratings.map((r,i)=>({r,i})).filter(x=>Number(x.r.score??x.r.rating)>=80);const favs=document.getElementById("favs");favs.innerHTML=fav.length?fav.map(x=>historyRow(x.r,x.i)).join(""):'<div class="empty">Rate a song 80 or higher to add it here.</div>';attachEditHandlers(favs);const total=data.ratings.length,avg=total?data.ratings.reduce((s,r)=>s+Number(r.score??r.rating??0),0)/total:0;document.getElementById("total").textContent=total;document.getElementById("average").textContent=total?avg.toFixed(1):"—";const artists=getArtistProfile(),strong=artists.filter(a=>a.average>=70).slice(0,10);document.getElementById("taste").innerHTML=strong.length?strong.map(a=>`<span class="tag">${escapeHTML(a.name)} · ${a.average.toFixed(1)}</span>`).join(""):'<p class="muted">Rate more songs to discover your strongest artists.</p>';const counts=Array(10).fill(0);data.ratings.forEach(r=>{const s=Number(r.score??r.rating);if(s>=1&&s<=100)counts[Math.min(9,Math.ceil(s/10)-1)]++});document.getElementById("breakdown").innerHTML=counts.map((n,i)=>`<p style="font-size:11px;margin:5px 0">${i*10+1}–${(i+1)*10} — ${n} songs</p>`).join("");const w=recommendationWeights();document.getElementById("balance").innerHTML=`<p style="font-size:11px;line-height:1.5">Entire Liked Songs catalog: <strong>${Math.round(w.liked*100)}%</strong></p><p style="font-size:11px;line-height:1.5">Your ratings: <strong>${Math.round(w.ratings*100)}%</strong></p><p style="font-size:10px;line-height:1.5;color:var(--muted)">Your catalog starts with most of the influence. Ratings gradually gain weight as you rate more songs, while the original Liked Songs catalog always remains part of the recommendation foundation.</p>`;const liked=getLikedArtistProfile(),rated=getRatingProfile(),parts=[];if(liked.length)parts.push("Your full imported Liked Songs catalog contains "+liked.length.toLocaleString()+" distinct artists. TuneTrail rotates through artists across the collection, including artists you've only liked once.");if(rated.loved.length)parts.push("Your highest-rated artists: "+rated.loved.slice(0,6).map(a=>a.name+" ("+a.average.toFixed(1)+"/100)").join(", "));if(rated.liked.length)parts.push("Other artists you're enjoying: "+rated.liked.slice(0,5).map(a=>a.name).join(", "));if(rated.disliked.length)parts.push("Artists TuneTrail is steering away from: "+rated.disliked.slice(0,5).map(a=>a.name).join(", "));if(!liked.length&&!data.ratings.length)parts.push("Import your Spotify Liked Songs or rate music to help TuneTrail learn what you enjoy.");parts.push("For You samples artists across your entire Liked Songs collection, then adjusts its choices using your ratings. It does not analyze audio waveforms or guarantee exact song similarity. Music Discovery chooses independently.");document.getElementById("profile").innerHTML=parts.map(x=>"<p style='font-size:11px;line-height:1.5'>"+escapeHTML(x)+"</p>").join("");document.getElementById("likedCount").textContent=data.spotifyLiked.length?data.spotifyLiked.length.toLocaleString()+" Spotify songs imported.":"No Spotify songs imported yet.";renderProfileSelector();renderGreeting()}
 
-function showTab(tab){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));render()}
+function showTab(tab){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));render();if(tab==="duo"&&duoRoomCode)duoRefreshRoom()}
 
 document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 
@@ -854,7 +768,43 @@ document.getElementById("exportButton").onclick=exportData;
 
 document.getElementById("importFile").onchange=async e=>{const file=e.target.files[0];if(!file)return;try{const imported=JSON.parse(await file.text());if(!Array.isArray(imported.ratings))throw new Error("Invalid backup");if(!confirm("Restore this backup into "+activeProfile().name+"? Its current TuneTrail data will be replaced.")){e.target.value="";return}data=cleanData(imported);activeProfile().data=data;save();clearQueue();render();alert("TuneTrail backup restored successfully!")}catch(err){alert("Unable to restore this backup. Please check the file.")}e.target.value=""};
 
-async function startApp(){document.getElementById("importButton").disabled=true;renderProfileSelector();renderGreeting();updateConnectionUI();render();updateModeUI();await handleSpotifyCallback();updateConnectionUI();render();if(spotifyToken()&&spotifyToken().access_token){document.getElementById("title").textContent="Finding your next song...";await recommend()}else{document.getElementById("title").textContent="Connect Spotify to begin";document.getElementById("artist").textContent="";updateSongLinks(null)}save()}
+/* DUO ROOM CONNECTION */
+
+function duoMessage(message,isError=false){const el=document.getElementById("duoMessage");el.textContent=message;el.style.color=isError?"#A94314":"#1554E8"}
+
+function duoSetBusy(busy){duoBusy=busy;document.getElementById("duoCreateButton").disabled=busy;document.getElementById("duoJoinButton").disabled=busy;document.getElementById("duoSaveSetupButton").disabled=busy}
+
+async function duoEnsureAuth(){if(!supabaseClient)throw new Error("Supabase did not load. Check your internet connection and refresh.");let{data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(!session){const result=await supabaseClient.auth.signInAnonymously();if(result.error)throw result.error;session=result.data.session}if(!session)throw new Error("Could not start a secure room session.");return session}
+
+async function duoCreateRoom(){if(duoBusy)return;duoSetBusy(true);duoMessage("Creating your room...");try{await duoEnsureAuth();const name=(document.getElementById("duoNameCreate").value.trim()||activeProfile().greeting||"Player").slice(0,24);const{data,error}=await supabaseClient.rpc("create_duo_room",{p_display_name:name});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result?.room_code)throw new Error("The room was created but no invite code was returned.");duoRoomCode=String(result.room_code).toUpperCase();duoRoomId=result.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("Room created! Send the code to the other phone.")}catch(e){console.error(e);duoMessage(e.message||"Unable to create room.",true)}finally{duoSetBusy(false)}}
+
+async function duoJoinRoom(){if(duoBusy)return;duoSetBusy(true);duoMessage("Joining room...");try{await duoEnsureAuth();const code=document.getElementById("duoJoinCode").value.trim().toUpperCase().replace(/[^A-F0-9]/g,"");if(code.length!==6)throw new Error("Enter the complete six-character room code.");const name=(document.getElementById("duoNameJoin").value.trim()||activeProfile().greeting||"Player").slice(0,24);const{data,error}=await supabaseClient.rpc("join_duo_room",{p_room_code:code,p_display_name:name});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result)throw new Error("The room could not be joined.");duoRoomCode=String(result.room_code||code).toUpperCase();duoRoomId=result.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("You're in! The room is now shared.")}catch(e){console.error(e);duoMessage(e.message||"Unable to join room.",true)}finally{duoSetBusy(false)}}
+
+async function duoEnterConnected(){document.getElementById("duoRoomPanel").hidden=true;document.getElementById("duoConnectedPanel").hidden=false;document.getElementById("duoRoomCode").textContent=duoRoomCode;document.getElementById("duoRoomStatus").textContent="Checking room...";await duoRefreshRoom();if(duoPollHandle)clearInterval(duoPollHandle);duoPollHandle=setInterval(()=>{if(duoRoomCode&&!document.hidden)duoRefreshRoom()},4000)}
+
+async function duoRefreshRoom(){if(!duoRoomCode||!supabaseClient)return;try{await duoEnsureAuth();const{data,error}=await supabaseClient.rpc("get_duo_room",{p_room_code:duoRoomCode});if(error)throw error;const result=Array.isArray(data)?data[0]:data;if(!result)throw new Error("Room not found.");duoRoomId=result.room_id||duoRoomId;const players=result.players||result.members||[];const state=result.tournament_state||null;duoLastState=state;document.getElementById("duoRoomStatus").textContent=players.length>=2?"Both players are connected to this room.":"Waiting for the second player to join...";document.getElementById("duoPlayers").innerHTML=players.length?players.map(p=>'<div class="duo-player">♫ '+escapeHTML(p.display_name||"Player")+'</div>').join(""):'<p>No players listed yet.</p>';document.getElementById("duoSetupPanel").hidden=players.length<2;if(state&&state.size){document.getElementById("duoSize").value=String(state.size);document.getElementById("duoTournamentSummary").innerHTML="<p><strong>"+escapeHTML(state.size)+"-song tournament setup saved.</strong></p><p>Room members can both see this shared setup.</p><p class='duo-small'>Last updated: "+escapeHTML(state.updated_at?new Date(state.updated_at).toLocaleString():"")+"</p>"}else{document.getElementById("duoTournamentSummary").innerHTML="<p>No tournament setup has been saved yet. Choose a size above to begin.</p>"}}catch(e){console.warn("Duo room refresh:",e);document.getElementById("duoRoomStatus").textContent=e.message||"Unable to refresh room."}}
+
+async function duoSaveSetup(){if(!duoRoomCode||duoBusy)return;duoSetBusy(true);try{await duoEnsureAuth();const size=Number(document.getElementById("duoSize").value);const state={version:1,size,status:"setup",updated_at:new Date().toISOString(),updated_by:activeProfile().greeting||"Player"};const{error}=await supabaseClient.rpc("save_duo_tournament",{p_room_code:duoRoomCode,p_tournament_state:state});if(error)throw error;document.getElementById("duoSetupStatus").textContent="Shared tournament setup saved!";await duoRefreshRoom()}catch(e){console.error(e);document.getElementById("duoSetupStatus").textContent=e.message||"Could not save setup."}finally{duoSetBusy(false)}}
+
+async function duoCopyCode(){if(!duoRoomCode)return;try{await navigator.clipboard.writeText(duoRoomCode);duoMessage("Invite code copied: "+duoRoomCode)}catch(e){duoMessage("Your invite code is "+duoRoomCode+". Select and copy it above.")}}
+
+function duoLeaveRoom(){if(!confirm("Leave this room on this device? The room itself will remain available to the other player."))return;if(duoPollHandle)clearInterval(duoPollHandle);duoPollHandle=null;duoRoomCode="";duoRoomId="";duoLastState=null;localStorage.removeItem("tunetrail-duo-room-code");localStorage.removeItem("tunetrail-duo-room-id");document.getElementById("duoConnectedPanel").hidden=true;document.getElementById("duoRoomPanel").hidden=false;document.getElementById("duoMessage").textContent="You left the room on this device."}
+
+document.getElementById("duoCreateButton").onclick=duoCreateRoom;
+
+document.getElementById("duoJoinButton").onclick=duoJoinRoom;
+
+document.getElementById("duoSaveSetupButton").onclick=duoSaveSetup;
+
+document.getElementById("duoCopyButton").onclick=duoCopyCode;
+
+document.getElementById("duoLeaveButton").onclick=duoLeaveRoom;
+
+document.getElementById("duoJoinCode").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6)});
+
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&duoRoomCode)duoRefreshRoom()});
+
+async function startApp(){document.getElementById("importButton").disabled=true;renderProfileSelector();renderGreeting();updateConnectionUI();render();updateModeUI();await handleSpotifyCallback();updateConnectionUI();render();if(spotifyToken()&&spotifyToken().access_token){document.getElementById("title").textContent="Finding your next song...";await recommend()}else{document.getElementById("title").textContent="Connect Spotify to begin";document.getElementById("artist").textContent="";updateSongLinks(null)}save();const savedRoom=localStorage.getItem("tunetrail-duo-room-code");if(savedRoom){duoRoomCode=savedRoom;duoRoomId=localStorage.getItem("tunetrail-duo-room-id")||"";try{await duoEnsureAuth();await duoEnterConnected()}catch(e){console.warn("Could not reconnect saved Duo room:",e);duoRoomCode="";document.getElementById("duoMessage").textContent="Your previous room session could not be restored. You can join again with its invite code."}}}
 
 startApp();
 
