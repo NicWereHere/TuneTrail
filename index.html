@@ -584,8 +584,6 @@ await getSpotifyProfile();
 
 document.getElementById("message").textContent="Spotify connected successfully!";
 
-document.getElementById("settings").classList.add("active");
-
 document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id==="settings"));
 
 document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab==="settings"));
@@ -886,8 +884,6 @@ return(response.tracks?.items||[]).map(normaliseSpotify);
 
 }
 
-// Build an artist profile from all ratings, including older backup formats.
-
 function getArtistProfile(){
 
 const artists={};
@@ -1000,8 +996,6 @@ return result;
 
 }
 
-// Keep recent styles out of the next few discovery rounds.
-
 function chooseStyles(count){
 
 const meta=getMeta();
@@ -1015,8 +1009,6 @@ if(choices.length<count)choices=choices.concat(shuffle(STYLE_POOL.filter(s=>rece
 return choices.slice(0,count);
 
 }
-
-// Artist searches are prioritized, but style exploration remains part of discovery.
 
 function buildSearchPlans(){
 
@@ -1072,8 +1064,6 @@ plans.push({query:style,type:"style",style:style,weight:0});
 
 });
 
-// Interleave artist and style searches so neither completely dominates.
-
 const artistPlans=plans.filter(p=>p.type!=="style");
 
 const stylePlans=plans.filter(p=>p.type==="style");
@@ -1108,7 +1098,7 @@ return"You've rated "+best.name+" an average of "+best.average.toFixed(1)+"/10 a
 
 if(plan.type==="favorite"&&exactPlanMatch){
 
-return"You've rated "+plan.artist+" an average of "+plan.weight.toFixed(1)+"/10 across "+plan.count+" "+(plan.count===1?"song":"songs")." You haven't rated this particular track, so TuneTrail is exploring more music from an artist you already enjoy.";
+return"You've rated "+plan.artist+" an average of "+plan.weight.toFixed(1)+"/10 across "+plan.count+" "+(plan.count===1?"song":"songs")+". You haven't rated this particular track, so TuneTrail is exploring more music from an artist you already enjoy.";
 
 }
 
@@ -1290,8 +1280,6 @@ return;
 
 }
 
-// Deduplicate tracks returned by more than one search.
-
 const unique=new Map();
 
 pool.forEach(item=>{
@@ -1318,8 +1306,6 @@ const avg=artistAverage(song,profile);
 
 let score=0;
 
-// Strongly reward artists the user has rated highly.
-
 if(avg!==null){
 
 if(avg>=9)score+=7;
@@ -1332,8 +1318,6 @@ else if(avg>=5)score+=0.5;
 
 }
 
-// Reward results that actually match the artist search.
-
 if(plan.artist&&artistMatchesSong(plan.artist,song)){
 
 if(plan.type==="favorite")score+=4;
@@ -1342,15 +1326,9 @@ if(plan.type==="liked")score+=2.5;
 
 }
 
-// Do not reward a search term as if it were proof of musical similarity.
-
 if(plan.type==="style")score+=0.5;
 
-// Slightly favor unfamiliar artists to keep discovery moving.
-
 if(!matches.length)score+=1.25;
-
-// Avoid repeatedly returning to the same artists.
 
 const recentlySeenArtist=songArtistNames(song).some(name=>
 
@@ -1360,8 +1338,6 @@ meta.recentArtists.some(old=>old.toLowerCase()===name)
 
 if(recentlySeenArtist)score-=2.5;
 
-// Small randomness keeps the results from becoming completely predictable.
-
 score+=Math.random()*1.8;
 
 item.score=score;
@@ -1369,8 +1345,6 @@ item.score=score;
 });
 
 pool.sort((a,b)=>b.score-a.score);
-
-// Pick from the strongest candidates, not simply the first Spotify result.
 
 const shortlist=pool.slice(0,Math.min(8,pool.length));
 
@@ -1576,9 +1550,21 @@ genres[r.genre].count++;
 
 });
 
-const strongest=Object.entries(genres).map(([name,v])=>({name,average:v.total/v.count})).filter(g=>g.average>=6).sort((a,b)=>b.average-a.average).slice(0,8);
+const strongest=Object.entries(genres)
 
-document.getElementById("taste").innerHTML=strongest.length?strongest.map(g=>`<span class="tag">${escapeHTML(g.name)}</span>`).join(""):'<p>Rate more songs to discover your strongest genres.</p>';
+.map(([name,v])=>({name,average:v.total/v.count}))
+
+.filter(g=>g.average>=6)
+
+.sort((a,b)=>b.average-a.average)
+
+.slice(0,8);
+
+document.getElementById("taste").innerHTML=strongest.length
+
+?strongest.map(g=>`<span class="tag">${escapeHTML(g.name)}</span>`).join("")
+
+:'<p>Rate more songs to discover your strongest genres.</p>';
 
 const counts=Array(10).fill(0);
 
@@ -1604,7 +1590,7 @@ if(profile.disliked.length)profileParts.push("Artists TuneTrail is steering away
 
 if(!profileParts.length)profileParts.push("Rate more songs to help TuneTrail identify your favorite artists and learn what to avoid.");
 
-profileParts.push("Recommendations now rotate between artists you've rated and new style explorations. Style searches are discovery experiments, not confirmed sound-alike matches.");
+profileParts.push("Recommendations rotate between artists you've rated and new style explorations. Style searches are discovery experiments, not confirmed sound-alike matches.");
 
 document.getElementById("profile").innerHTML=profileParts.map(x=>"<p>"+escapeHTML(x)+"</p>").join("");
 
