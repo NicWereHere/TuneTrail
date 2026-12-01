@@ -258,7 +258,7 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 <div class="scroll-area">
 
-<div class="duo-card"><h3>Two phones. One music tournament.</h3><p>Your Spotify accounts, ratings, and personal libraries stay separate. The room shares tournament progress and the song-exclusion fingerprints needed to avoid known songs.</p><p class="duo-small">Known history only: imported Liked Songs, TuneTrail ratings, and TuneTrail discoveries. It cannot check every song you've ever heard.</p></div>
+<div class="duo-card"><h3>Two phones. One music tournament.</h3><p>Your Spotify accounts, tokens, full libraries, and individual ratings stay private. The room shares song-exclusion fingerprints and compact artist-preference summaries to build joint recommendations.</p><p class="duo-small">Known history only: imported Liked Songs, TuneTrail ratings, and TuneTrail discoveries. It cannot check every song you've ever heard.</p></div>
 
 <div id="duoRoomPanel">
 
@@ -276,9 +276,9 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 <div class="duo-card"><h3>1. Tournament size</h3><p>Choose how many songs you want to compete.</p><select class="duo-select" id="duoSize"><option value="8">8 songs</option><option value="16">16 songs</option><option value="32">32 songs</option><option value="64">64 songs</option></select><button class="primary" id="duoSaveSetupButton">Save tournament size</button><p id="duoSetupStatus" class="duo-status"></p></div>
 
-<div class="duo-card"><h3>2. Submit your discovery history</h3><p>Each phone submits a private fingerprint list of its known songs. Your Spotify token, ratings, and full library are not uploaded. Both players must be ready before generating the bracket.</p><button class="primary" id="duoReadyButton">Submit my history — I'm ready</button><div id="duoReadyStatus" class="duo-status"></div></div>
+<div class="duo-card"><h3>2. Submit your music profile</h3><p>Connect Spotify and import your Liked Songs first. TuneTrail shares a compact artist summary and hashed known-song fingerprints—not your Spotify token, full library, or individual ratings.</p><button class="primary" id="duoReadyButton">Submit my taste & history</button><div id="duoReadyStatus" class="duo-status"></div></div>
 
-<div class="duo-card"><h3>3. Generate the tournament</h3><p>The player generating the tournament needs Spotify connected on this device. TuneTrail will search Spotify and remove songs matching either player's submitted history.</p><button class="primary" id="duoGenerateButton">♫ Find new songs & build bracket</button><p id="duoGenerateStatus" class="duo-status"></p></div>
+<div class="duo-card"><h3>3. Generate the tournament</h3><p>Both players' artist preferences guide the song search. The phone generating the bracket uses its own Spotify connection to search for eligible tracks.</p><button class="primary" id="duoGenerateButton">♫ Find new songs & build bracket</button><p id="duoGenerateStatus" class="duo-status"></p></div>
 
 <div class="duo-card" id="duoGameCard"><h3>Your shared tournament</h3><div id="duoTournamentSummary"><p>No tournament has been generated yet.</p></div><div id="duoMatchArea"></div></div>
 
@@ -312,7 +312,7 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 <div class="stat setting-card"><strong>Restore backup</strong><p>Restore a TuneTrail JSON backup into the selected profile.</p><input class="file-input" type="file" id="importFile" accept=".json,application/json"></div>
 
-<div class="stat setting-card"><strong>About TuneTrail</strong><p>Your personal music discovery journey.</p><p>Version 8.0 · Duo Bracket</p></div>
+<div class="stat setting-card"><strong>About TuneTrail</strong><p>Your personal music discovery journey.</p><p>Version 8.1 · Duo Taste Sharing</p></div>
 
 </div>
 
@@ -340,7 +340,7 @@ const CLIENT_ID="e2e07b4868b645a99630d59df92489cd",REDIRECT_URI="https://nicwere
 
 const KEY="tunetrail-data",TOKEN_KEY="tunetrail-spotify-token",VERIFIER_KEY="tunetrail-spotify-verifier",STATE_KEY="tunetrail-spotify-state",PROFILES_KEY="tunetrail-profiles-v1",ACTIVE_PROFILE_KEY="tunetrail-active-profile-v1",AUTH_PROFILE_KEY="tunetrail-auth-profile-v1";
 
-const DISCOVERY_SEARCHES=["genre:pop","genre:rock","genre:electronic","genre:r-n-b","genre:indie","genre:disco","genre:funk","genre:new-wave","genre:alternative","genre:dance","genre:soul","genre:hip-hop","genre:post-punk","genre:synth-pop","genre:house","genre:indie-pop","genre:classic-rock","genre:britpop","genre:electropop","genre:reggae"];
+const DISCOVERY_SEARCHES=["genre:pop","genre:rock","genre:electronic","genre:r-n-b","genre:indie","genre:disco","genre:funk","genre:new-wave","genre:alternative","genre:dance","genre:soul","genre:hip-hop","genre:post-punk","genre:synth-pop","genre:house","genre:indie-pop","genre:classic-rock","genre:britpop","genre:electropop","genre:garage-rock","genre:trip-hop"];
 
 const DECADES=[{query:"year:1980-1989"},{query:"year:1990-1999"},{query:"year:2000-2009"},{query:"year:2010-2019"},{query:"year:2020-2026"}];
 
@@ -416,7 +416,7 @@ function quoteArtist(n){return'artist:"'+String(n).replace(/"/g,"").slice(0,80)+
 
 function recommendationWeights(){let n=data.ratings.length,r=.15+.5*n/(n+60);return{liked:1-r,ratings:r}}
 
-function plansForYou(){let l=likedArtists(),r=artistProfile(),w=recommendationWeights(),p=[];shuffle(l).slice(0,9).forEach(a=>p.push({query:quoteArtist(a.name),type:"liked",artist:a.name}));shuffle(r.filter(a=>a.average>=70)).slice(0,4).forEach(a=>p.push({query:quoteArtist(a.name),type:"rated",artist:a.name,average:a.average}));if(!p.length)p=["genre:pop","genre:indie","genre:electronic","genre:rock"].map(query=>({query,type:"starter"}));return shuffle(p)}
+function plansForYou(){let l=likedArtists(),r=artistProfile(),p=[];shuffle(l).slice(0,9).forEach(a=>p.push({query:quoteArtist(a.name),type:"liked",artist:a.name}));shuffle(r.filter(a=>a.average>=70)).slice(0,4).forEach(a=>p.push({query:quoteArtist(a.name),type:"rated",artist:a.name,average:a.average}));if(!p.length)p=["genre:pop","genre:indie","genre:electronic","genre:rock"].map(query=>({query,type:"starter"}));return shuffle(p)}
 
 function plansDiscovery(){return shuffle([...shuffle(DISCOVERY_SEARCHES).slice(0,5),...shuffle(DECADES).slice(0,2).map(x=>x.query)].map(query=>({query,type:"random"})))}
 
@@ -472,7 +472,7 @@ document.getElementById("exportButton").onclick=exportData;
 
 document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.ratings))throw Error();if(confirm("Replace this profile's TuneTrail data with the backup?")){data=cleanData(x);save();render();alert("Backup restored.")}}catch(err){alert("That backup could not be read.")}e.target.value=""};
 
-/* DUO BRACKET */
+/* DUO BRACKET — SHARED TASTE VERSION */
 
 function duoMessage(t,error=false){let e=document.getElementById("duoMessage");e.textContent=t;e.style.color=error?"#A94314":"#1554E8"}
 
@@ -496,25 +496,323 @@ async function duoRefreshRoom(){if(!duoRoomCode||!supabaseClient)return;try{let 
 
 function duoReadyPlayers(state){return state.ready&&typeof state.ready==="object"?state.ready:{}}
 
-function renderDuoState(state,players=[]){let ready=duoReadyPlayers(state),count=Object.keys(ready).filter(k=>ready[k]?.ready).length;document.getElementById("duoReadyStatus").textContent=count+" of 2 players have submitted their history.";document.getElementById("duoTournamentSummary").innerHTML=state.bracket?'<p><strong>'+escapeHTML(state.size)+'-song tournament in progress.</strong></p><p>'+escapeHTML(state.status||"Playing")+'</p>':'<p>No tournament has been generated yet.</p>';let champs=state.history||[];document.getElementById("duoChampions").innerHTML=champs.length?champs.slice().reverse().map(x=>'<div class="duo-player">🏆 '+escapeHTML(x.title)+' — '+escapeHTML(x.artist)+'<div class="duo-small">'+escapeHTML(x.date||"")+'</div></div>').join(""):'<p>No champions yet.</p>';renderDuoMatch(state)}
+/* Only compact artist summaries are shared. Spotify tokens and song-level ratings stay on each phone. */
+
+function duoTasteProfile(){
+
+ let liked=likedArtists().sort((a,b)=>b.count-a.count).slice(0,30).map(a=>({name:a.name,count:a.count}));
+
+ let rated=artistProfile().filter(a=>a.average>=70).sort((a,b)=>(b.average*b.count)-(a.average*a.count)).slice(0,20).map(a=>({name:a.name,average:Math.round(a.average),count:a.count}));
+
+ return{likedArtists:liked,ratedArtists:rated,likedSongCount:data.spotifyLiked.length,ratedSongCount:data.ratings.length,submittedAt:new Date().toISOString()};
+
+}
+
+function duoTasteCount(entry){return(entry?.taste?.likedArtists?.length||0)+(entry?.taste?.ratedArtists?.length||0)}
+
+function renderDuoState(state,players=[]){
+
+ let ready=duoReadyPlayers(state),entries=Object.values(ready).filter(x=>x?.ready),count=entries.length,tasteCount=entries.filter(x=>x.taste).length;
+
+ document.getElementById("duoReadyStatus").textContent=count+" of 2 histories submitted · "+tasteCount+" of 2 taste profiles received.";
+
+ document.getElementById("duoTournamentSummary").innerHTML=state.bracket?'<p><strong>'+escapeHTML(state.size)+'-song tournament.</strong></p><p>'+escapeHTML(state.status||"Playing")+'</p><p class="duo-small">'+tasteCount+'/2 taste profiles contributed to this room.</p>':'<p>No tournament has been generated yet.</p>';
+
+ let champs=state.history||[];document.getElementById("duoChampions").innerHTML=champs.length?champs.slice().reverse().map(x=>'<div class="duo-player">🏆 '+escapeHTML(x.title)+' — '+escapeHTML(x.artist)+'<div class="duo-small">'+escapeHTML(x.date||"")+'</div></div>').join(""):'<p>No champions yet. Your first winner will appear here.</p>';
+
+ renderDuoMatch(state);
+
+}
 
 async function duoSaveSetup(){if(duoBusy||!duoRoomCode)return;duoSetBusy(true);try{let r=await duoGetRoom(),state=r.tournament_state||{};state.size=Number(document.getElementById("duoSize").value);state.status=state.bracket?"Tournament active":"setup";state.ready=state.ready||{};await duoSaveState(state);document.getElementById("duoSetupStatus").textContent="Tournament size shared with both phones.";await duoRefreshRoom()}catch(e){document.getElementById("duoSetupStatus").textContent=e.message}finally{duoSetBusy(false)}}
 
-async function duoFingerprint(){let set=new Set(),add=async s=>{if(!s)return;let id=String(s.id||"").trim(),key=trackKey(s);if(id)set.add("id:"+id);if(key!=="|")set.add("key:"+key)};data.spotifyLiked.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.ratings.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.seen.forEach(id=>set.add("id:"+id));let m=meta();m.recentTrackIds.forEach(id=>set.add("id:"+id));m.recentTrackKeys.forEach(k=>set.add("key:"+k));let hashes=[];for(let value of set){let digest=await sha256(value);hashes.push(Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return hashes}
+async function duoFingerprint(){
 
-async function duoSubmitReady(){if(duoBusy)return;duoSetBusy(true);try{let r=await duoGetRoom(),state=r.tournament_state||{},session=await duoEnsureAuth(),hashes=await duoFingerprint();state.ready=state.ready||{};state.ready[session.user.id]={ready:true,hashes,submitted_at:new Date().toISOString(),display_name:activeProfile().greeting||"Player"};state.size=Number(document.getElementById("duoSize").value);await duoSaveState(state);document.getElementById("duoReadyStatus").textContent="Your history was submitted. Waiting for the other player.";await duoRefreshRoom()}catch(e){document.getElementById("duoReadyStatus").textContent=e.message}finally{duoSetBusy(false)}}
+ let set=new Set();
+
+ data.spotifyLiked.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});
+
+ data.ratings.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});
+
+ data.seen.forEach(id=>set.add("id:"+id));
+
+ let m=meta();m.recentTrackIds.forEach(id=>set.add("id:"+id));m.recentTrackKeys.forEach(k=>set.add("key:"+k));
+
+ let hashes=[];for(let value of set){let digest=await sha256(value);hashes.push(Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return hashes;
+
+}
+
+async function duoSubmitReady(){
+
+ if(duoBusy)return;duoSetBusy(true);
+
+ try{
+
+  if(!spotifyToken())throw Error("Connect Spotify on this profile before submitting your Duo taste profile.");
+
+  if(!data.spotifyLiked.length)throw Error("Import your Spotify Liked Songs first in Settings.");
+
+  let r=await duoGetRoom(),state=r.tournament_state||{},session=await duoEnsureAuth(),hashes=await duoFingerprint(),taste=duoTasteProfile();
+
+  state.ready=state.ready||{};
+
+  state.ready[session.user.id]={ready:true,hashes,taste,submitted_at:new Date().toISOString(),display_name:activeProfile().greeting||"Player"};
+
+  state.size=Number(document.getElementById("duoSize").value);
+
+  await duoSaveState(state);
+
+  document.getElementById("duoReadyStatus").textContent="Your taste profile and known-song history were submitted. Waiting for your partner.";
+
+  await duoRefreshRoom();
+
+ }catch(e){document.getElementById("duoReadyStatus").textContent=e.message}
+
+ finally{duoSetBusy(false)}
+
+}
 
 async function duoSongFingerprints(s){let values=["id:"+s.id,"key:"+trackKey(s)],out=[];for(let v of values){let d=await sha256(v);out.push(Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return out}
 
-async function duoGenerate(){if(duoBusy)return;duoSetBusy(true);document.getElementById("duoGenerateStatus").textContent="Checking both players and searching Spotify...";try{if(!spotifyToken())throw Error("Connect Spotify on this phone before generating the tournament.");let r=await duoGetRoom(),state=r.tournament_state||{},ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);if(keys.length<2)throw Error("Both players must submit their history first.");let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),size=Number(state.size||document.getElementById("duoSize").value),queries=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:indie-rock","genre:garage-rock","genre:trip-hop","genre:disco","genre:world-music"]),found=new Map();for(let q of queries){let songs=[];try{songs=await searchSpotify(q,10)}catch(e){continue}for(let s of songs){let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;if(!s.id||found.has(s.id))continue;found.set(s.id,s)}if(found.size>=size*2)break}let pool=shuffle(Array.from(found.values()));if(pool.length<size)throw Error("Spotify only returned "+pool.length+" eligible songs. Try again to search a different batch.");let chosen=pool.slice(0,size),round=[];for(let i=0;i<chosen.length;i+=2)round.push({id:"m1-"+(i/2),a:chosen[i],b:chosen[i+1],winner:null});state.size=size;state.status="Tournament in progress";state.bracket={rounds:[round],roundIndex:0,matchIndex:0,champion:null,started_at:new Date().toISOString()};state.history=state.history||[];state.ready={};await duoSaveState(state);document.getElementById("duoGenerateStatus").textContent="Tournament generated! Both phones will now see the first matchup.";await duoRefreshRoom()}catch(e){document.getElementById("duoGenerateStatus").textContent=e.message}finally{duoSetBusy(false)}}
+/* Merge both profiles' artist preferences. Counts and high ratings affect ranking, but no raw ratings are shared. */
+
+function duoCombinedTaste(ready){
+
+ let map=new Map();
+
+ Object.values(ready).filter(x=>x?.ready&&x.taste).forEach((entry,playerIndex)=>{
+
+  let taste=entry.taste||{};
+
+  (taste.likedArtists||[]).forEach(a=>{
+
+   if(!a?.name)return;let k=a.name.toLowerCase(),x=map.get(k)||{name:a.name,weight:0,players:new Set(),sources:[]};
+
+   x.weight+=Math.min(8,Math.sqrt(Math.max(1,Number(a.count)||1)))*1.25;x.players.add(playerIndex);x.sources.push("liked");map.set(k,x);
+
+  });
+
+  (taste.ratedArtists||[]).forEach(a=>{
+
+   if(!a?.name)return;let k=a.name.toLowerCase(),x=map.get(k)||{name:a.name,weight:0,players:new Set(),sources:[]};
+
+   let avg=Math.max(0,Math.min(100,Number(a.average)||0)),count=Math.max(1,Number(a.count)||1);
+
+   x.weight+=(avg/100)*Math.min(10,Math.sqrt(count))*2.2;x.players.add(playerIndex);x.sources.push("rated");map.set(k,x);
+
+  });
+
+ });
+
+ return Array.from(map.values()).map(x=>({...x,playersCount:x.players.size,score:x.weight+(x.players.size>1?3:0)})).sort((a,b)=>b.score-a.score);
+
+}
+
+function duoLearningArtists(state){
+
+ let counts={};(state.sharedPreferences||[]).forEach(x=>{let k=String(x.artist||"").toLowerCase();if(!k)return;counts[k]=(counts[k]||0)+Number(x.wins||0)*2+Number(x.advances||0)});
+
+ return counts;
+
+}
+
+function duoBuildSearchPlans(ready,state){
+
+ let combined=duoCombinedTaste(ready),learning=duoLearningArtists(state),plans=[];
+
+ combined.forEach(a=>{let boost=learning[a.name.toLowerCase()]||0;plans.push({query:quoteArtist(a.name),artist:a.name,weight:a.score+boost,type:"taste",players:a.playersCount})});
+
+ Object.keys(learning).sort((a,b)=>learning[b]-learning[a]).slice(0,8).forEach(k=>{
+
+  if(!combined.some(a=>a.name.toLowerCase()===k))plans.push({query:quoteArtist(k),artist:k,weight:learning[k]+1,type:"shared-favorite",players:0});
+
+ });
+
+ return{plans:plans.sort((a,b)=>b.weight-a.weight),combined};
+
+}
+
+function duoArtistMatch(song,artist){
+
+ let target=String(artist||"").toLowerCase();
+
+ return String(song.artist||"").toLowerCase().split(/\s*,\s*/).some(n=>n===target||n.includes(target)||target.includes(n));
+
+}
+
+async function duoGenerate(){
+
+ if(duoBusy)return;duoSetBusy(true);document.getElementById("duoGenerateStatus").textContent="Combining both music profiles and searching Spotify...";
+
+ try{
+
+  if(!spotifyToken())throw Error("Connect Spotify on this phone before generating the tournament.");
+
+  let r=await duoGetRoom(),state=r.tournament_state||{},ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);
+
+  if(keys.length<2)throw Error("Both players must submit their music profiles first.");
+
+  if(keys.some(k=>!ready[k].taste))throw Error("Both players need to submit updated taste profiles. Tap Submit my taste & history on both phones.");
+
+  let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),size=Number(state.size||document.getElementById("duoSize").value);
+
+  let{plans,combined}=duoBuildSearchPlans(ready,state),found=new Map(),searchPlans=plans.slice(0,24);
+
+  let broad=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:world-music"]);
+
+  let queryList=[...searchPlans,...broad.map(query=>({query,type:"broad",weight:0}))];
+
+  for(let plan of queryList){
+
+   let songs=[];try{songs=await searchSpotify(plan.query,10)}catch(e){continue}
+
+   for(let s of songs){
+
+    if(!s.id||found.has(s.id))continue;
+
+    let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;
+
+    if(alreadySeen(s))continue;
+
+    let matching=combined.filter(a=>duoArtistMatch(s,a.name));
+
+    let matchScore=matching.reduce((sum,a)=>sum+a.score,0);
+
+    let learned=(state.sharedPreferences||[]).filter(a=>duoArtistMatch(s,a.artist)).reduce((sum,a)=>sum+(Number(a.wins)||0)*2+(Number(a.advances)||0),0);
+
+    let score=plan.type==="taste"?plan.weight+matchScore+learned:matchScore+learned;
+
+    found.set(s.id,{song:s,score,plan:plan.query});
+
+   }
+
+   if(found.size>=size*3)break;
+
+  }
+
+  let candidates=Array.from(found.values()).sort((a,b)=>b.score-a.score);
+
+  /* Mix in some broad results so the tournament does not become a list of only one player's most repeated artist. */
+
+  let high=candidates.filter(x=>x.score>0),rest=shuffle(candidates.filter(x=>x.score<=0));
+
+  let pool=shuffle([...high.slice(0,Math.ceil(size*1.5)),...rest]).slice(0);
+
+  if(pool.length<size)throw Error("Spotify only returned "+pool.length+" eligible songs. Try again after both players import their latest Liked Songs.");
+
+  let chosen=pool.slice(0,size),round=[];
+
+  for(let i=0;i<chosen.length;i+=2)round.push({id:"m1-"+(i/2),a:chosen[i].song,b:chosen[i+1].song,winner:null});
+
+  state.size=size;state.status="Tournament in progress";
+
+  state.bracket={rounds:[round],roundIndex:0,matchIndex:0,champion:null,started_at:new Date().toISOString(),tasteArtists:combined.slice(0,20).map(a=>a.name)};
+
+  state.history=state.history||[];state.ready={};
+
+  await duoSaveState(state);
+
+  document.getElementById("duoGenerateStatus").textContent="Tournament generated using both players' taste profiles. Both phones will see the first matchup.";
+
+  await duoRefreshRoom();
+
+ }catch(e){document.getElementById("duoGenerateStatus").textContent=e.message}
+
+ finally{duoSetBusy(false)}
+
+}
 
 function currentDuoMatch(state){let b=state.bracket;if(!b||!b.rounds)return null;let round=b.rounds[b.roundIndex];return round?.[b.matchIndex]||null}
 
-function renderDuoMatch(state){let box=document.getElementById("duoMatchArea"),b=state.bracket;if(!b){box.innerHTML='<p>Once both players are ready, generate your bracket here.</p>';return}if(b.champion){box.innerHTML='<div class="duo-card"><div class="round-label">TOURNAMENT CHAMPION</div><div class="duo-song"><img src="'+escapeHTML(b.champion.artwork||"")+'" alt=""><div><strong>'+escapeHTML(b.champion.title)+'</strong><small>'+escapeHTML(b.champion.artist)+'</small><a href="'+safeSpotifyLink(b.champion)+'" target="_blank" rel="noopener">Open in Spotify ↗</a></div></div><p>Congratulations! This is your shared champion.</p></div>';return}let m=currentDuoMatch(state);if(!m){box.innerHTML="<p>Loading the next matchup...</p>";return}let round=b.roundIndex+1,match=b.matchIndex+1,total=b.rounds[b.roundIndex].length;box.innerHTML='<div class="round-label">ROUND '+round+' · MATCH '+match+' OF '+total+'</div>'+duoSongHTML(m.a,"A")+duoSongHTML(m.b,"B")+'<p class="duo-small">Listen to both songs, discuss them, and make one shared decision. Either player can submit the winner.</p><button class="winner-button" data-winner="a">Advance '+escapeHTML(m.a.title)+'</button><button class="winner-button orange" data-winner="b">Advance '+escapeHTML(m.b.title)+'</button><p class="duo-small">The first submitted decision becomes the shared result for both phones.</p>';box.querySelectorAll("[data-winner]").forEach(btn=>btn.onclick=()=>duoChooseWinner(btn.dataset.winner))}
+function renderDuoMatch(state){
+
+ let box=document.getElementById("duoMatchArea"),b=state.bracket;
+
+ if(!b){box.innerHTML='<p>Once both players are ready, generate your bracket here.</p>';return}
+
+ if(b.champion){box.innerHTML='<div class="duo-card"><div class="round-label">TOURNAMENT CHAMPION</div><div class="duo-song"><img src="'+escapeHTML(b.champion.artwork||"")+'" alt=""><div><strong>'+escapeHTML(b.champion.title)+'</strong><small>'+escapeHTML(b.champion.artist)+'</small><a href="'+safeSpotifyLink(b.champion)+'" target="_blank" rel="noopener">Open in Spotify ↗</a></div></div><p>Congratulations! This is your shared champion.</p></div>';return}
+
+ let m=currentDuoMatch(state);if(!m){box.innerHTML="<p>Loading the next matchup...</p>";return}
+
+ let round=b.roundIndex+1,match=b.matchIndex+1,total=b.rounds[b.roundIndex].length;
+
+ box.innerHTML='<div class="round-label">ROUND '+round+' · MATCH '+match+' OF '+total+'</div>'+duoSongHTML(m.a,"A")+duoSongHTML(m.b,"B")+'<p class="duo-small">Listen to both songs, discuss them, and make one shared decision. Either player can submit the winner.</p><button class="winner-button" data-winner="a">Advance '+escapeHTML(m.a.title)+'</button><button class="winner-button orange" data-winner="b">Advance '+escapeHTML(m.b.title)+'</button><p class="duo-small">The first submitted decision becomes the shared result for both phones.</p>';
+
+ box.querySelectorAll("[data-winner]").forEach(btn=>btn.onclick=()=>duoChooseWinner(btn.dataset.winner));
+
+}
 
 function duoSongHTML(s,label){return'<div class="duo-song"><img src="'+escapeHTML(s.artwork||"")+'" alt=""><div><strong>'+label+'. '+escapeHTML(s.title)+'</strong><small>'+escapeHTML(s.artist)+'</small><a href="'+safeSpotifyLink(s)+'" target="_blank" rel="noopener">Listen in Spotify ↗</a></div></div>'}
 
-async function duoChooseWinner(which){if(duoBusy)return;duoSetBusy(true);try{let r=await duoGetRoom(),state=r.tournament_state||{},b=state.bracket,m=currentDuoMatch(state);if(!m)throw Error("No active matchup.");if(m.winner)throw Error("This matchup already has a shared winner.");m.winner=which==="a"?m.a:m.b;m.winner_side=which;m.decided_at=new Date().toISOString();let round=b.rounds[b.roundIndex];if(b.matchIndex<round.length-1){b.matchIndex++}else{let winners=round.map(x=>x.winner).filter(Boolean);if(winners.length===1){b.champion=winners[0];state.status="Complete";state.history=state.history||[];state.history.push({title:b.champion.title,artist:b.champion.artist,artwork:b.champion.artwork,link:b.champion.link,date:new Date().toLocaleDateString()})}else{let next=[];for(let i=0;i<winners.length;i+=2)next.push({id:"r"+(b.roundIndex+2)+"-"+(i/2),a:winners[i],b:winners[i+1],winner:null});b.rounds.push(next);b.roundIndex++;b.matchIndex=0}}await duoSaveState(state);await duoRefreshRoom()}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
+function duoUpdateSharedLearning(state,winner,loser,isChampion){
+
+ state.sharedPreferences=state.sharedPreferences||[];
+
+ function update(song,field,amount){
+
+  String(song.artist||"").split(/\s*,\s*/).filter(Boolean).forEach(name=>{
+
+   let k=name.toLowerCase(),entry=state.sharedPreferences.find(x=>String(x.artist||"").toLowerCase()===k);
+
+   if(!entry){entry={artist:name,wins:0,advances:0};state.sharedPreferences.push(entry)}
+
+   entry[field]=(Number(entry[field])||0)+amount;
+
+  });
+
+ }
+
+ update(winner,"advances",1);if(isChampion)update(winner,"wins",1);
+
+}
+
+async function duoChooseWinner(which){
+
+ if(duoBusy)return;duoSetBusy(true);
+
+ try{
+
+  let r=await duoGetRoom(),state=r.tournament_state||{},b=state.bracket,m=currentDuoMatch(state);
+
+  if(!m)throw Error("No active matchup.");if(m.winner)throw Error("This matchup already has a shared winner.");
+
+  m.winner=which==="a"?m.a:m.b;m.winner_side=which;m.decided_at=new Date().toISOString();
+
+  let loser=which==="a"?m.b:m.a;
+
+  let round=b.rounds[b.roundIndex],isFinal=round.length===1;
+
+  duoUpdateSharedLearning(state,m.winner,loser,isFinal);
+
+  if(b.matchIndex<round.length-1){b.matchIndex++}
+
+  else{
+
+   let winners=round.map(x=>x.winner).filter(Boolean);
+
+   if(winners.length===1){
+
+    b.champion=winners[0];state.status="Complete";state.history=state.history||[];
+
+    state.history.push({title:b.champion.title,artist:b.champion.artist,artwork:b.champion.artwork,link:b.champion.link,date:new Date().toLocaleDateString()});
+
+   }else{
+
+    let next=[];for(let i=0;i<winners.length;i+=2)next.push({id:"r"+(b.roundIndex+2)+"-"+(i/2),a:winners[i],b:winners[i+1],winner:null});
+
+    b.rounds.push(next);b.roundIndex++;b.matchIndex=0;
+
+   }
+
+  }
+
+  await duoSaveState(state);await duoRefreshRoom();
+
+ }catch(e){duoMessage(e.message,true)}
+
+ finally{duoSetBusy(false)}
+
+}
 
 async function duoCopyCode(){try{await navigator.clipboard.writeText(duoRoomCode);duoMessage("Invite code copied: "+duoRoomCode)}catch(e){duoMessage("Your invite code is "+duoRoomCode)}}
 
