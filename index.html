@@ -24,31 +24,11 @@
 
 :root{
 
---bg:#FFF5E9;
+--bg:#FFF5E9;--panel:#FFFCF7;--panel2:#F5E9D9;--text:#17264B;--muted:#59647B;
 
---panel:#FFFCF7;
+--accent:#1554E8;--blue:#1554E8;--orange:#FF702B;--line:#E6D9C8;--spotify:#1DB954;
 
---panel2:#F5E9D9;
-
---text:#17264B;
-
---muted:#59647B;
-
---accent:#1554E8;
-
---blue:#1554E8;
-
---orange:#FF702B;
-
---line:#E6D9C8;
-
---spotify:#1DB954;
-
---song-a:#1554E8;
-
---song-b:#FF702B;
-
---song-glow:rgba(21,84,232,.16);
+--song-a:#1554E8;--song-b:#FF702B;--song-glow:rgba(21,84,232,.16);
 
 }
 
@@ -56,25 +36,7 @@
 
 html,body{margin:0;width:100%;height:100%;overflow:hidden}
 
-body{
-
-background:var(--bg);
-
-color:var(--text);
-
-font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-
-font-weight:500;
-
-display:flex;
-
-flex-direction:column;
-
-padding-bottom:env(safe-area-inset-bottom);
-
-transition:background .3s;
-
-}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-weight:500;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);transition:background .3s}
 
 button,input,select{font:inherit}
 
@@ -84,69 +46,39 @@ button:active{transform:scale(.97)}
 
 button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
-header{
+header{flex:none;padding:10px 19px 8px;display:flex;justify-content:space-between;align-items:center;max-width:650px;width:100%;margin:auto}
 
-flex:none;
-
-padding:12px 19px 9px;
-
-display:flex;
-
-justify-content:space-between;
-
-align-items:center;
-
-max-width:650px;
-
-width:100%;
-
-margin:auto;
-
-}
-
-.brand{display:flex;align-items:center;gap:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
 
 .logo-mark{
 
-width:53px;
+width:49px;height:49px;flex:none;border-radius:13px;display:grid;place-items:center;
 
-height:53px;
+background:#17264B;box-shadow:0 3px 0 #D8C4A9,0 6px 13px #17264B20;
 
-border-radius:50%;
-
-display:grid;
-
-place-items:center;
-
-background:var(--navy,#17264B);
-
-box-shadow:0 4px 0 #D8C4A9,0 7px 14px #17264B20;
-
-border:3px solid #17264B;
-
-overflow:hidden;
+border:2px solid #17264B;overflow:hidden;transform:skewX(-5deg)
 
 }
 
-.logo-mark svg{width:49px;height:49px;display:block}
+.logo-mark svg{width:45px;height:45px;display:block}
 
-#saved{
+.brand-wordmark{display:flex;flex-direction:column;justify-content:center;min-width:0}
 
-font-size:10px;
+.brand-name{
 
-font-weight:700;
+font-family:'Righteous',sans-serif;font-size:clamp(24px,6vw,31px);line-height:.95;
 
-color:#17623A;
+letter-spacing:-1.1px;color:#1554E8;transform:skewX(-7deg);transform-origin:left center;
 
-background:#E2F3E4;
-
-border:1px solid #B8DEBF;
-
-padding:7px 11px;
-
-border-radius:30px;
+text-shadow:1px 2px 0 #FF702B
 
 }
+
+.brand-name span{color:#17264B}
+
+.brand-stripe{height:4px;width:72px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,#1554E8 0 54%,#FF702B 54% 82%,#17264B 82%)}
+
+#saved{font-size:10px;font-weight:700;color:#17623A;background:#E2F3E4;border:1px solid #B8DEBF;padding:7px 11px;border-radius:30px}
 
 main{flex:1;min-height:0;width:100%;max-width:650px;margin:auto;padding:0 17px 8px}
 
@@ -156,13 +88,7 @@ main{flex:1;min-height:0;width:100%;max-width:650px;margin:auto;padding:0 17px 8
 
 @keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 
-h1,h2,h3,.logo,.rating-title,.rating-value,.stat-number,.mode-button,.primary,.secondary,nav button{
-
-font-family:'Righteous',sans-serif;
-
-font-weight:400;
-
-}
+h1,h2,h3,.logo,.rating-title,.rating-value,.stat-number,.mode-button,.primary,.secondary,nav button{font-family:'Righteous',sans-serif;font-weight:400}
 
 h1{font-size:clamp(25px,6vw,32px);letter-spacing:.1px;margin:5px 0 5px;line-height:1.15;color:#17264B}
 
@@ -182,55 +108,15 @@ h3{font-size:16px;margin:14px 0 8px;color:#17264B}
 
 .mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 8px}
 
-.mode-button{
+.mode-button{border:1px solid #DCCDBA;border-radius:13px;padding:11px 7px;background:#FFFCF7;color:#46536C;font-size:12px;box-shadow:0 2px 5px #17264B08}
 
-border:1px solid #DCCDBA;
-
-border-radius:13px;
-
-padding:11px 7px;
-
-background:#FFFCF7;
-
-color:#46536C;
-
-font-size:12px;
-
-box-shadow:0 2px 5px #17264B08;
-
-}
-
-.mode-button.active{
-
-background:#1554E8;
-
-border-color:#1554E8;
-
-color:#fff;
-
-box-shadow:0 4px 12px #1554E833;
-
-}
+.mode-button.active{background:#1554E8;border-color:#1554E8;color:#fff;box-shadow:0 4px 12px #1554E833}
 
 .mode-caption{font-size:10px;color:#59647B;text-align:center;margin:0 0 6px;min-height:13px;font-weight:600}
 
 .art-link{display:block;width:min(54vw,220px);margin:10px auto 4px;text-decoration:none;border-radius:23px;perspective:700px;touch-action:pan-y;overflow:visible}
 
-.art{
-
-width:100%;aspect-ratio:1;border-radius:23px;overflow:hidden;position:relative;
-
-background:linear-gradient(145deg,#DCE5FF,#FFD9C4 60%,#FFF0D7);
-
-display:grid;place-items:center;
-
-box-shadow:0 13px 30px #17264B25;
-
-border:4px solid #FFFCF7;
-
-flex:none;transition:transform .45s,box-shadow .7s;will-change:transform,opacity
-
-}
+.art{width:100%;aspect-ratio:1;border-radius:23px;overflow:hidden;position:relative;background:linear-gradient(145deg,#DCE5FF,#FFD9C4 60%,#FFF0D7);display:grid;place-items:center;box-shadow:0 13px 30px #17264B25;border:4px solid #FFFCF7;flex:none;transition:transform .45s,box-shadow .7s;will-change:transform,opacity}
 
 .art-link:active .art{transform:scale(.97)}
 
@@ -276,17 +162,7 @@ flex:none;transition:transform .45s,box-shadow .7s;will-change:transform,opacity
 
 .song-link{color:#17264B;text-decoration:none}
 
-.spotify-button{
-
-display:flex;justify-content:center;align-items:center;gap:7px;width:100%;
-
-border-radius:13px;padding:12px;font-size:12px;text-decoration:none;
-
-background:#1DB954;color:#062E18;border:0;margin-top:10px;
-
-box-shadow:0 5px 15px #1DB95425;font-weight:800
-
-}
+.spotify-button{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;border-radius:13px;padding:12px;font-size:12px;text-decoration:none;background:#1DB954;color:#062E18;border:0;margin-top:10px;box-shadow:0 5px 15px #1DB95425;font-weight:800}
 
 .why{margin:10px 0 0;padding:11px 13px;background:#E8EDFF;border:1px solid #B9CAFF;border-radius:14px;text-align:left}
 
@@ -420,25 +296,9 @@ details.search-panel[open] summary:after{content:"−"}
 
 .greeting-input::placeholder{color:#737D91}
 
-nav{
+nav{flex:none;z-index:10;background:#FFFCF7F2;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid #E6D9C8;display:flex;justify-content:space-around;padding:8px 3px max(10px,env(safe-area-inset-bottom));box-shadow:0 -5px 22px #17264B0D}
 
-flex:none;z-index:10;background:#FFFCF7F2;backdrop-filter:blur(22px);
-
--webkit-backdrop-filter:blur(22px);border-top:1px solid #E6D9C8;
-
-display:flex;justify-content:space-around;padding:8px 3px max(10px,env(safe-area-inset-bottom));
-
-box-shadow:0 -5px 22px #17264B0D
-
-}
-
-nav button{
-
-background:none;border:0;color:#59647B;font-size:10px;display:flex;flex-direction:column;
-
-gap:3px;align-items:center;min-width:50px;padding:3px 5px;border-radius:10px
-
-}
+nav button{background:none;border:0;color:#59647B;font-size:10px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:50px;padding:3px 5px;border-radius:10px}
 
 nav button b{font-family:'DM Sans',sans-serif;font-size:20px;font-weight:700;line-height:21px}
 
@@ -448,7 +308,11 @@ nav button.active{color:#1554E8;background:#E8EDFF}
 
 header{padding-top:7px;padding-bottom:5px}
 
-.logo-mark{width:46px;height:46px}
+.logo-mark{width:44px;height:44px}
+
+.logo-mark svg{width:40px;height:40px}
+
+.brand-name{font-size:25px}
 
 main{padding-left:13px;padding-right:13px}
 
@@ -470,11 +334,7 @@ h1{font-size:24px;margin-top:2px}
 
 }
 
-@media(prefers-reduced-motion:reduce){
-
-*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
 </style>
 
@@ -486,27 +346,43 @@ h1{font-size:24px;margin-top:2px}
 
 <div class="brand">
 
-<div class="logo-mark" aria-label="TuneTrail logo">
+<div class="logo-mark" aria-label="TuneTrail racing music logo">
 
 <svg viewBox="0 0 100 100" fill="none" role="img" aria-hidden="true">
 
-<circle cx="50" cy="50" r="47" fill="#17264B"/>
+<path d="M8 22H65" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/>
 
-<circle cx="50" cy="50" r="39" fill="#FFF5E9" stroke="#FF702B" stroke-width="3"/>
+<path d="M8 34H48" stroke="#FFF5E9" stroke-width="4" stroke-linecap="round"/>
 
-<circle cx="50" cy="50" r="28" fill="#1554E8"/>
+<path d="M8 46H37" stroke="#1554E8" stroke-width="5" stroke-linecap="round"/>
 
-<circle cx="50" cy="50" r="19" fill="#17264B"/>
+<path d="M56 20V66" stroke="#FFF5E9" stroke-width="7" stroke-linecap="round"/>
 
-<circle cx="50" cy="50" r="6" fill="#FF702B"/>
+<path d="M56 20L83 13V57" stroke="#FF702B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
 
-<path d="M63 23v29.5c0 6.5-4.8 11.5-11 11.5-4.5 0-7.5-2.7-7.5-6.5 0-4.2 3.7-7.5 8.5-7.5 2 0 3.5.5 5 1.5V30l17-4v22" stroke="#FF702B" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 66C56 74 50 80 42 80C36 80 32 76 32 70C32 63 38 58 46 58C50 58 53 59 56 62" stroke="#FFF5E9" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
 
-<path d="M18 78h64" stroke="#FFF5E9" stroke-width="3" stroke-linecap="round"/>
+<path d="M83 57C83 65 77 71 69 71C63 71 59 67 59 61" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/>
 
-<path d="M29 83h42" stroke="#FF702B" stroke-width="3" stroke-linecap="round"/>
+<path d="M69 10H91V32H69Z" fill="#FFF5E9"/>
+
+<path d="M69 10H80V21H69Z" fill="#17264B"/>
+
+<path d="M80 21H91V32H80Z" fill="#17264B"/>
+
+<path d="M69 32H91" stroke="#FF702B" stroke-width="3"/>
+
+<path d="M13 89H87" stroke="#FF702B" stroke-width="4" stroke-linecap="round"/>
 
 </svg>
+
+</div>
+
+<div class="brand-wordmark" aria-label="TuneTrail">
+
+<div class="brand-name">Tune<span>Trail</span></div>
+
+<div class="brand-stripe"></div>
 
 </div>
 
@@ -544,11 +420,7 @@ h1{font-size:24px;margin-top:2px}
 
 <p class="mode-caption" id="modeCaption">Your entire Liked Songs catalog and ratings shape these recommendations.</p>
 
-<a id="artLink" class="art-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">
-
-<div class="art empty" id="art"></div>
-
-</a>
+<a id="artLink" class="art-link" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer"><div class="art empty" id="art"></div></a>
 
 <div class="swipe-hint">← Swipe left to skip · Swipe right to go back →</div>
 
@@ -564,25 +436,13 @@ h1{font-size:24px;margin-top:2px}
 
 <a id="spotifyButton" class="spotify-button" href="https://open.spotify.com" target="_blank" rel="noopener noreferrer">♫ Open in Spotify ↗</a>
 
-<div class="why" id="whyBox" style="display:none">
-
-<div class="why-label">WHY THIS SONG?</div>
-
-<p id="whyText"></p>
-
-</div>
+<div class="why" id="whyBox" style="display:none"><div class="why-label">WHY THIS SONG?</div><p id="whyText"></p></div>
 
 </div>
 
 <div class="rating-area" id="ratingArea">
 
-<div class="rating-top">
-
-<div class="rating-title">How much do you like it?</div>
-
-<div class="rating-value" id="rateValue">— / 100</div>
-
-</div>
+<div class="rating-top"><div class="rating-title">How much do you like it?</div><div class="rating-value" id="rateValue">— / 100</div></div>
 
 <input id="ratingSlider" type="range" min="1" max="100" step="1" value="50">
 
@@ -688,13 +548,7 @@ h1{font-size:24px;margin-top:2px}
 
 <p class="muted">Each profile has its own Spotify account, ratings, imports and recommendations.</p>
 
-<div class="profile-controls">
-
-<select class="profile-select" id="profileSelect" aria-label="Choose profile"></select>
-
-<button class="small-button" id="addProfileButton">＋ Add</button>
-
-</div>
+<div class="profile-controls"><select class="profile-select" id="profileSelect" aria-label="Choose profile"></select><button class="small-button" id="addProfileButton">＋ Add</button></div>
 
 <p class="muted" id="profileMessage">Your data stays separate between profiles.</p>
 
