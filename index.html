@@ -500,7 +500,7 @@ function showSong(s,reason){current=s;document.getElementById("title").textConte
 
 function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.recentTrackIds=m.recentTrackIds.slice(0,40);m.recentTrackKeys.unshift(trackKey(s));m.recentTrackKeys=m.recentTrackKeys.slice(0,40);save()}
 
-async function recommend(){let msg=document.getElementById("message");if(!spotifyToken()){msg.textContent="Connect Spotify in Settings to discover music.";document.getElementById("title").textContent="Connect Spotify to begin";return}msg.textContent="Searching Spotify...";document.getElementById("anotherButton").disabled=true;try{let p=currentMode==="forYou"?plansForYou():plansDiscovery(),pool=await candidatePool(p,currentMode==="forYou"?7:5);if(!pool.length){msg.textContent="No fresh songs found in this batch. Try again.";return}if(currentMode==="forYou"){let rated=artistProfile();pool.forEach(x=>{let artist=String(x.song.artist).toLowerCase();x.score=(x.plan.type==="rated"?8:0)+(rated.some(a=>artist.includes(a.name.toLowerCase())&&a.average>=80)?5:0)+Math.random()*3});pool.sort((a,b)=>b.score-a.score)}let x=pool[Math.floor(Math.random()*Math.min(pool.length,Math.max(1,Math.ceil(pool.length*.7)))];showSong(x.song,explainSong(x.song,x.plan));rememberSong(x.song);msg.textContent=currentMode==="forYou"?"A recommendation prepared for your taste.":"Independent discovery — your taste profile wasn't used."}catch(e){msg.textContent=e.message}finally{document.getElementById("anotherButton").disabled=false}}
+async function recommend(){let msg=document.getElementById("message");if(!spotifyToken()){msg.textContent="Connect Spotify in Settings to discover music.";document.getElementById("title").textContent="Connect Spotify to begin";return}msg.textContent="Searching Spotify...";document.getElementById("anotherButton").disabled=true;try{let p=currentMode==="forYou"?plansForYou():plansDiscovery(),pool=await candidatePool(p,currentMode==="forYou"?7:5);if(!pool.length){msg.textContent="No fresh songs found in this batch. Try again.";return}if(currentMode==="forYou"){let rated=artistProfile();pool.forEach(x=>{let artist=String(x.song.artist).toLowerCase();x.score=(x.plan.type==="rated"?8:0)+(rated.some(a=>artist.includes(a.name.toLowerCase())&&a.average>=80)?5:0)+Math.random()*3});pool.sort((a,b)=>b.score-a.score)}let x=pool[Math.floor(Math.random()*Math.min(pool.length,Math.max(1,Math.ceil(pool.length*.7))))];showSong(x.song,explainSong(x.song,x.plan));rememberSong(x.song);msg.textContent=currentMode==="forYou"?"A recommendation prepared for your taste.":"Independent discovery — your taste profile wasn't used."}catch(e){msg.textContent=e.message}finally{document.getElementById("anotherButton").disabled=false}}
 
 function setMode(m){currentMode=m;document.getElementById("forYouMode").classList.toggle("active",m==="forYou");document.getElementById("discoveryMode").classList.toggle("active",m==="discovery");document.getElementById("modeCaption").textContent=m==="forYou"?"Your Liked Songs and ratings shape these recommendations.":"Explore music without using your personal taste profile.";document.getElementById("songModeLabel").textContent=m==="forYou"?"PICKED FOR YOU":"MUSIC DISCOVERY";recommend()}
 
@@ -586,9 +586,7 @@ function duoBuildSearchPlans(ready,state){let combined=duoCombinedTaste(ready),l
 
 function duoArtistMatch(song,artist){let target=String(artist||"").toLowerCase();return String(song.artist||"").toLowerCase().split(/\s*,\s*/).some(n=>n===target||n.includes(target)||target.includes(n))}
 
-/* Rebuild shared learning from a stable pre-tournament snapshot.
-
-   This prevents edited or cleared matchups from leaving stale boosts. */
+/* Rebuild shared learning from a stable pre-tournament snapshot. */
 
 function duoRecalculateSharedLearning(state){
 
@@ -596,7 +594,7 @@ function duoRecalculateSharedLearning(state){
 
  if(!b)return;
 
- if(!Array.isArray(b.learningBase))b.learningBase=Array.isArray(state.sharedPreferences)?JSON.parse(JSON.stringify(state.sharedPreferences):[];
+ if(!Array.isArray(b.learningBase))b.learningBase=Array.isArray(state.sharedPreferences)?JSON.parse(JSON.stringify(state.sharedPreferences)):[];
 
  let rebuilt=JSON.parse(JSON.stringify(b.learningBase));
 
@@ -616,11 +614,7 @@ function duoRecalculateSharedLearning(state){
 
  }
 
- b.rounds.forEach(round=>round.forEach(match=>{
-
-  if(match.winner)add(match.winner,"advances",1);
-
- }));
+ b.rounds.forEach(round=>round.forEach(match=>{if(match.winner)add(match.winner,"advances",1)}));
 
  if(b.champion)add(b.champion,"wins",1);
 
