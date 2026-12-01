@@ -1,950 +1,612 @@
 
+
 <!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
 <meta name="theme-color" content="#101014">
+
 <title>TuneTrail</title>
 
 <style>
-:root {
- --bg:#101014;
- --panel:#1c1b23;
- --text:#f5f4f8;
- --muted:#92919e;
- --accent:#a78bfa;
- --line:#30303a;
-}
-* {box-sizing:border-box}
-body {
- margin:0;
- background:var(--bg);
- color:var(--text);
- font-family:-apple-system,BlinkMacSystemFont,sans-serif;
- padding-bottom:115px;
-}
-header {
- padding:25px 22px 15px;
- display:flex;
- justify-content:space-between;
- align-items:center;
-}
-.logo {
- font-size:27px;
- font-weight:800;
- letter-spacing:-1px;
-}
-.logo span {color:var(--accent)}
-.sub {
- font-size:11px;
- color:var(--muted);
- letter-spacing:2px;
- margin-top:5px;
-}
-#saved {font-size:13px;color:var(--muted)}
-main {max-width:540px;margin:auto;padding:12px 22px}
-.section {display:none;animation:fade .3s ease}
-.section.active {display:block}
-@keyframes fade {
- from {opacity:0;transform:translateY(8px)}
- to {opacity:1;transform:translateY(0)}
-}
-h1 {
- font-size:31px;
- letter-spacing:-1.2px;
- margin:14px 0 7px;
-}
-h2 {letter-spacing:-.5px}
-h3 {margin-top:30px}
-.muted {color:var(--muted)}
-.intro {font-size:15px;line-height:1.5}
-.art {
- width:min(76vw,320px);
- aspect-ratio:1;
- margin:26px auto 23px;
- border-radius:24px;
- overflow:hidden;
- background:linear-gradient(140deg,#342b55,#171923,#604c82);
- display:grid;
- place-items:center;
- box-shadow:0 20px 60px #0008;
- transition:transform .4s ease;
-}
-.art:active {transform:scale(.98)}
-.art img {width:100%;height:100%;object-fit:cover}
-.art.empty:after {
- content:"♪";
- font-size:105px;
- color:#c3a9fa;
- animation:pulse 2.5s infinite;
-}
-@keyframes pulse {
- 50% {transform:scale(1.12);opacity:.65}
-}
-.song {text-align:center}
-.song h2 {font-size:26px;margin:8px 0}
-.song p {color:var(--muted);margin:0}
-.album {font-size:12px;color:var(--muted);margin-top:8px}
-audio {width:100%;height:42px;margin-top:18px}
-.rating-title {
- text-align:center;
- font-size:19px;
- font-weight:700;
- margin-top:30px;
-}
-.ratings {
- display:grid;
- grid-template-columns:repeat(10,1fr);
- gap:5px;
- margin-top:16px;
-}
-.ratings button {
- background:var(--panel);
- border:1px solid var(--line);
- color:var(--text);
- padding:13px 0;
- border-radius:9px;
- font-size:13px;
-}
-.ratings button.selected {
- background:var(--accent);
- color:#17121f;
- border-color:var(--accent);
-}
-.rate-label {
- text-align:center;
- color:var(--muted);
- margin-top:13px;
- font-size:13px;
-}
-.primary,.secondary {
- width:100%;
- border-radius:14px;
- padding:17px;
- font-size:16px;
- font-weight:650;
- cursor:pointer;
-}
-.primary {
- background:var(--accent);
- color:#17121f;
- border:0;
- margin-top:18px;
-}
-.primary:disabled {opacity:.4}
-.secondary {
- background:var(--panel);
- color:var(--text);
- border:1px solid var(--line);
- margin-top:10px;
-}
-.search {
- width:100%;
- padding:17px;
- border:1px solid var(--line);
- border-radius:14px;
- background:var(--panel);
- color:var(--text);
- font-size:16px;
- margin-top:20px;
- outline:none;
-}
-.search:focus {border-color:var(--accent)}
-.result {
- display:flex;
- align-items:center;
- gap:13px;
- padding:13px 0;
- border-bottom:1px solid var(--line);
- cursor:pointer;
-}
-.result img {
- width:60px;
- height:60px;
- border-radius:9px;
- object-fit:cover;
- background:var(--panel);
-}
-.result strong {font-size:14px;display:block}
-.result small {color:var(--muted);display:block;margin-top:5px}
-.history {
- padding:15px 0;
- border-bottom:1px solid var(--line);
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:12px;
-}
-.history strong {display:block;font-size:14px}
-.history small {color:var(--muted);display:block;margin-top:5px}
-.score {color:var(--accent);font-weight:750}
-.stats {
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:12px;
- margin-top:22px;
-}
-.stat {
- background:var(--panel);
- border:1px solid var(--line);
- padding:19px;
- border-radius:17px;
-}
-.stat strong {display:block;font-size:30px;margin-top:10px}
-.tag {
- display:inline-block;
- padding:9px 13px;
- background:var(--panel);
- border-radius:30px;
- margin:5px 4px 5px 0;
- color:#c5afff;
- font-size:12px;
-}
-.empty {
- text-align:center;
- padding:30px 15px;
- color:var(--muted);
- line-height:1.6;
-}
-.status {
- text-align:center;
- color:var(--accent);
- font-size:13px;
- line-height:1.5;
- min-height:22px;
- margin-top:12px;
-}
-.store {
- display:block;
- text-align:center;
- color:var(--accent);
- font-size:13px;
- margin-top:12px;
- text-decoration:none;
-}
-nav {
- position:fixed;
- z-index:10;
- bottom:0;
- left:0;
- right:0;
- background:#15151bee;
- backdrop-filter:blur(18px);
- border-top:1px solid var(--line);
- display:flex;
- justify-content:space-around;
- padding:12px 3px max(15px,env(safe-area-inset-bottom));
-}
-nav button {
- background:none;
- border:0;
- color:var(--muted);
- font-size:11px;
- display:flex;
- flex-direction:column;
- gap:6px;
- align-items:center;
-}
-nav button b {font-size:21px;font-weight:400}
-nav button.active {color:var(--accent)}
-.setting-card {margin-top:16px}
-.file-input {width:100%;margin-top:15px;color:var(--muted)}
+
+:root{--bg:#101014;--panel:#1c1b23;--text:#f5f4f8;--muted:#92919e;--accent:#a78bfa;--line:#30303a}
+
+*{box-sizing:border-box}
+
+body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,sans-serif;padding-bottom:115px}
+
+header{padding:25px 22px 15px;display:flex;justify-content:space-between;align-items:center}
+
+.logo{font-size:27px;font-weight:800;letter-spacing:-1px}.logo span{color:var(--accent)}
+
+.sub{font-size:11px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+
+#saved{font-size:13px;color:var(--muted)}
+
+main{max-width:540px;margin:auto;padding:12px 22px}
+
+.section{display:none;animation:fade .3s ease}.section.active{display:block}
+
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+h1{font-size:31px;letter-spacing:-1.2px;margin:14px 0 7px}h2{letter-spacing:-.5px}h3{margin-top:30px}
+
+.muted{color:var(--muted)}.intro{font-size:15px;line-height:1.5}
+
+.art{width:min(76vw,320px);aspect-ratio:1;margin:26px auto 23px;border-radius:24px;overflow:hidden;background:linear-gradient(140deg,#342b55,#171923,#604c82);display:grid;place-items:center;box-shadow:0 20px 60px #0008;transition:transform .4s ease}
+
+.art:active{transform:scale(.98)}.art img{width:100%;height:100%;object-fit:cover}
+
+.art.empty:after{content:"♪";font-size:105px;color:#c3a9fa;animation:pulse 2.5s infinite}
+
+@keyframes pulse{50%{transform:scale(1.12);opacity:.65}}
+
+.song{text-align:center}.song h2{font-size:26px;margin:8px 0}.song p{color:var(--muted);margin:0}
+
+.album{font-size:12px;color:var(--muted);margin-top:8px}
+
+audio{width:100%;height:42px;margin-top:18px}
+
+.rating-title{text-align:center;font-size:19px;font-weight:700;margin-top:30px}
+
+.ratings{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:16px}
+
+.ratings button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:13px 0;border-radius:9px;font-size:13px}
+
+.ratings button.selected{background:var(--accent);color:#17121f;border-color:var(--accent)}
+
+.rate-label{text-align:center;color:var(--muted);margin-top:13px;font-size:13px}
+
+.primary,.secondary{width:100%;border-radius:14px;padding:17px;font-size:16px;font-weight:650;cursor:pointer}
+
+.primary{background:var(--accent);color:#17121f;border:0;margin-top:18px}.primary:disabled{opacity:.4}
+
+.secondary{background:var(--panel);color:var(--text);border:1px solid var(--line);margin-top:10px}
+
+button:disabled{cursor:default;opacity:.55}
+
+.search{width:100%;padding:17px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);font-size:16px;margin-top:20px;outline:none}
+
+.search:focus{border-color:var(--accent)}
+
+.result{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
+
+.result img{width:60px;height:60px;border-radius:9px;object-fit:cover;background:var(--panel)}
+
+.result strong{font-size:14px;display:block}.result small{color:var(--muted);display:block;margin-top:5px}
+
+.history{padding:15px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+
+.history strong{display:block;font-size:14px}.history small{color:var(--muted);display:block;margin-top:5px}
+
+.score{color:var(--accent);font-weight:750}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+
+.stat{background:var(--panel);border:1px solid var(--line);padding:19px;border-radius:17px}
+
+.stat strong{display:block;font-size:30px;margin-top:10px}
+
+.tag{display:inline-block;padding:9px 13px;background:var(--panel);border-radius:30px;margin:5px 4px 5px 0;color:#c5afff;font-size:12px}
+
+.empty{text-align:center;padding:30px 15px;color:var(--muted);line-height:1.6}
+
+.status{text-align:center;color:var(--accent);font-size:13px;line-height:1.5;min-height:22px;margin-top:12px}
+
+.store{display:block;text-align:center;color:var(--accent);font-size:13px;margin-top:12px;text-decoration:none}
+
+nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#15151bee;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 3px max(15px,env(safe-area-inset-bottom))}
+
+nav button{background:none;border:0;color:var(--muted);font-size:11px;display:flex;flex-direction:column;gap:6px;align-items:center}
+
+nav button b{font-size:21px;font-weight:400}nav button.active{color:var(--accent)}
+
+.setting-card{margin-top:16px}.file-input{width:100%;margin-top:15px;color:var(--muted)}
+
 </style>
+
 </head>
 
 <body>
 
 <header>
- <div>
-  <div class="logo">Tune<span>Trail</span></div>
-  <div class="sub">YOUR MUSIC DISCOVERY</div>
- </div>
+
+ <div><div class="logo">Tune<span>Trail</span></div><div class="sub">YOUR MUSIC DISCOVERY</div></div>
+
  <div id="saved">● Saved</div>
+
 </header>
 
 <main>
 
-<!-- DISCOVER -->
-
 <section id="discover" class="section active">
 
-<h1>Find your next favorite.</h1>
-<p class="muted intro">A new song, chosen for your taste.</p>
+ <h1>Find your next favorite.</h1><p class="muted intro">A new song, chosen for your taste.</p>
 
-<div class="art empty" id="art"></div>
+ <div class="art empty" id="art"></div>
 
-<div class="song">
- <div class="sub">NOW DISCOVERING</div>
- <h2 id="title">Finding a song...</h2>
- <p id="artist"></p>
- <div class="album" id="album"></div>
-</div>
+ <div class="song"><div class="sub">NOW DISCOVERING</div><h2 id="title">Finding a song...</h2><p id="artist"></p><div class="album" id="album"></div></div>
 
-<audio id="player" controls preload="none" hidden></audio>
-<div id="previewNote" class="muted" style="text-align:center;font-size:11px;margin-top:8px"></div>
-<a class="store" id="storeLink" target="_blank" rel="noopener"></a>
+ <audio id="player" controls preload="none" hidden></audio>
 
-<div class="rating-title">How much do you like it?</div>
-<div class="ratings" id="ratings"></div>
-<div class="rate-label" id="rateLabel">Choose a rating from 1 to 10</div>
+ <div id="previewNote" class="muted" style="text-align:center;font-size:11px;margin-top:8px"></div>
 
-<button class="primary" id="rateButton" disabled>Rate this song</button>
+ <a class="store" id="storeLink" target="_blank" rel="noopener"></a>
 
-<div class="status" id="message"></div>
+ <div class="rating-title">How much do you like it?</div><div class="ratings" id="ratings"></div>
 
-<button class="secondary" id="anotherButton">Find another song →</button>
+ <div class="rate-label" id="rateLabel">Choose a rating from 1 to 10</div>
 
-<h3>Search for a song or artist</h3>
-<input class="search" id="query" placeholder="Try an artist, song or genre">
-<button class="secondary" id="searchButton">Search music</button>
+ <button class="primary" id="rateButton" disabled>Rate this song</button>
 
-<div id="results"></div>
+ <div class="status" id="message" aria-live="polite"></div>
+
+ <button class="secondary" id="anotherButton">Find another song →</button>
+
+ <h3>Search for a song or artist</h3>
+
+ <input class="search" id="query" placeholder="Try an artist, song or genre">
+
+ <button class="secondary" id="searchButton">Search music</button><div id="results"></div>
 
 </section>
 
-<!-- LIBRARY -->
+<section id="library" class="section"><h1>Your library.</h1><p class="muted">Every song you've rated.</p><div id="history"></div></section>
 
-<section id="library" class="section">
-<h1>Your library.</h1>
-<p class="muted">Every song you've rated.</p>
-<div id="history"></div>
-</section>
-
-<!-- FAVORITES -->
-
-<section id="favorites" class="section">
-<h1>Your favorites.</h1>
-<p class="muted">Songs rated 8 or higher.</p>
-<div id="favs"></div>
-</section>
-
-<!-- INSIGHTS -->
+<section id="favorites" class="section"><h1>Your favorites.</h1><p class="muted">Songs rated 8 or higher.</p><div id="favs"></div></section>
 
 <section id="insights" class="section">
-<h1>Your music taste.</h1>
-<p class="muted">Your taste profile grows with every rating.</p>
 
-<div class="stats">
- <div class="stat">
-  <span class="muted">Songs rated</span>
-  <strong id="total">0</strong>
- </div>
- <div class="stat">
-  <span class="muted">Average rating</span>
-  <strong id="average">—</strong>
- </div>
-</div>
+ <h1>Your music taste.</h1><p class="muted">Your taste profile grows with every rating.</p>
 
-<h3>Your strongest genres</h3>
-<div id="taste"></div>
+ <div class="stats"><div class="stat"><span class="muted">Songs rated</span><strong id="total">0</strong></div><div class="stat"><span class="muted">Average rating</span><strong id="average">—</strong></div></div>
 
-<h3>Your rating breakdown</h3>
-<div id="breakdown" class="muted"></div>
+ <h3>Your strongest genres</h3><div id="taste"></div><h3>Your rating breakdown</h3><div id="breakdown" class="muted"></div>
+
 </section>
 
-<!-- SETTINGS -->
-
 <section id="settings" class="section">
-<h1>Settings.</h1>
-<p class="muted">Your TuneTrail data and backups.</p>
 
-<div class="stat setting-card">
- <strong>Automatic saving</strong>
- <p class="muted">Your ratings are automatically saved on this device.</p>
- <button class="secondary" id="exportButton">Export my backup</button>
-</div>
+ <h1>Settings.</h1><p class="muted">Your TuneTrail data and backups.</p>
 
-<div class="stat setting-card">
- <strong>Restore backup</strong>
- <p class="muted">Restore a previously exported TuneTrail JSON file.</p>
- <input class="file-input" type="file" id="importFile" accept=".json,application/json">
-</div>
+ <div class="stat setting-card"><strong>Automatic saving</strong><p class="muted">Your ratings are automatically saved on this device.</p><button class="secondary" id="exportButton">Export my backup</button></div>
 
-<div class="stat setting-card">
- <strong>About TuneTrail</strong>
- <p class="muted">Your personal music discovery journey.</p>
- <p class="muted">Version 2.0</p>
-</div>
+ <div class="stat setting-card"><strong>Restore backup</strong><p class="muted">Restore a previously exported TuneTrail JSON file.</p><input class="file-input" type="file" id="importFile" accept=".json,application/json"></div>
+
+ <div class="stat setting-card"><strong>About TuneTrail</strong><p class="muted">Your personal music discovery journey.</p><p class="muted">Version 2.1</p></div>
+
 </section>
 
 </main>
 
 <nav>
+
  <button class="active" data-tab="discover"><b>⌕</b>Discover</button>
+
  <button data-tab="library"><b>▤</b>Library</button>
+
  <button data-tab="favorites"><b>♡</b>Favorites</button>
+
  <button data-tab="insights"><b>⌁</b>Insights</button>
+
  <button data-tab="settings"><b>⚙</b>Settings</button>
+
 </nav>
 
 <script>
 
-// =====================================
-// TUNETRAIL DATA
-// =====================================
+"use strict";
 
 const KEY="tunetrail-data";
 
 function loadData(){
+
  try{
+
   const saved=JSON.parse(localStorage.getItem(KEY));
-  if(saved && Array.isArray(saved.ratings)){
-   return {
-    ...saved,
-    ratings:saved.ratings,
-    seen:Array.isArray(saved.seen)?saved.seen:[]
-   };
+
+  if(saved&&Array.isArray(saved.ratings)){
+
+   return {...saved,ratings:saved.ratings,seen:Array.isArray(saved.seen)?saved.seen:[]};
+
   }
- }catch(e){
-  console.error("Data loading error",e);
- }
+
+ }catch(error){console.warn("Could not read saved TuneTrail data:",error);}
+
  return {ratings:[],seen:[]};
+
 }
 
-let data=loadData();
-let current=null;
-let selected=0;
-let requestNumber=0;
+let data=loadData(),current=null,selected=0,requestNumber=0;
 
 function save(){
- try{
-  localStorage.setItem(KEY,JSON.stringify(data));
-  document.getElementById("saved").textContent="● Saved";
- }catch(e){
-  document.getElementById("saved").textContent="Save error";
-  console.error(e);
- }
+
+ try{localStorage.setItem(KEY,JSON.stringify(data));document.getElementById("saved").textContent="● Saved";}
+
+ catch(error){document.getElementById("saved").textContent="Save error";console.error(error);}
+
 }
 
-// =====================================
-// MUSIC CATALOG CONNECTION
-// =====================================
+// APPLE MUSIC CATALOG - JSONP CONNECTION
 
-function jsonp(url){
+function searchAPI(term,limit=50){
+
  return new Promise((resolve,reject)=>{
-  const cb="itunesCallback"+Date.now()+Math.floor(Math.random()*10000);
+
+  const callbackName="tuneTrailCallback_"+Date.now()+"_"+Math.random().toString(36).slice(2);
+
+  const params=new URLSearchParams({
+
+   term:String(term),country:"us",media:"music",entity:"song",
+
+   limit:String(Math.min(Math.max(Number(limit)||50,1),200)),
+
+   callback:callbackName
+
+  });
+
   const script=document.createElement("script");
 
-  const timer=setTimeout(()=>{
-   cleanup();
-   reject(Error("Music catalog timed out"));
-  },12000);
+  let finished=false;
 
-  function cleanup(){
-   clearTimeout(timer);
-   delete window[cb];
-   script.remove();
+  const timeout=setTimeout(()=>{
+
+   finish();
+
+   reject(new Error("Apple's music catalog did not respond within 15 seconds."));
+
+  },15000);
+
+  function finish(){
+
+   if(finished)return;
+
+   finished=true;clearTimeout(timeout);
+
+   try{delete window[callbackName];}catch(e){window[callbackName]=undefined;}
+
+   script.onerror=null;script.remove();
+
   }
 
-  window[cb]=result=>{
-   cleanup();
-   resolve(result.results||[]);
+  window[callbackName]=(payload)=>{
+
+   if(finished)return;
+
+   finish();
+
+   if(payload&&payload.errorMessage)reject(new Error(payload.errorMessage));
+
+   else if(payload&&Array.isArray(payload.results))resolve(payload.results);
+
+   else reject(new Error("Apple returned an unexpected response."));
+
   };
 
   script.onerror=()=>{
-   cleanup();
-   reject(Error("Music catalog connection failed"));
+
+   if(finished)return;
+
+   finish();
+
+   reject(new Error("The music catalog script could not load. Check your connection and try again."));
+
   };
 
-  script.src=url+"&callback="+cb;
+  script.src="https://itunes.apple.com/search?"+params.toString();
+
   script.async=true;
-  document.body.appendChild(script);
- });
-}
 
-async function searchAPI(term,limit=50){
+  document.head.appendChild(script);
 
- const params=new URLSearchParams({
-  term:term,
-  media:"music",
-  entity:"song",
-  country:"us",
-  limit:String(limit)
  });
 
- const url="https://itunes.apple.com/search?"+params.toString();
-
- // First attempt: normal request
-
- try{
-  const response=await fetch(url,{
-   method:"GET",
-   mode:"cors"
-  });
-
-  if(!response.ok){
-   throw Error("HTTP "+response.status);
-  }
-
-  const result=await response.json();
-
-  if(!Array.isArray(result.results)){
-   throw Error("Invalid music results");
-  }
-
-  return result.results;
-
- }catch(error){
-
-  console.log("Normal search failed; trying JSONP:",error);
-
-  // Second attempt: JSONP fallback
-
-  return await jsonp(url);
- }
 }
-
-// =====================================
-// SONG DATA
-// =====================================
 
 function normalise(s){
+
  return {
-  id:String(s.trackId),
-  title:s.trackName||"Unknown song",
-  artist:s.artistName||"Unknown artist",
-  album:s.collectionName||"",
-  artwork:s.artworkUrl100||"",
-  preview:s.previewUrl||"",
-  link:s.trackViewUrl||"",
-  genre:s.primaryGenreName||"Unknown genre",
-  date:s.releaseDate||""
+
+  id:String(s.trackId||s.trackViewUrl||[s.trackName,s.artistName].join("-")),
+
+  title:s.trackName||"Unknown song",artist:s.artistName||"Unknown artist",
+
+  album:s.collectionName||"",artwork:s.artworkUrl100||"",
+
+  preview:s.previewUrl||"",link:s.trackViewUrl||"https://music.apple.com",
+
+  genre:s.primaryGenreName||"Unknown genre",date:s.releaseDate||""
+
  };
+
 }
 
-function alreadyRated(song){
- return data.ratings.some(r=>String(r.id)===String(song.id));
-}
+function alreadyRated(song){return data.ratings.some(r=>String(r.id)===String(song.id));}
 
-function alreadySeen(song){
- return data.seen.includes(String(song.id))||alreadyRated(song);
-}
-
-// =====================================
-// DISPLAY SONG
-// =====================================
+function alreadySeen(song){return data.seen.includes(String(song.id))||alreadyRated(song);}
 
 function showSong(song){
 
- current=song;
- selected=0;
+ current=song;selected=0;
 
  document.getElementById("title").textContent=song.title;
+
  document.getElementById("artist").textContent=song.artist;
- document.getElementById("album").textContent=
-  song.album+" · "+song.genre;
 
- const art=document.getElementById("art");
- art.innerHTML="";
- art.classList.remove("empty");
+ document.getElementById("album").textContent=[song.album,song.genre].filter(Boolean).join(" · ");
 
- if(song.artwork){
-  const img=document.createElement("img");
-  img.src=song.artwork.replace("100x100bb","600x600bb");
-  img.alt="Album artwork";
-  art.appendChild(img);
- }else{
-  art.classList.add("empty");
- }
+ const art=document.getElementById("art");art.innerHTML="";art.classList.remove("empty");
 
- const player=document.getElementById("player");
+ if(song.artwork){const img=document.createElement("img");img.src=song.artwork.replace("100x100bb","600x600bb");img.alt="Album artwork";art.appendChild(img);}
 
- player.pause();
- player.removeAttribute("src");
- player.load();
+ else art.classList.add("empty");
+
+ const player=document.getElementById("player");player.pause();player.removeAttribute("src");player.load();
 
  player.hidden=!song.preview;
 
- if(song.preview){
-  player.src=song.preview;
-  document.getElementById("previewNote").textContent=
-   "Audio preview available.";
- }else{
-  document.getElementById("previewNote").textContent=
-   "No preview available for this song.";
- }
+ if(song.preview){player.src=song.preview;document.getElementById("previewNote").textContent="Audio preview available.";}
 
- const link=document.getElementById("storeLink");
- link.href=song.link||"https://music.apple.com";
- link.textContent="Listen on Apple Music ↗";
+ else document.getElementById("previewNote").textContent="No preview available for this song.";
 
- document.querySelectorAll(".ratings button")
-  .forEach(b=>b.classList.remove("selected"));
+ const link=document.getElementById("storeLink");link.href=song.link;link.textContent="Listen on Apple Music ↗";
 
- document.getElementById("rateLabel").textContent=
-  "Choose a rating from 1 to 10";
+ document.querySelectorAll(".ratings button").forEach(b=>b.classList.remove("selected"));
+
+ document.getElementById("rateLabel").textContent="Choose a rating from 1 to 10";
 
  document.getElementById("rateButton").disabled=true;
- document.getElementById("message").textContent="";
-}
 
-// =====================================
-// PERSONALIZED RECOMMENDATIONS
-// =====================================
+ document.getElementById("message").textContent="";
+
+}
 
 async function recommend(){
 
  const thisRequest=++requestNumber;
 
- document.getElementById("message").textContent=
-  "Finding something you'll love...";
+ const message=document.getElementById("message"),another=document.getElementById("anotherButton");
 
- document.getElementById("anotherButton").disabled=true;
+ message.textContent="Finding something you'll love...";
+
+ another.disabled=true;
 
  try{
 
   const genreScores={};
 
   data.ratings.forEach(r=>{
-   const genre=r.genre;
-   if(!genre)return;
 
-   genreScores[genre]=
-    (genreScores[genre]||0)+
-    (Number(r.score)-5.5);
+   const genre=r.genre;if(!genre)return;
+
+   genreScores[genre]=(genreScores[genre]||0)+(Number(r.score??r.rating??0)-5.5);
+
   });
 
-  const likedGenres=Object.entries(genreScores)
-   .filter(x=>x[1]>0)
-   .sort((a,b)=>b[1]-a[1])
-   .map(x=>x[0]);
+  const likedGenres=Object.entries(genreScores).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0]);
 
-  const starterGenres=[
-   "electronic music",
-   "funk music",
-   "indie pop",
-   "dance pop",
-   "alternative music",
-   "R&B",
-   "new wave",
-   "synth pop"
-  ];
+  const starterGenres=["electronic music","funk music","indie pop","dance pop","alternative music","R&B","new wave","synth pop"];
 
-  const searchTerms=likedGenres.length
-   ?likedGenres
-   :starterGenres;
+  const searchTerms=likedGenres.length?likedGenres:starterGenres;
 
-  const seed=searchTerms[
-   Math.floor(Math.random()*Math.min(searchTerms.length,5))
-  ];
+  const seed=searchTerms[Math.floor(Math.random()*Math.min(searchTerms.length,5))];
 
   let results=await searchAPI(seed,50);
 
   if(thisRequest!==requestNumber)return;
 
-  let choices=results
-   .map(normalise)
-   .filter(s=>!alreadySeen(s));
+  let choices=results.map(normalise).filter(s=>!alreadySeen(s));
 
   if(!choices.length){
 
-   const backupTerms=[
-    "indie music",
-    "dance music",
-    "pop music",
-    "alternative music"
-   ];
+   const backupTerms=["indie music","dance music","pop music","alternative music","funk music"];
 
-   const backup=backupTerms[
-    Math.floor(Math.random()*backupTerms.length)
-   ];
+   for(const term of backupTerms){
 
-   results=await searchAPI(backup,50);
+    results=await searchAPI(term,50);
 
-   if(thisRequest!==requestNumber)return;
+    if(thisRequest!==requestNumber)return;
 
-   choices=results
-    .map(normalise)
-    .filter(s=>!alreadySeen(s));
+    choices=results.map(normalise).filter(s=>!alreadySeen(s));
+
+    if(choices.length)break;
+
+   }
+
   }
 
   if(!choices.length){
-   document.getElementById("message").textContent=
-    "No new songs found. Try searching for an artist.";
+
+   message.textContent="No new songs came back from the catalog. Try a manual artist or song search.";
+
    return;
-  }
 
-  // Prefer genres that have received higher ratings.
+  }
 
   choices.sort((a,b)=>{
+
    const scoreA=(genreScores[a.genre]||0)+Math.random()*5;
+
    const scoreB=(genreScores[b.genre]||0)+Math.random()*5;
+
    return scoreB-scoreA;
+
   });
 
   showSong(choices[0]);
 
-  document.getElementById("message").textContent=
-   "A new discovery selected for you.";
+  message.textContent="A new discovery selected for you.";
 
  }catch(error){
 
-  console.error("Recommendation error:",error);
+  console.error("TuneTrail catalog error:",error);
 
-  document.getElementById("message").textContent=
-   "Couldn't reach the music catalog. Check your connection and try again.";
+  message.textContent="Music search failed: "+(error&&error.message?error.message:"Unknown connection error");
 
  }finally{
 
-  if(thisRequest===requestNumber){
-   document.getElementById("anotherButton").disabled=false;
-  }
+  if(thisRequest===requestNumber)another.disabled=false;
+
  }
+
 }
 
-// =====================================
-// RATING SYSTEM
-// =====================================
+// RATING BUTTONS
 
 const ratingsBox=document.getElementById("ratings");
 
 for(let i=1;i<=10;i++){
 
- const button=document.createElement("button");
- button.textContent=i;
- button.dataset.score=i;
+ const button=document.createElement("button");button.textContent=i;button.type="button";
 
  button.onclick=()=>{
 
   selected=i;
 
-  document.querySelectorAll(".ratings button")
-   .forEach(b=>{
-    b.classList.toggle("selected",b===button);
-   });
+  document.querySelectorAll(".ratings button").forEach(b=>b.classList.toggle("selected",b===button));
 
-  document.getElementById("rateLabel").textContent=
-   i+" / 10";
+  document.getElementById("rateLabel").textContent=i+" / 10";
 
   document.getElementById("rateButton").disabled=false;
+
  };
 
  ratingsBox.appendChild(button);
+
 }
 
 document.getElementById("rateButton").onclick=()=>{
 
  if(!current||!selected)return;
 
- if(alreadyRated(current)){
-  document.getElementById("message").textContent=
-   "You've already rated this song.";
-  return;
- }
+ if(alreadyRated(current)){document.getElementById("message").textContent="You've already rated this song.";return;}
 
- const record={
-  ...current,
-  score:selected,
-  date:new Date().toISOString()
- };
+ data.ratings.unshift({...current,score:selected,date:new Date().toISOString()});
 
- data.ratings.unshift(record);
+ if(!data.seen.includes(current.id))data.seen.push(current.id);
 
- if(!data.seen.includes(current.id)){
-  data.seen.push(current.id);
- }
+ save();render();
 
- save();
- render();
-
- document.getElementById("message").textContent=
-  "Your rating has been saved ✓";
+ document.getElementById("message").textContent="Your rating has been saved ✓";
 
  document.getElementById("rateButton").disabled=true;
 
- setTimeout(()=>{
-  recommend();
- },800);
+ setTimeout(recommend,800);
+
 };
 
-// =====================================
 // MANUAL MUSIC SEARCH
-// =====================================
 
 async function searchSongs(){
 
- const query=document.getElementById("query").value.trim();
- const box=document.getElementById("results");
+ const query=document.getElementById("query").value.trim(),box=document.getElementById("results");
 
  if(!query)return;
 
  box.innerHTML='<p class="muted">Searching music catalog...</p>';
 
+ document.getElementById("searchButton").disabled=true;
+
  try{
 
-  const results=await searchAPI(query,30);
-  const songs=results.map(normalise);
+  const songs=(await searchAPI(query,30)).map(normalise);box.innerHTML="";
 
-  box.innerHTML="";
-
-  if(!songs.length){
-   box.innerHTML='<div class="empty">No songs found. Try another search.</div>';
-   return;
-  }
+  if(!songs.length){box.innerHTML='<div class="empty">No songs found. Try another search.</div>';return;}
 
   songs.forEach(song=>{
 
-   const row=document.createElement("div");
-   row.className="result";
+   const row=document.createElement("div");row.className="result";
 
-   const img=document.createElement("img");
-   img.src=song.artwork;
-   img.alt="";
+   const img=document.createElement("img");img.src=song.artwork;img.alt="";
 
-   const info=document.createElement("div");
+   const info=document.createElement("div"),title=document.createElement("strong"),artist=document.createElement("small");
 
-   const title=document.createElement("strong");
-   title.textContent=song.title;
+   title.textContent=song.title;artist.textContent=song.artist+" · "+song.genre;
 
-   const artist=document.createElement("small");
-   artist.textContent=song.artist+" · "+song.genre;
+   info.append(title,artist);row.append(img,info);
 
-   info.append(title,artist);
-   row.append(img,info);
-
-   row.onclick=()=>{
-    showSong(song);
-    window.scrollTo({top:0,behavior:"smooth"});
-   };
+   row.onclick=()=>{showSong(song);window.scrollTo({top:0,behavior:"smooth"});};
 
    box.appendChild(row);
+
   });
 
  }catch(error){
 
-  console.error("Manual search error:",error);
+  console.error("Manual search failed:",error);
 
-  box.innerHTML=
-   '<div class="empty">Search failed. Please check your connection and try again.</div>';
- }
+  box.innerHTML='<div class="empty">'+escapeHTML(error.message||"Search failed. Check your connection and try again.")+'</div>';
+
+ }finally{document.getElementById("searchButton").disabled=false;}
+
 }
 
 document.getElementById("searchButton").onclick=searchSongs;
 
-document.getElementById("query").addEventListener("keydown",e=>{
- if(e.key==="Enter")searchSongs();
-});
+document.getElementById("query").addEventListener("keydown",e=>{if(e.key==="Enter")searchSongs();});
 
 document.getElementById("anotherButton").onclick=recommend;
 
-// =====================================
 // LIBRARY AND INSIGHTS
-// =====================================
 
-function escapeHTML(value){
-
- return String(value||"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[c]));
-}
+function escapeHTML(value){return String(value||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 
 function historyRow(r){
 
- const title=escapeHTML(r.title);
- const artist=escapeHTML(r.artist);
  const score=Number(r.score??r.rating??0);
 
- return `
- <div class="history">
-  <div>
-   <strong>${title}</strong>
-   <small>${artist}</small>
-  </div>
-  <span class="score">${score}/10</span>
- </div>`;
+ return `<div class="history"><div><strong>${escapeHTML(r.title)}</strong><small>${escapeHTML(r.artist)}</small></div><span class="score">${score}/10</span></div>`;
+
 }
 
 function render(){
 
- // Library
+ document.getElementById("history").innerHTML=data.ratings.length?data.ratings.map(historyRow).join(""):'<div class="empty">Your discoveries will appear here.</div>';
 
- document.getElementById("history").innerHTML=
-  data.ratings.length
-  ?data.ratings.map(historyRow).join("")
-  :'<div class="empty">Your discoveries will appear here.</div>';
+ const favorites=data.ratings.filter(r=>Number(r.score??r.rating)>=8);
 
- // Favorites
-
- const favorites=data.ratings.filter(r=>
-  Number(r.score??r.rating)>=8
- );
-
- document.getElementById("favs").innerHTML=
-  favorites.length
-  ?favorites.map(historyRow).join("")
-  :'<div class="empty">Rate a song 8 or higher to add it here.</div>';
-
- // Statistics
+ document.getElementById("favs").innerHTML=favorites.length?favorites.map(historyRow).join(""):'<div class="empty">Rate a song 8 or higher to add it here.</div>';
 
  const total=data.ratings.length;
 
- const average=total
-  ?data.ratings.reduce((sum,r)=>
-   sum+Number(r.score??r.rating??0),0)/total
-  :0;
+ const average=total?data.ratings.reduce((sum,r)=>sum+Number(r.score??r.rating??0),0)/total:0;
 
  document.getElementById("total").textContent=total;
 
- document.getElementById("average").textContent=
-  total?average.toFixed(1):"—";
-
- // Genre profile
+ document.getElementById("average").textContent=total?average.toFixed(1):"—";
 
  const genres={};
 
  data.ratings.forEach(r=>{
 
-  if(!r.genre)return;
+  if(!r.genre)return;const score=Number(r.score??r.rating??0);
 
-  const score=Number(r.score??r.rating??0);
+  if(!genres[r.genre])genres[r.genre]={total:0,count:0};
 
-  if(!genres[r.genre]){
-   genres[r.genre]={total:0,count:0};
-  }
+  genres[r.genre].total+=score;genres[r.genre].count++;
 
-  genres[r.genre].total+=score;
-  genres[r.genre].count++;
  });
 
- const strongest=Object.entries(genres)
-  .map(([name,v])=>({
-   name,
-   average:v.total/v.count
-  }))
-  .filter(g=>g.average>=6)
-  .sort((a,b)=>b.average-a.average)
-  .slice(0,8);
+ const strongest=Object.entries(genres).map(([name,v])=>({name,average:v.total/v.count})).filter(g=>g.average>=6).sort((a,b)=>b.average-a.average).slice(0,8);
 
- document.getElementById("taste").innerHTML=
-  strongest.length
-  ?strongest.map(g=>
-   `<span class="tag">${escapeHTML(g.name)}</span>`
-  ).join("")
-  :'<p>Rate more songs to discover your strongest genres.</p>';
-
- // Rating breakdown
+ document.getElementById("taste").innerHTML=strongest.length?strongest.map(g=>`<span class="tag">${escapeHTML(g.name)}</span>`).join(""):'<p>Rate more songs to discover your strongest genres.</p>';
 
  const counts=Array(10).fill(0);
 
- data.ratings.forEach(r=>{
-  const score=Number(r.score??r.rating);
-  if(score>=1&&score<=10)counts[score-1]++;
- });
+ data.ratings.forEach(r=>{const score=Number(r.score??r.rating);if(score>=1&&score<=10)counts[score-1]++;});
 
- document.getElementById("breakdown").innerHTML=
-  counts.map((count,i)=>
-   `<p>${i+1}/10 — ${count} songs</p>`
-  ).join("");
+ document.getElementById("breakdown").innerHTML=counts.map((count,i)=>`<p>${i+1}/10 — ${count} songs</p>`).join("");
+
 }
 
-// =====================================
 // NAVIGATION
-// =====================================
 
 document.querySelectorAll("nav button").forEach(button=>{
 
@@ -952,90 +614,64 @@ document.querySelectorAll("nav button").forEach(button=>{
 
   const tab=button.dataset.tab;
 
-  document.querySelectorAll("nav button")
-   .forEach(b=>b.classList.toggle("active",b===button));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b===button));
 
-  document.querySelectorAll(".section")
-   .forEach(s=>s.classList.toggle("active",s.id===tab));
+  document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));
 
   render();
+
  };
+
 });
 
-// =====================================
 // BACKUP AND RESTORE
-// =====================================
 
 function exportData(){
 
- const blob=new Blob(
-  [JSON.stringify(data,null,2)],
-  {type:"application/json"}
- );
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
 
- const url=URL.createObjectURL(blob);
+ const url=URL.createObjectURL(blob),a=document.createElement("a");
 
- const a=document.createElement("a");
- a.href=url;
- a.download="tunetrail-backup.json";
-
- document.body.appendChild(a);
- a.click();
- a.remove();
+ a.href=url;a.download="tunetrail-backup.json";document.body.appendChild(a);a.click();a.remove();
 
  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
 }
 
 document.getElementById("exportButton").onclick=exportData;
 
 document.getElementById("importFile").onchange=async e=>{
 
- const file=e.target.files[0];
- if(!file)return;
+ const file=e.target.files[0];if(!file)return;
 
  try{
 
   const imported=JSON.parse(await file.text());
 
-  if(!Array.isArray(imported.ratings)){
-   throw Error("Invalid backup");
-  }
+  if(!Array.isArray(imported.ratings))throw new Error("Invalid backup");
 
-  if(!confirm(
-   "Restore this backup? Your current TuneTrail data will be replaced."
-  )){
-   e.target.value="";
-   return;
-  }
+  if(!confirm("Restore this backup? Your current TuneTrail data will be replaced.")){e.target.value="";return;}
 
-  data={
-   ...imported,
-   ratings:imported.ratings,
-   seen:Array.isArray(imported.seen)?imported.seen:[]
-  };
+  data={...imported,ratings:imported.ratings,seen:Array.isArray(imported.seen)?imported.seen:[]};
 
-  save();
-  render();
+  save();render();alert("TuneTrail backup restored successfully!");
 
-  alert("TuneTrail backup restored successfully!");
-
- }catch(error){
-
-  alert("Unable to restore this backup. Please check the file.");
-
- }
+ }catch(error){alert("Unable to restore this backup. Please check the file.");}
 
  e.target.value="";
+
 };
 
-// =====================================
 // START APP
-// =====================================
 
 save();
+
 render();
+
 recommend();
 
 </script>
+
 </body>
+
 </html>
