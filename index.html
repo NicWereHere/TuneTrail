@@ -1834,198 +1834,60 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
 }
 </style>
 
-<style id="tunetrail-spotify-garage-redesign">
-/* TuneTrail Music Garage: Spotify-inspired now-playing layout.
-   Presentation-only overrides: all original controls, IDs, data and JS remain intact. */
-#discover.garage-discover{
-  --tt-player-bg:#321715; --tt-player-deep:#1c0d0d; --tt-player-accent:#1ed760;
-  background:radial-gradient(ellipse at 50% 15%,#71302a 0%,#431d1a 48%,#210f10 100%)!important;
-  color:#fff!important; overflow-y:auto!important; overscroll-behavior:contain;
-  padding:16px clamp(14px,4vw,34px) max(30px,env(safe-area-inset-bottom))!important;
-}
-#discover.garage-discover .garage-topline{
-  display:flex!important; justify-content:center!important; margin:0 auto 12px!important;
-  color:#e6c7c1!important; font-size:10px!important; letter-spacing:1.8px!important;
-}
-#discover.garage-discover .garage-topline span:last-child{display:none!important}
-#discover.garage-discover .garage-heading{
-  text-align:center!important; margin:0 auto 16px!important; max-width:620px!important;
-}
-#discover.garage-discover .garage-heading .greeting{display:none!important}
-#discover.garage-discover .garage-heading h1{
-  font-family:inherit!important; font-size:13px!important; letter-spacing:2.4px!important;
-  color:#f1d6d1!important; font-weight:750!important; margin:0 0 4px!important;
-}
-#discover.garage-discover .garage-heading p{font-size:12px!important;color:#c6a7a2!important}
-#discover.garage-discover .garage-bay{
-  max-width:760px!important; margin:0 auto!important; padding:0!important;
-  border:0!important; border-radius:0!important; background:transparent!important;
-  box-shadow:none!important; overflow:visible!important;
-}
+<style id="tunetrail-spotify-now-playing">
+/* Spotify-like Now Playing treatment for Music Garage. Visual-only overrides; all TuneTrail markup and JS are retained. */
+#discover.garage-discover{box-sizing:border-box!important;min-height:100%!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;padding:12px 16px 34px!important;color:#fff!important;background:radial-gradient(ellipse at 50% 0%,#55312e 0%,#30201e 36%,#191515 70%,#121212 100%)!important}
+#discover.garage-discover .garage-topline{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto 8px!important;padding:3px!important;color:#eee!important;font-size:10px!important;letter-spacing:1.4px!important}
+#discover.garage-discover .garage-topline span:first-child{display:none!important}#discover.garage-discover .garage-topline span:last-child{display:block!important;color:#eee!important}
+#discover.garage-discover .garage-heading{max-width:650px!important;margin:0 auto 10px!important;text-align:center!important}
+#discover.garage-discover .garage-heading .greeting,#discover.garage-discover .garage-heading p{display:none!important}
+#discover.garage-discover .garage-heading h1{margin:0!important;color:#f5f5f5!important;font-size:12px!important;font-weight:700!important;letter-spacing:1.5px!important}
+#discover.garage-discover .garage-bay{max-width:720px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #discover.garage-discover .garage-sign{display:none!important}
-#discover.garage-discover .garage-toolbar{
-  display:flex!important; justify-content:center!important; gap:8px!important;
-  background:transparent!important; border:0!important; padding:0 0 8px!important;
-}
-#discover.garage-discover .mode-button{
-  min-height:34px!important; padding:7px 13px!important; border-radius:999px!important;
-  background:#ffffff12!important; border:1px solid #ffffff35!important;
-  color:#f6e9e7!important; font-size:10px!important; letter-spacing:.7px!important;
-}
-#discover.garage-discover .mode-button.active{
-  background:#ffffff!important;color:#351817!important;border-color:#fff!important;
-}
-#discover.garage-discover .mode-caption{
-  background:transparent!important; color:#d1b5b0!important;
-  text-align:center!important; font-size:10px!important; padding:0 8px 12px!important;
-}
-#discover.garage-discover .garage-intensity{
-  max-width:420px!important; margin:0 auto 16px!important; padding:8px 12px!important;
-  display:flex!important; align-items:center!important; gap:10px!important;
-  background:#ffffff0d!important; border:1px solid #ffffff20!important;
-  border-radius:12px!important; color:#f0d8d3!important;
-}
-#discover.garage-discover .garage-intensity label{font-size:9px!important;letter-spacing:1px!important}
-#discover.garage-discover .garage-intensity input{accent-color:#1ed760!important}
-#discover.garage-discover .garage-intensity strong{color:#1ed760!important;font-size:11px!important}
-#discover.garage-discover .garage-floor{
-  padding:0!important; background:transparent!important; border:0!important;
-  box-shadow:none!important; overflow:visible!important;
-}
-#discover.garage-discover .garage-floor:before,
-#discover.garage-discover .garage-floor:after{display:none!important}
-#discover.garage-discover .garage-workbench{
-  display:flex!important; flex-direction:column!important; align-items:stretch!important;
-  gap:16px!important; min-height:0!important; width:100%!important;
-}
-#discover.garage-discover .garage-art-zone{
-  display:flex!important; flex-direction:column!important; align-items:stretch!important;
-  width:100%!important; min-width:0!important; gap:0!important;
-}
-#discover.garage-discover .garage-art-frame{
-  display:block!important; width:min(82vw,430px)!important; max-width:100%!important;
-  aspect-ratio:1/1!important; height:auto!important; margin:0 auto 22px!important;
-  border:0!important; border-radius:5px!important; overflow:hidden!important;
-  background:#4a2824!important; box-shadow:0 22px 55px #09050588!important;
-}
+#discover.garage-discover .garage-toolbar{display:flex!important;justify-content:center!important;gap:8px!important;margin:0 auto 8px!important;padding:0!important;border:0!important;background:transparent!important}
+#discover.garage-discover .mode-button{min-height:32px!important;padding:7px 13px!important;border:1px solid #ffffff35!important;border-radius:999px!important;background:#ffffff12!important;color:#fff!important;font-size:10px!important;font-weight:700!important}
+#discover.garage-discover .mode-button.active{background:#fff!important;color:#171717!important;border-color:#fff!important}
+#discover.garage-discover .mode-caption{margin:0 auto 10px!important;padding:0 5px!important;background:transparent!important;color:#bdbdbd!important;text-align:center!important;font-size:10px!important}
+#discover.garage-discover .garage-intensity{max-width:580px!important;margin:0 auto 12px!important;padding:8px 12px!important;display:flex!important;gap:10px!important;align-items:center!important;border:1px solid #ffffff20!important;border-radius:12px!important;background:#ffffff0d!important;color:#eee!important}
+#discover.garage-discover .garage-intensity input{accent-color:#1ed760!important}#discover.garage-discover .garage-intensity strong{color:#1ed760!important}
+#discover.garage-discover .garage-floor{padding:clamp(12px,3vw,24px)!important;border:1px solid #ffffff12!important;border-radius:20px!important;background:linear-gradient(160deg,#51302d 0%,#332321 38%,#211a19 76%,#171414 100%)!important;box-shadow:0 18px 50px #0008!important;overflow:visible!important}
+#discover.garage-discover .garage-floor:before,#discover.garage-discover .garage-floor:after{display:none!important}
+#discover.garage-discover .garage-workbench{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-height:0!important}
+#discover.garage-discover .garage-art-zone{display:contents!important}
+#discover.garage-discover .garage-art-frame{display:block!important;width:min(78vw,440px)!important;max-width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:2px auto 20px!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:3px!important;background:#292929!important;box-shadow:0 18px 40px #0009!important}
 #discover.garage-discover .garage-art-frame:before{display:none!important}
-#discover.garage-discover #art{
-  width:100%!important;height:100%!important;min-height:0!important;
-  aspect-ratio:1/1!important; border:0!important;border-radius:5px!important;
-  background:#4a2824!important; background-size:cover!important;background-position:center!important;
-}
-#discover.garage-discover #art img{
-  display:block!important;width:100%!important;height:100%!important;
-  object-fit:cover!important;border-radius:5px!important;
-}
+#discover.garage-discover #art{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border:0!important;border-radius:3px!important;background-size:cover!important;background-position:center!important}
+#discover.garage-discover #art img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:3px!important}
 #discover.garage-discover .garage-art-caption{display:none!important}
-#discover.garage-discover .garage-song-card{
-  width:100%!important; max-width:620px!important; margin:0 auto!important;
-  padding:0 2px!important; text-align:left!important; background:transparent!important;
-  border:0!important; border-radius:0!important; box-shadow:none!important;
-}
-#discover.garage-discover .garage-song-card .sub{display:none!important}
-#discover.garage-discover .garage-song-card h2{
-  font-family:inherit!important;font-size:clamp(25px,6vw,34px)!important;
-  font-weight:850!important;letter-spacing:-1px!important;line-height:1.12!important;
-  margin:0 0 5px!important;color:#fff!important;
-}
-#discover.garage-discover .garage-song-card .song-link{color:#fff!important}
-#discover.garage-discover .garage-song-card #artist{
-  color:#d7c4c1!important;font-size:17px!important;font-weight:500!important;margin:0!important;
-}
-#discover.garage-discover .garage-song-card .album{
-  color:#b99b96!important;font-size:12px!important;margin-top:3px!important;
-}
-#discover.garage-discover .garage-song-card .why{
-  margin-top:12px!important;padding:10px 12px!important;border-radius:12px!important;
-  background:#ffffff10!important;border:1px solid #ffffff1c!important;color:#f0dfdc!important;
-}
-#discover.garage-discover .garage-song-card .why-label{color:#1ed760!important}
-#discover.garage-discover .garage-console{
-  width:100%!important;max-width:620px!important;margin:0 auto!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-  box-shadow:none!important;overflow:visible!important;
-}
+#discover.garage-discover .garage-song-card{display:block!important;width:100%!important;max-width:580px!important;margin:0 auto!important;padding:0 1px 16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important}
+#discover.garage-discover .garage-song-card .sub{display:block!important;margin:0 0 5px!important;color:#bdbdbd!important;font-size:10px!important;letter-spacing:1px!important}
+#discover.garage-discover .garage-song-card h2{margin:0!important;color:#fff!important;font-size:clamp(23px,5vw,32px)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-.6px!important}
+#discover.garage-discover .garage-song-card .song-link{color:#fff!important;text-decoration:none!important}
+#discover.garage-discover .garage-song-card #artist{margin:4px 0 0!important;color:#d0c8c6!important;font-size:15px!important;font-weight:500!important}
+#discover.garage-discover .garage-song-card .album{margin-top:4px!important;color:#b7aaa7!important;font-size:11px!important}
+#discover.garage-discover .garage-song-card .why{margin-top:12px!important;padding:10px 12px!important;border:1px solid #ffffff1c!important;border-left:3px solid #1ed760!important;border-radius:8px!important;background:#ffffff0d!important;color:#eee!important}
+#discover.garage-discover .why-label{color:#1ed760!important}
+#discover.garage-discover .garage-console{display:block!important;width:100%!important;max-width:580px!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #discover.garage-discover .console-head{display:none!important}
-#discover.garage-discover .console-body{
-  display:flex!important;flex-direction:column!important;gap:14px!important;
-  padding:0!important;
-}
-#discover.garage-discover .spotify-button{
-  display:inline-flex!important;align-self:flex-start!important;order:0!important;
-  background:#1ed760!important;color:#102314!important;border:0!important;
-  border-radius:999px!important;padding:9px 16px!important;font-weight:800!important;
-}
-#discover.garage-discover .audio-preview{
-  display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;
-  align-items:center!important;gap:9px!important;padding:12px 0 4px!important;
-  background:transparent!important;border:0!important;border-radius:0!important;
-}
-#discover.garage-discover #audioPlayButton,
-#discover.garage-discover #audioMuteButton{
-  min-height:42px!important;padding:9px 14px!important;border:0!important;
-  border-radius:999px!important;font-weight:800!important;
-}
-#discover.garage-discover #audioPlayButton{background:#fff!important;color:#321715!important}
-#discover.garage-discover #audioMuteButton{background:#ffffff18!important;color:#fff!important}
-#discover.garage-discover .preview-timeline{grid-column:1/-1!important;margin:4px 0 0!important}
-#discover.garage-discover .preview-timeline-head{
-  color:#d8c1bd!important;font-size:10px!important;display:flex!important;
-  justify-content:space-between!important;
-}
-#discover.garage-discover .preview-track{height:5px!important;background:#ffffff40!important;border-radius:99px!important}
-#discover.garage-discover .preview-track-fill{background:#1ed760!important;border-radius:99px!important}
-#discover.garage-discover .audio-preview-status{
-  grid-column:1/-1!important;color:#cbb1ad!important;font-size:11px!important;
-}
-#discover.garage-discover #anotherButton{
-  order:2!important;width:100%!important;min-height:48px!important;
-  border:0!important;border-radius:999px!important;background:#1ed760!important;
-  color:#102314!important;font-weight:850!important;font-size:15px!important;
-}
-#discover.garage-discover .rating-area{
-  order:3!important;margin-top:2px!important;padding:16px!important;
-  background:#ffffff10!important;border:1px solid #ffffff20!important;
-  border-radius:16px!important;color:#fff!important;
-}
-#discover.garage-discover .rating-title{color:#e9d4d0!important}
-#discover.garage-discover .rating-value{color:#1ed760!important}
-#discover.garage-discover #ratingSlider{accent-color:#1ed760!important}
-#discover.garage-discover .range-labels{color:#cbb1ad!important}
-#discover.garage-discover #rateButton{
-  background:#fff!important;color:#321715!important;border:0!important;
-  border-radius:999px!important;min-height:44px!important;
-}
-#discover.garage-discover .garage-bottom{
-  max-width:620px!important;margin:14px auto 0!important;padding:0!important;
-  display:flex!important;flex-wrap:wrap!important;gap:10px!important;
-  background:transparent!important;border:0!important;
-}
-#discover.garage-discover .garage-bottom .status{color:#d7c2be!important}
-#discover.garage-discover .garage-bottom .secondary,
-#discover.garage-discover .search-panel summary{
-  color:#fff!important;background:#ffffff14!important;border:1px solid #ffffff30!important;
-  border-radius:999px!important;
-}
-#discover.garage-discover .search-panel{
-  max-width:620px!important;margin:16px auto 0!important;padding:12px 15px!important;
-  background:#ffffff0d!important;border:1px solid #ffffff24!important;
-  border-radius:15px!important;color:#fff!important;
-}
-#discover.garage-discover .search-panel summary{display:list-item!important;padding:10px!important}
-#discover.garage-discover .search-inner input{
-  background:#180d0d!important;color:#fff!important;border:1px solid #ffffff35!important;
-}
-#discover.garage-discover .search-inner .result{border-bottom:1px solid #ffffff25!important;color:#fff!important}
-@media(max-width:600px){
-  #discover.garage-discover{padding:12px 18px max(34px,env(safe-area-inset-bottom))!important}
-  #discover.garage-discover .garage-heading{margin-bottom:12px!important}
-  #discover.garage-discover .garage-art-frame{width:min(84vw,430px)!important;margin-bottom:19px!important}
-  #discover.garage-discover .garage-song-card h2{font-size:27px!important}
-  #discover.garage-discover .garage-song-card #artist{font-size:16px!important}
-  #discover.garage-discover .audio-preview{grid-template-columns:auto auto minmax(0,1fr)!important}
-}
+#discover.garage-discover .console-body{display:flex!important;flex-direction:column!important;gap:13px!important;padding:0!important}
+#discover.garage-discover .audio-preview{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;align-items:center!important;gap:9px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
+#discover.garage-discover #audioPlayButton,#discover.garage-discover #audioMuteButton{min-height:42px!important;padding:9px 13px!important;border:0!important;border-radius:999px!important;font-weight:800!important}
+#discover.garage-discover #audioPlayButton{background:#fff!important;color:#171717!important}#discover.garage-discover #audioMuteButton{background:#ffffff1c!important;color:#fff!important}
+#discover.garage-discover .preview-timeline{grid-column:1/-1!important;margin:5px 0 0!important}
+#discover.garage-discover .preview-timeline-head{display:flex!important;justify-content:space-between!important;color:#c7c0be!important;font-size:10px!important}
+#discover.garage-discover .preview-track{height:4px!important;margin-top:7px!important;border-radius:99px!important;background:#ffffff55!important}
+#discover.garage-discover .preview-track-fill{border-radius:99px!important;background:#1ed760!important}
+#discover.garage-discover .audio-preview-status{grid-column:1/-1!important;color:#bdbdbd!important;font-size:10px!important}
+#discover.garage-discover .spotify-button{order:2!important;display:flex!important;justify-content:center!important;align-items:center!important;min-height:44px!important;padding:10px 16px!important;border:0!important;border-radius:999px!important;background:#1ed760!important;color:#071b0e!important;font-weight:850!important}
+#discover.garage-discover #anotherButton{order:3!important;width:100%!important;min-height:46px!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#171717!important;font-size:14px!important;font-weight:850!important}
+#discover.garage-discover .rating-area{order:4!important;margin:4px 0 0!important;padding:14px!important;border:1px solid #ffffff20!important;border-radius:14px!important;background:#ffffff0d!important;color:#fff!important}
+#discover.garage-discover .rating-title{color:#eee!important}#discover.garage-discover .rating-value{color:#1ed760!important}#discover.garage-discover #ratingSlider{accent-color:#1ed760!important}#discover.garage-discover .range-labels{color:#bbb!important}
+#discover.garage-discover #rateButton{min-height:42px!important;border:0!important;border-radius:999px!important;background:#1ed760!important;color:#071b0e!important}
+#discover.garage-discover .garage-bottom{display:flex!important;flex-wrap:wrap!important;gap:10px!important;max-width:580px!important;margin:14px auto 0!important;padding:0!important;border:0!important;background:transparent!important}
+#discover.garage-discover .garage-bottom .status{color:#ddd!important}#discover.garage-discover .garage-bottom .secondary,#discover.garage-discover .search-panel summary{border:1px solid #ffffff30!important;border-radius:999px!important;background:#ffffff14!important;color:#fff!important}
+#discover.garage-discover .search-panel{max-width:580px!important;margin:15px auto 0!important;padding:12px!important;border:1px solid #ffffff24!important;border-radius:14px!important;background:#ffffff0d!important;color:#fff!important}
+#discover.garage-discover .search-inner input{border:1px solid #ffffff35!important;background:#181818!important;color:#fff!important}
+@media(max-width:600px){#discover.garage-discover{padding:9px 12px 28px!important}#discover.garage-discover .garage-floor{padding:12px!important;border-radius:16px!important}#discover.garage-discover .garage-art-frame{width:min(82vw,420px)!important;margin-bottom:18px!important}#discover.garage-discover .garage-song-card h2{font-size:25px!important}#discover.garage-discover .garage-song-card #artist{font-size:14px!important}}
 </style>
 
 </head>
