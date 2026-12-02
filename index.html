@@ -1539,6 +1539,171 @@ input,select,textarea,.search,.greeting-input,.duo-input,.duo-select,.profile-se
 @media(max-width:650px){.tl-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}.tl-tabs button{padding:9px 4px!important;font-size:10px!important;min-width:0!important}main{padding:12px 12px 18px!important}.setup-choices{grid-template-columns:1fr 1fr!important}}
 </style>
 
+<style id="tunetrail-simple-light-dark-final">
+/* TuneTrail: one clean visual system, with only Light and Dark modes. */
+:root[data-theme="light"]{
+  color-scheme:light;--bg:#F5F8FC;--panel:#FFFFFF;--panel2:#EAF1FA;
+  --text:#17263B;--muted:#64758B;--blue:#3478D4;--orange:#F2B84B;
+  --line:#D8E2EF;--spotify:#159B62;
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;--bg:#101927;--panel:#192638;--panel2:#24364D;
+  --text:#F3F7FC;--muted:#A8B7CA;--blue:#78AEF2;--orange:#F4C36B;
+  --line:#34485F;--spotify:#35C879;
+}
+:root[data-theme="light"] body,:root[data-theme="dark"] body{
+  background:var(--bg)!important;color:var(--text)!important;filter:none!important;
+}
+body::before,body::after,#ttWorld{display:none!important;content:none!important}
+header.tl-global,:root[data-theme] body>header.tl-global{
+  background:var(--panel)!important;color:var(--text)!important;
+  border:0!important;border-bottom:1px solid var(--line)!important;
+  box-shadow:0 3px 14px rgba(25,45,75,.07)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+.tl-global .tl-top{gap:10px 14px!important}
+.tl-logo{font-family:'DM Sans',sans-serif!important;font-size:clamp(25px,4vw,34px)!important;
+  font-weight:900!important;letter-spacing:-1.5px!important;color:var(--text)!important;
+  text-shadow:none!important;font-style:normal!important}
+.tl-logo span{color:var(--blue)!important}
+.tl-tabs{background:transparent!important;border:0!important;gap:6px!important;padding:0!important}
+.tl-tabs button,:root[data-theme] .tl-global .tl-tabs button{
+  min-height:39px!important;padding:8px 9px!important;border-radius:10px!important;
+  background:var(--panel2)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important;
+  font-family:'DM Sans',sans-serif!important;font-size:10px!important;font-weight:850!important;
+  letter-spacing:.15px!important;transition:background .16s,transform .16s,border-color .16s!important;
+}
+.tl-tabs button:hover,:root[data-theme] .tl-global .tl-tabs button:hover{
+  background:color-mix(in srgb,var(--blue) 15%,var(--panel))!important;border-color:var(--blue)!important;
+  transform:translateY(-1px)!important;filter:none!important;
+}
+.tl-tabs button.active,.tl-tabs button.tl-active,.tl-tabs button[aria-current="page"]{
+  background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;
+}
+.tl-quick summary{background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;padding:8px 12px!important;font-weight:800!important}
+.tl-quick-items{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  border-radius:12px!important;box-shadow:0 10px 30px rgba(0,0,0,.12)!important}
+main{max-width:980px!important;background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.section{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important}
+.section-head h1,h1,h2,h3{font-family:'DM Sans',sans-serif!important;font-weight:850!important;
+  letter-spacing:-.55px!important;color:var(--text)!important}
+.section-head p,.section-description,.intro{color:var(--muted)!important}
+.stat,.card,.song-card,.duo-card,.settings-panel,.settings-panel-content,.tt-shell,.tl-card,
+.daily-mix-card,.profile-card,.level-card,.quest-card,.mode-card,.setting-card{
+  background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  border-radius:15px!important;box-shadow:0 3px 12px rgba(20,35,60,.045)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+button,.primary,.secondary,.small-button,.mode-button,.generate-button,.winner-button,
+.updates-button,.audio-preview button,.setup-choice,.settings-side-button{
+  font-family:'DM Sans',sans-serif!important;font-weight:800!important;letter-spacing:0!important;
+  border-radius:11px!important;transition:transform .15s,background .15s,border-color .15s!important;
+  filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+}
+button:not(:disabled):active{transform:translateY(1px)!important}
+.primary,.generate-button,.winner-button,.updates-close,#rateButton,#audioPlayButton{
+  background:var(--blue)!important;color:#fff!important;border:1px solid var(--blue)!important;
+  border-radius:12px!important;box-shadow:0 3px 0 color-mix(in srgb,var(--blue),#000 23%)!important;
+}
+.secondary,.small-button,.mode-button,.updates-button,.audio-preview button,.settings-side-button{
+  background:var(--panel2)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important;
+}
+.mode-button.active,.mode-button[aria-pressed="true"],.settings-side-button.active{
+  background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
+  outline:3px solid color-mix(in srgb,var(--blue),transparent 48%)!important;outline-offset:2px!important;
+}
+input,select,textarea,.search,.greeting-input,.duo-input,.duo-select,.profile-select{
+  background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  border-radius:10px!important;box-shadow:none!important;
+}
+/* Discovery: a light, uncluttered service-bay card; no screen-wide overlay or filter. */
+#discover.garage-discover{
+  --g-bg:var(--bg);--g-panel:var(--panel);--g-panel2:var(--panel2);--g-line:var(--line);
+  --g-text:var(--text);--g-muted:var(--muted);--g-accent:var(--blue);--g-cyan:var(--blue);
+  color:var(--text)!important;background:var(--bg)!important;filter:none!important;
+  padding:clamp(14px,2.4vw,26px)!important;isolation:auto!important;
+}
+#discover.garage-discover:before{display:none!important}
+#discover.garage-discover .garage-topline{color:var(--muted)!important;margin-bottom:12px!important}
+#discover.garage-discover .garage-topline strong,
+#discover.garage-discover .garage-heading .greeting{color:var(--blue)!important}
+#discover.garage-discover .garage-heading h1{color:var(--text)!important;letter-spacing:-.8px!important}
+#discover.garage-discover .garage-heading p{color:var(--muted)!important}
+#discover.garage-discover .garage-bay{background:var(--panel)!important;border:1px solid var(--line)!important;
+  border-radius:17px!important;box-shadow:0 5px 20px rgba(20,35,60,.06)!important}
+#discover.garage-discover .garage-sign{background:var(--panel2)!important;border-color:var(--line)!important}
+#discover.garage-discover .garage-sign .sign-name{color:var(--blue)!important;letter-spacing:1.2px!important}
+#discover.garage-discover .garage-toolbar{background:var(--panel)!important;border-color:var(--line)!important}
+#discover.garage-discover .mode-button{background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+#discover.garage-discover .mode-button.active{background:var(--blue)!important;color:#fff!important;border-color:var(--blue)!important}
+#discover.garage-discover .mode-caption{background:var(--panel)!important;color:var(--muted)!important}
+#discover.garage-discover .garage-intensity{background:var(--panel)!important;color:var(--muted)!important;
+  border-color:var(--line)!important}
+#discover.garage-discover .garage-intensity strong{color:var(--blue)!important}
+#discover.garage-discover .garage-intensity input,#discover.garage-discover #ratingSlider{accent-color:var(--blue)!important}
+#discover.garage-discover .garage-floor{background:var(--panel2)!important}
+#discover.garage-discover .garage-floor:after{display:none!important}
+#discover.garage-discover .garage-art-frame{background:var(--panel)!important;border:1px solid var(--line)!important;
+  box-shadow:0 5px 18px rgba(20,35,60,.09)!important}
+#discover.garage-discover .garage-art-frame:before{border-color:var(--line)!important}
+#discover.garage-discover #art{background:var(--panel2)!important}
+#discover.garage-discover #art.empty:after{color:var(--blue)!important}
+#discover.garage-discover .garage-art-caption{color:var(--muted)!important}
+#discover.garage-discover .garage-song-card{background:var(--panel)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important;border-radius:13px!important}
+#discover.garage-discover .garage-song-card .sub,#discover.garage-discover .why-label{color:var(--blue)!important}
+#discover.garage-discover .garage-song-card .song-link{color:var(--text)!important}
+#discover.garage-discover .garage-song-card #artist,#discover.garage-discover .garage-song-card .album{color:var(--muted)!important}
+#discover.garage-discover .garage-song-card .why{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--blue)!important}
+#discover.garage-discover .garage-console{background:var(--panel)!important;border:1px solid var(--line)!important;
+  box-shadow:none!important;border-radius:13px!important}
+#discover.garage-discover .console-head{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+#discover.garage-discover .console-head span:last-child{color:var(--muted)!important}
+#discover.garage-discover .garage-console button{min-height:44px!important;border-radius:11px!important}
+#discover.garage-discover .garage-console .spotify-button{background:#159B62!important;color:#fff!important}
+#discover.garage-discover .audio-preview,#discover.garage-discover .rating-area{background:var(--panel2)!important;
+  border:1px solid var(--line)!important;border-radius:12px!important}
+#discover.garage-discover #audioPlayButton,#discover.garage-discover #rateButton{background:var(--blue)!important;color:#fff!important}
+#discover.garage-discover #audioMuteButton{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important}
+#discover.garage-discover .preview-timeline-head,#discover.garage-discover .audio-preview-status,
+#discover.garage-discover .rating-title,#discover.garage-discover .range-labels{color:var(--muted)!important}
+#discover.garage-discover .preview-track{background:var(--line)!important}
+#discover.garage-discover .preview-track-fill{background:var(--blue)!important}
+#discover.garage-discover .rating-value{color:var(--blue)!important}
+#discover.garage-discover #anotherButton{background:var(--panel2)!important;color:var(--text)!important;
+  border:1px solid var(--line)!important;box-shadow:none!important}
+#discover.garage-discover .garage-bottom{background:var(--panel)!important;border-color:var(--line)!important}
+#discover.garage-discover .garage-bottom .status{color:var(--muted)!important}
+#discover.garage-discover .garage-bottom .secondary{background:var(--panel2)!important;color:var(--text)!important;border-color:var(--line)!important}
+#discover.garage-discover .search-panel{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+#discover.garage-discover .search-panel summary{color:var(--blue)!important}
+#discover.garage-discover .search-inner input{background:var(--panel)!important;color:var(--text)!important;border-color:var(--line)!important}
+#discover.garage-discover .search-inner .result{border-color:var(--line)!important}
+:root[data-theme="dark"] #discover.garage-discover .garage-art-frame{background:#172438!important}
+:root[data-theme="dark"] #discover.garage-discover .garage-floor{background:#172438!important}
+:root[data-theme="dark"] #discover.garage-discover .garage-song-card .why{background:#24364D!important}
+:root[data-theme="dark"] .updates-dialog{background:var(--panel)!important;color:var(--text)!important}
+.setup-overlay{background:rgba(12,22,36,.48)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.setup-card{background:var(--panel)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  box-shadow:0 14px 42px rgba(0,0,0,.18)!important;border-radius:18px!important}
+.setup-card p{color:var(--muted)!important}
+.setup-choice{background:var(--panel2)!important;color:var(--text)!important;border:1px solid var(--line)!important;
+  box-shadow:none!important;border-radius:13px!important}
+.setup-choice:hover{border-color:var(--blue)!important;transform:translateY(-2px)!important}
+@media(max-width:700px){
+  :root[data-theme] .tl-global .tl-tabs{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  :root[data-theme] .tl-global .tl-tabs button{font-size:9px!important;padding:8px 3px!important;min-height:36px!important}
+  #discover.garage-discover{padding:12px!important}
+  #discover.garage-discover .garage-floor{padding:12px!important}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -1547,8 +1712,8 @@ input,select,textarea,.search,.greeting-input,.duo-input,.duo-select,.profile-se
   <div class="setup-card">
     <div class="setup-monogram" aria-label="TuneTrail TT monogram">T<span style="color:#5AA6D6">T</span></div>
     <div style="font-size:10px;font-weight:900;letter-spacing:2px;color:#5AA6D6">WELCOME TO TUNETRAIL</div>
-    <h2 id="setupTitle">CHOOSE YOUR RIDE.</h2>
-    <p>Choose a clean look. You can switch between light and dark anytime in Settings.</p>
+    <h2 id="setupTitle">MAKE IT YOURS.</h2>
+    <p>A clean, colorful space for discovering music. Switch between Light and Dark anytime in Settings.</p>
     <div class="setup-choices">
       <button class="setup-choice" type="button" data-setup-theme="light"><div class="setup-swatch light"></div><strong>Light mode</strong><span>Bright, crisp and airy</span></button>
       <button class="setup-choice" type="button" data-setup-theme="dark"><div class="setup-swatch" style="background:#172334"></div><strong>Dark mode</strong><span>Deep, calm and easy on the eyes</span></button>
@@ -1735,7 +1900,7 @@ input,select,textarea,.search,.greeting-input,.duo-input,.duo-select,.profile-se
 </div>
 <div class="settings-panel-content" data-settings-panel="appearance">
 <div class="settings-panel-title">Appearance</div>
-<div class="stat setting-card"><strong>App appearance</strong><p>Choose a TuneTrail look. Your choice is saved on this browser and will still be here when you close and reopen it.</p><select class="profile-select" id="themeSelect" aria-label="Choose app theme"><option value="light">Light mode</option><option value="dark">Dark mode</option></select><p id="themeStatus" aria-live="polite">Your appearance is saved automatically.</p></div>
+<div class="stat setting-card"><strong>App appearance</strong><p>Choose Light or Dark mode. Your choice is saved on this browser.</p><select class="profile-select" id="themeSelect" aria-label="Choose app theme"><option value="light">Light mode</option><option value="dark">Dark mode</option></select><p id="themeStatus" aria-live="polite">Your appearance is saved automatically.</p></div>
 </div>
 <div class="settings-panel-content" data-settings-panel="graphics"><div class="settings-panel-title">Graphics</div><div class="ttGraphics"><label>Time of day <select id="ttCycle"><option value="auto">Automatic (local time)</option><option value="dawn">Always sunrise</option><option value="day">Always day</option><option value="sunset">Always sunset</option><option value="night">Always night</option></select></label><label>Graphics quality <select id="ttQuality"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option></select></label><label><input type="checkbox" id="ttMotion"> Animated backgrounds</label><label><input type="checkbox" id="ttParticles"> Environmental particles</label><label><input type="checkbox" id="ttTransitions"> Smooth menu transitions</label></div></div><div class="settings-panel-content" data-settings-panel="audio">
 <div class="settings-panel-title">Audio</div>
@@ -1817,7 +1982,7 @@ function applyTheme(theme, saveChoice=false){
   if(status)status.textContent="Appearance saved: "+(chosen==="dark"?"Dark mode":"Light mode")+". Your choice stays on this device.";
 }
 try{applyTheme(localStorage.getItem(THEME_KEY)||"light");}catch(e){applyTheme("light");}
-const TUNETRAIL_RELEASES=[{version:"14.4",title:"The Music Garage Update",date:"December 2026",notes:["Rebuilt Discover as a cinematic TuneTrail service bay inspired by your mechanic-garage reference.","Kept song discovery, For You and Open Road modes, Spotify links, previews, ratings, search and the discovery-range control.","Made the garage layout scroll cleanly on phones and embedded the garage artwork so the replacement stays self-contained."]},{version:"14.3.1",title:"Playback & Discovery Lab Update",date:"December 2026",notes:["Selectable preview durations and optional auto-advance.","Readable Discovery Lab dashboard with charts and song tables."]},{version:"14.3",title:"The Discovery Lab Update",date:"December 2026",notes:["Catalog diagnostics and recommendation sampling.","Genre and decade stress tests with rejection counts.","Export test results without changing your listening history."]},{version:"14.2.1",title:"Discovery Hotfix",date:"December 2026",notes:["Genre aliases and broader catalog searches.","Road Trip queue refills before running out.","Music Roulette searches matching genres and decades."]},{version:"14.2",title:"The Road Trip Update",date:"December 2026",notes:["Road Trip Mix with automatic preview queue.","Optional voice commands, wake lock and media controls.","Trip summaries and local trip history."]},{version:"14.1",title:"The Garage Update",date:"December 2026",notes:["Stationary garage lobby with theme-specific decor.","Removed moving highway and traffic rendering."]},{version:"14.0",title:"The Accounts Update",date:"December 2026",notes:["Cloud saves for signed-in accounts and optional local migration.","Account save status and cross-device progress."]},{version:"13.1",title:"The Customization Update",date:"December 2026",notes:["Expanded hairstyles, accessories, clothing and facial hair.","Custom paint with live preview and rear-view highway driving."]},{version:"13.0.1",title:"Highway & Progression Hotfix",date:"December 2026",notes:["Matching level badges and a dedicated Levels menu.","Corrected front-facing highway motion and lane placement."]},{version:"13.0",title:"The XP Update",date:"December 2026",notes:["Permanent player levels above the convertible riders.","Earn XP from ratings, arcade sessions, deliveries and daily challenges. No locked content."]},{version:"12.7",title:"Open Road Update",date:"December 2026",notes:["Full-screen highway lobby with fast tracking-camera scenery.","Six rotating biomes, varied roadside objects and adjustable speed and blur."]},{version:"12.6",title:"Endless Highway Update",date:"December 2026",notes:["Grounded convertible with a perspective highway and tracking-camera scenery.","Moving lane markings, roadside scenery and theme-aware lighting."]},{version:"12.5",title:"The Game UI Update",date:"December 2026",notes:["Graphical arcade tiles and personal records.","Compact discovery controls, library cards and challenge meters.","Streamlined settings, Locker and Duo menus."]},{version:"12.4",title:"The Road Trip Update",date:"December 2026",notes:["Convertible lobby with customizable paint and animated road.","Best-effort English-language discovery filter.","Improved challenge contrast and independent navigation selection."]},{version:"12.3",title:"Discovery Overhaul",date:"December 2026",notes:["Broader taste-based searches, strict artist diversity, known-song exclusion and refreshed recommendation queues."]},{version:"12.2",title:"Special Delivery",date:"December 2026",notes:["Interactive vinyl delivery and improved lobby contrast."]},{version:"12.1",title:"Lobby Cleanup",date:"December 2026",notes:["Unified top navigation and quick-access controls.","Game mode picker opens on demand; improved contrast and character scaling."]},{version:"12.0",title:"The Lobby Update",date:"December 2026",notes:["Interactive game lobby with mode selection and Play button.","Two customizable cartoon character presets and local Locker saves.","Daily challenge progress and themed lobby scenery."]},{version:"11.3",title:"Title Screen Update",date:"December 2026",notes:["Redesigned home screen with a large themed title, colorful compact menu and scenic backdrop."]},{version:"11.2.1",title:"Expanded Workspace",date:"December 2026",notes:["Expanded the scrollable content panels to fill the available screen while keeping navigation visible."]},{version:"11.2",title:"Arcade Polish",date:"December 2026",notes:["Individual arcade game icons and Arcade navigation logo.","Framed artwork in music games, with mystery covers for spoiler-sensitive questions.","Improved game selection and matchup layouts."]},{version:"11.1",title:"Living World Update",date:"December 2026",notes:["Animated skies and local-time day/night lighting for both themes.","Framed album art, expanded desktop layout and single bottom navigation with Home in the header.","Graphics settings for time of day, quality, background motion, particles and transitions."]},{version:"11.0",title:"The Game Edition",date:"December 2026",notes:["Desktop game-style navigation and main menu.","Five arcade games, Music Roulette, solo tournaments and daily challenges.","Discovery intensity, local personal records and fullscreen controls."]},{version:"10.6",title:"Unified Dashboard",date:"December 2026",notes:["Both themes now share the same compact player layout.","Album art and song details on the left; playback, generation and ratings on the right.","Improved Flower Power foreground contrast while retaining its theme."]},{version:"10.5",title:"A Tighter Now-Playing Screen",date:"December 2026",notes:["Reorganized the Discover player so album artwork, song title and details sit together on the left, with playback actions grouped on the right.","Added a live preview timeline with a moving progress bar and countdown showing the expected preview finish time.","Darkened Flower Power foreground panels slightly to make the screen more comfortable to look at while preserving readable text and colorful accents.","Kept existing profiles, ratings, favorites, settings, themes, Driving Mode and update history intact."]},{version:"10.4",title:"Drive Mode & A Roomier Dashboard",date:"December 2026",notes:["Added Driving Mode with oversized play, next-song and mute controls, a clear now-playing display and a quick exit.","Driving Mode is intended to be set up before the trip; a passenger should operate controls while the vehicle is moving.","Reorganized Daily Mix, Duo and Settings into tighter side-by-side layouts to reduce scrolling while keeping text readable.","Expanded the TuneTrail workspace and made album artwork substantially larger on the Discover screen.","Kept the existing update-notes screen and added this release to its history. Future code updates can add their own release notes here."]},{version:'10.3',title:'Two Looks, Better Button Access',date:'December 2026',notes:['The appearance menu now keeps only Retro Racing and the private You\'re My Favorite flower-power theme.','The global navigation stays visible while longer content scrolls inside its own panel, keeping page buttons reachable.','Small-screen and short-screen spacing has been tightened so controls are less likely to fall below the visible app area.']},{version:"10.1",title:"A Fresh New TuneTrail",date:"December 2026",notes:["TuneTrail gets a fresh Sky Blue visual identity, with a new trail-and-soundwave primary mark and a custom TT monogram.","Choose Light or Dark appearance during first-time setup; change it anytime in Settings.","Create an account with email verification and sign in across devices.","Meet Daily Mix: a fresh, personalized set of songs based on your TuneTrail ratings and Spotify Liked Songs.","Daily Mix refreshes automatically each day and can be regenerated whenever you want.","Favorites and Insights now live inside Settings, keeping the main navigation simpler.","Your profiles, ratings, private theme, Spotify connection, library and Duo Mode remain intact."]},{version:"9.2",title:"A Little Something Special",date:"December 2026",notes:["A private romantic appearance is now available with a secret code unlock.","The private theme unlock is remembered on the browser where it is entered.","Generate New Song is now the main action on the Discover screen.","Play available song previews directly in TuneTrail, with a mute button and saved audio preference.","Settings now use a compact left sidebar with General, Appearance, Audio, Account, Data and About sections.","Button symbols have been updated to clearer, more recognizable icons.","Removed the swipe-to-skip hint; use Generate New Song to find another track.","Your update announcements, six appearances (including a private surprise theme), profiles, Spotify connection, ratings, library and Duo Mode remain intact."]},{version:"8.9",title:"Make TuneTrail Yours",date:"December 2026",notes:["Choose from five app appearances: Original, Midnight, Ocean, Lavender and Forest.","Your selected appearance is saved automatically in this browser and stays selected after closing and reopening TuneTrail.","Your profiles, Spotify connection, ratings, music library, recommendations and Duo Mode remain intact."]},{version:"8.8",title:"A Wider World of Music",date:"December 2026",notes:["Discover a broader mix of genres instead of getting stuck in one sound.","More variety in artist recommendations, with fewer repeat artists.","Your existing profiles, Spotify connection, ratings, library and Duo Mode stay the same."]},{version:"8.7",title:"Rate-Limit Fix",date:"Previous update",notes:["Improved handling of music catalog requests to make discovery more reliable."]}];
+const TUNETRAIL_RELEASES=[{version:"14.5",title:"A Cleaner TuneTrail",date:"December 2026",notes:["Simplified the visual design with only Light and Dark modes.","Made navigation and action buttons clearer and easier to spot.","Removed screen-wide visual filters and softened the Music Garage layout while keeping existing features." ]},{version:"14.4",title:"The Music Garage Update",date:"December 2026",notes:["Rebuilt Discover as a cinematic TuneTrail service bay inspired by your mechanic-garage reference.","Kept song discovery, For You and Open Road modes, Spotify links, previews, ratings, search and the discovery-range control.","Made the garage layout scroll cleanly on phones and embedded the garage artwork so the replacement stays self-contained."]},{version:"14.3.1",title:"Playback & Discovery Lab Update",date:"December 2026",notes:["Selectable preview durations and optional auto-advance.","Readable Discovery Lab dashboard with charts and song tables."]},{version:"14.3",title:"The Discovery Lab Update",date:"December 2026",notes:["Catalog diagnostics and recommendation sampling.","Genre and decade stress tests with rejection counts.","Export test results without changing your listening history."]},{version:"14.2.1",title:"Discovery Hotfix",date:"December 2026",notes:["Genre aliases and broader catalog searches.","Road Trip queue refills before running out.","Music Roulette searches matching genres and decades."]},{version:"14.2",title:"The Road Trip Update",date:"December 2026",notes:["Road Trip Mix with automatic preview queue.","Optional voice commands, wake lock and media controls.","Trip summaries and local trip history."]},{version:"14.1",title:"The Garage Update",date:"December 2026",notes:["Stationary garage lobby with theme-specific decor.","Removed moving highway and traffic rendering."]},{version:"14.0",title:"The Accounts Update",date:"December 2026",notes:["Cloud saves for signed-in accounts and optional local migration.","Account save status and cross-device progress."]},{version:"13.1",title:"The Customization Update",date:"December 2026",notes:["Expanded hairstyles, accessories, clothing and facial hair.","Custom paint with live preview and rear-view highway driving."]},{version:"13.0.1",title:"Highway & Progression Hotfix",date:"December 2026",notes:["Matching level badges and a dedicated Levels menu.","Corrected front-facing highway motion and lane placement."]},{version:"13.0",title:"The XP Update",date:"December 2026",notes:["Permanent player levels above the convertible riders.","Earn XP from ratings, arcade sessions, deliveries and daily challenges. No locked content."]},{version:"12.7",title:"Open Road Update",date:"December 2026",notes:["Full-screen highway lobby with fast tracking-camera scenery.","Six rotating biomes, varied roadside objects and adjustable speed and blur."]},{version:"12.6",title:"Endless Highway Update",date:"December 2026",notes:["Grounded convertible with a perspective highway and tracking-camera scenery.","Moving lane markings, roadside scenery and theme-aware lighting."]},{version:"12.5",title:"The Game UI Update",date:"December 2026",notes:["Graphical arcade tiles and personal records.","Compact discovery controls, library cards and challenge meters.","Streamlined settings, Locker and Duo menus."]},{version:"12.4",title:"The Road Trip Update",date:"December 2026",notes:["Convertible lobby with customizable paint and animated road.","Best-effort English-language discovery filter.","Improved challenge contrast and independent navigation selection."]},{version:"12.3",title:"Discovery Overhaul",date:"December 2026",notes:["Broader taste-based searches, strict artist diversity, known-song exclusion and refreshed recommendation queues."]},{version:"12.2",title:"Special Delivery",date:"December 2026",notes:["Interactive vinyl delivery and improved lobby contrast."]},{version:"12.1",title:"Lobby Cleanup",date:"December 2026",notes:["Unified top navigation and quick-access controls.","Game mode picker opens on demand; improved contrast and character scaling."]},{version:"12.0",title:"The Lobby Update",date:"December 2026",notes:["Interactive game lobby with mode selection and Play button.","Two customizable cartoon character presets and local Locker saves.","Daily challenge progress and themed lobby scenery."]},{version:"11.3",title:"Title Screen Update",date:"December 2026",notes:["Redesigned home screen with a large themed title, colorful compact menu and scenic backdrop."]},{version:"11.2.1",title:"Expanded Workspace",date:"December 2026",notes:["Expanded the scrollable content panels to fill the available screen while keeping navigation visible."]},{version:"11.2",title:"Arcade Polish",date:"December 2026",notes:["Individual arcade game icons and Arcade navigation logo.","Framed artwork in music games, with mystery covers for spoiler-sensitive questions.","Improved game selection and matchup layouts."]},{version:"11.1",title:"Living World Update",date:"December 2026",notes:["Animated skies and local-time day/night lighting for both themes.","Framed album art, expanded desktop layout and single bottom navigation with Home in the header.","Graphics settings for time of day, quality, background motion, particles and transitions."]},{version:"11.0",title:"The Game Edition",date:"December 2026",notes:["Desktop game-style navigation and main menu.","Five arcade games, Music Roulette, solo tournaments and daily challenges.","Discovery intensity, local personal records and fullscreen controls."]},{version:"10.6",title:"Unified Dashboard",date:"December 2026",notes:["Both themes now share the same compact player layout.","Album art and song details on the left; playback, generation and ratings on the right.","Improved Flower Power foreground contrast while retaining its theme."]},{version:"10.5",title:"A Tighter Now-Playing Screen",date:"December 2026",notes:["Reorganized the Discover player so album artwork, song title and details sit together on the left, with playback actions grouped on the right.","Added a live preview timeline with a moving progress bar and countdown showing the expected preview finish time.","Darkened Flower Power foreground panels slightly to make the screen more comfortable to look at while preserving readable text and colorful accents.","Kept existing profiles, ratings, favorites, settings, themes, Driving Mode and update history intact."]},{version:"10.4",title:"Drive Mode & A Roomier Dashboard",date:"December 2026",notes:["Added Driving Mode with oversized play, next-song and mute controls, a clear now-playing display and a quick exit.","Driving Mode is intended to be set up before the trip; a passenger should operate controls while the vehicle is moving.","Reorganized Daily Mix, Duo and Settings into tighter side-by-side layouts to reduce scrolling while keeping text readable.","Expanded the TuneTrail workspace and made album artwork substantially larger on the Discover screen.","Kept the existing update-notes screen and added this release to its history. Future code updates can add their own release notes here."]},{version:'10.3',title:'Two Looks, Better Button Access',date:'December 2026',notes:['The appearance menu now keeps only Retro Racing and the private You\'re My Favorite flower-power theme.','The global navigation stays visible while longer content scrolls inside its own panel, keeping page buttons reachable.','Small-screen and short-screen spacing has been tightened so controls are less likely to fall below the visible app area.']},{version:"10.1",title:"A Fresh New TuneTrail",date:"December 2026",notes:["TuneTrail gets a fresh Sky Blue visual identity, with a new trail-and-soundwave primary mark and a custom TT monogram.","Choose Light or Dark appearance during first-time setup; change it anytime in Settings.","Create an account with email verification and sign in across devices.","Meet Daily Mix: a fresh, personalized set of songs based on your TuneTrail ratings and Spotify Liked Songs.","Daily Mix refreshes automatically each day and can be regenerated whenever you want.","Favorites and Insights now live inside Settings, keeping the main navigation simpler.","Your profiles, ratings, private theme, Spotify connection, library and Duo Mode remain intact."]},{version:"9.2",title:"A Little Something Special",date:"December 2026",notes:["A private romantic appearance is now available with a secret code unlock.","The private theme unlock is remembered on the browser where it is entered.","Generate New Song is now the main action on the Discover screen.","Play available song previews directly in TuneTrail, with a mute button and saved audio preference.","Settings now use a compact left sidebar with General, Appearance, Audio, Account, Data and About sections.","Button symbols have been updated to clearer, more recognizable icons.","Removed the swipe-to-skip hint; use Generate New Song to find another track.","Your update announcements, six appearances (including a private surprise theme), profiles, Spotify connection, ratings, library and Duo Mode remain intact."]},{version:"8.9",title:"Make TuneTrail Yours",date:"December 2026",notes:["Choose from five app appearances: Original, Midnight, Ocean, Lavender and Forest.","Your selected appearance is saved automatically in this browser and stays selected after closing and reopening TuneTrail.","Your profiles, Spotify connection, ratings, music library, recommendations and Duo Mode remain intact."]},{version:"8.8",title:"A Wider World of Music",date:"December 2026",notes:["Discover a broader mix of genres instead of getting stuck in one sound.","More variety in artist recommendations, with fewer repeat artists.","Your existing profiles, Spotify connection, ratings, library and Duo Mode stay the same."]},{version:"8.7",title:"Rate-Limit Fix",date:"Previous update",notes:["Improved handling of music catalog requests to make discovery more reliable."]}];
 const UPDATES_SEEN_KEY="tunetrail-updates-seen-versions";
 function getSeenUpdateVersions(){try{const value=JSON.parse(localStorage.getItem(UPDATES_SEEN_KEY)||"[]");return Array.isArray(value)?value.map(String):[]}catch(e){return []}}
 function getUnseenUpdates(){const seen=getSeenUpdateVersions();return TUNETRAIL_RELEASES.filter(release=>!seen.includes(String(release.version)))}
