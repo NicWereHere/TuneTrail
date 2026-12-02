@@ -1787,6 +1787,29 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
 }
 @media(max-width:420px){:root[data-theme] .tl-global .tl-logo{font-size:clamp(30px,8vw,42px)!important;letter-spacing:-1.8px!important}}
 </style>
+
+<style id="tunetrail-garage-scroll-fix">
+/* Let the Music Garage screen scroll as one complete page on phones. */
+#discover.garage-discover{
+  height:100%;min-height:0;max-height:100%;
+  box-sizing:border-box;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-y:contain;
+}
+#discover.garage-discover .garage-bay,
+#discover.garage-discover .garage-floor,
+#discover.garage-discover .garage-workbench{
+  min-height:0;
+}
+#discover.garage-discover .garage-art-frame{
+  flex:0 0 auto;
+}
+@media(max-width:760px){
+  #discover.garage-discover{padding-bottom:28px}
+  #discover.garage-discover .garage-workbench{align-items:stretch}
+}
+</style>
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
