@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+
+<meta name="theme-color" content="#FFF5E9">
+
+<title>TuneTrail</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Righteous&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+
+:root{--bg:#FFF5E9;--panel:#FFFCF7;--panel2:#F5E9D9;--text:#17264B;--muted:#59647B;--blue:#1554E8;--orange:#FF702B;--line:#E6D9C8;--spotify:#1DB954}
+
+/* User-selectable app themes. The selected theme is saved in this browser. */
+:root[data-theme="midnight"]{--bg:#101522;--panel:#1B2435;--panel2:#263249;--text:#F1F5FF;--muted:#AAB6CC;--blue:#8B9CFF;--orange:#FF9B71;--line:#354158;--spotify:#1DB954}
+:root[data-theme="ocean"]{--bg:#EAF8FA;--panel:#F8FEFF;--panel2:#D9EFF2;--text:#123744;--muted:#55717A;--blue:#087E9B;--orange:#F08A54;--line:#C7E2E7;--spotify:#159B62}
+:root[data-theme="lavender"]{--bg:#F4F0FF;--panel:#FCFAFF;--panel2:#EAE2FA;--text:#30234D;--muted:#75698C;--blue:#7952C7;--orange:#D77AA8;--line:#DED3F0;--spotify:#1DB954}
+:root[data-theme="forest"]{--bg:#EDF4E9;--panel:#FAFFF7;--panel2:#DDE9D5;--text:#203B2C;--muted:#657B69;--blue:#347A4B;--orange:#D28A45;--line:#CEDDC7;--spotify:#16834A}
+:root[data-theme="midnight"] .secondary,:root[data-theme="midnight"] .small-button{background:#303B54;color:#E5E9FF;border-color:#4A5875}
+:root[data-theme="ocean"] .secondary,:root[data-theme="ocean"] .small-button{background:#DDF2F5;color:#075D72;border-color:#B9DEE5}
+:root[data-theme="lavender"] .secondary,:root[data-theme="lavender"] .small-button{background:#EEE6FA;color:#6542A5;border-color:#D8C8EE}
+:root[data-theme="forest"] .secondary,:root[data-theme="forest"] .small-button{background:#E1EEDB;color:#2D6540;border-color:#C5D9BC}
+:root[data-theme="midnight"] .search,:root[data-theme="midnight"] .greeting-input,:root[data-theme="midnight"] .duo-input,:root[data-theme="midnight"] .duo-select,:root[data-theme="midnight"] .profile-select{background:#222D42;color:var(--text);border-color:var(--line)}
+:root[data-theme="ocean"] .search,:root[data-theme="ocean"] .greeting-input,:root[data-theme="ocean"] .duo-input,:root[data-theme="ocean"] .duo-select,:root[data-theme="ocean"] .profile-select,:root[data-theme="lavender"] .search,:root[data-theme="lavender"] .greeting-input,:root[data-theme="lavender"] .duo-input,:root[data-theme="lavender"] .duo-select,:root[data-theme="lavender"] .profile-select,:root[data-theme="forest"] .search,:root[data-theme="forest"] .greeting-input,:root[data-theme="forest"] .duo-input,:root[data-theme="forest"] .duo-select,:root[data-theme="forest"] .profile-select{background:var(--panel);color:var(--text);border-color:var(--line)}
+:root[data-theme="midnight"] .updates-release{background:#222D42}
+:root[data-theme="ocean"] .updates-release,:root[data-theme="lavender"] .updates-release,:root[data-theme="forest"] .updates-release{background:var(--panel2)}
+:root[data-theme="midnight"] .intro,:root[data-theme="midnight"] .song p,:root[data-theme="midnight"] .edit-rating{color:var(--muted)}
+
+*{box-sizing:border-box}
+
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;font-weight:500;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom)}
+
+button,input,select{font:inherit}button{cursor:pointer;transition:transform .18s}button:active{transform:scale(.97)}
+
+button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+
+header{flex:none;padding:10px 19px 8px;display:flex;justify-content:space-between;align-items:center;max-width:650px;width:100%;margin:auto}
+
+.brand{display:flex;align-items:center;gap:10px}.logo-mark{width:49px;height:49px;border-radius:13px;display:grid;place-items:center;background:#17264B;box-shadow:0 3px 0 #D8C4A9,0 6px 13px #17264B20;border:2px solid #17264B}
+
+.logo-mark svg{width:45px;height:45px}.brand-wordmark{display:flex;flex-direction:column}.brand-name{font-family:'Righteous';font-size:30px;line-height:.95;color:#1554E8;transform:skewX(-7deg);text-shadow:1px 2px 0 #FF702B}.brand-name span{color:#17264B}.brand-stripe{height:4px;width:72px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,#1554E8 0 54%,#FF702B 54% 82%,#17264B 82%)}
+
+#saved{font-size:10px;font-weight:700;color:#17623A;background:#E2F3E4;border:1px solid #B8DEBF;padding:7px 11px;border-radius:30px}
+.header-actions{display:flex;align-items:center;gap:7px}.updates-button{position:relative;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:22px;padding:8px 10px;font-size:11px;font-weight:800}.updates-dot{display:none;position:absolute;right:3px;top:3px;width:8px;height:8px;border-radius:50%;background:var(--orange);border:1px solid white}.updates-button.has-new .updates-dot{display:block}
+#updatesModal{display:none;position:fixed;inset:0;z-index:1200;background:#17264bd9;padding:18px;align-items:center;justify-content:center}#updatesModal.open{display:flex}.updates-dialog{width:min(100%,480px);max-height:min(82vh,680px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 20px 60px #0004}.updates-kicker{font-size:10px;font-weight:800;letter-spacing:1.5px;color:var(--orange);text-transform:uppercase}.updates-dialog h2{font-family:Righteous;font-weight:400;font-size:27px;margin:7px 0}.updates-release{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fffaf3}.updates-release h3{font-family:Righteous;font-weight:400;margin:0 0 5px}.updates-release p{font-size:12px;line-height:1.5;margin:5px 0;color:var(--muted)}.updates-release ul{font-size:12px;line-height:1.65;padding-left:19px;margin:8px 0}.updates-close{width:100%;border:0;border-radius:12px;padding:12px;background:var(--blue);color:white;font-family:Righteous;font-size:15px;margin-top:8px}
+
+main{flex:1;min-height:0;width:100%;max-width:650px;margin:auto;padding:0 17px 8px}
+
+.section{display:none;height:100%;min-height:0;flex-direction:column;animation:pageIn .25s ease}.section.active{display:flex}
+
+@keyframes pageIn{from{opacity:.5;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+
+h1,h2,h3,.rating-title,.rating-value,.stat-number,.mode-button,.primary,.secondary,nav button{font-family:'Righteous';font-weight:400}
+
+h1{font-size:clamp(25px,6vw,32px);margin:5px 0;line-height:1.15}h3{font-size:16px;margin:14px 0 8px}
+
+.muted{color:var(--muted)}.intro{font-size:12px;line-height:1.5;margin:0;color:#46536C;font-weight:600}
+
+.greeting{font-family:'Righteous';font-size:15px;color:var(--blue);margin:4px 0 2px}
+
+.hero-line{width:48px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--blue) 0 55%,var(--orange) 55%);margin:10px 0}
+
+.discover-content,.scroll-area{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 2px 12px;scrollbar-width:thin}
+
+.mode-switch{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:5px 0 8px}
+
+.mode-button{border:1px solid #DCCDBA;border-radius:13px;padding:11px 7px;background:var(--panel);color:#46536C;font-size:12px}
+
+.mode-button.active{background:var(--blue);border-color:var(--blue);color:white}
+
+.mode-caption{text-align:center;font-size:10px;color:var(--muted);margin:0 0 6px;min-height:13px}
+
+.art-link{display:block;width:min(54vw,220px);margin:10px auto 4px;text-decoration:none;border-radius:23px;overflow:hidden}
+
+.art{width:100%;aspect-ratio:1;border-radius:23px;overflow:hidden;position:relative;background:linear-gradient(145deg,#DCE5FF,#FFD9C4 60%,#FFF0D7);display:grid;place-items:center;box-shadow:0 13px 30px #17264B25;border:4px solid var(--panel)}
+
+.art img{width:100%;height:100%;object-fit:cover}.art.empty:before{content:"♪";font-family:'Righteous';font-size:75px;color:var(--blue)}
+
+.swipe-hint{text-align:center;font-size:10px;color:var(--muted);margin:3px 0 8px}
+
+.song{text-align:center}.song .sub{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:1.3px}
+
+.song h2{font-size:clamp(20px,5vw,26px);margin:5px 0 4px;line-height:1.15}
+
+.song p{color:#46536C;margin:0;font-size:12px;font-weight:600}.album{font-size:10px;color:var(--muted);margin-top:5px}
+
+.song-link{color:var(--text);text-decoration:none}
+
+.spotify-button{display:flex;justify-content:center;align-items:center;gap:7px;width:100%;border-radius:13px;padding:12px;font-size:12px;text-decoration:none;background:var(--spotify);color:#062E18;border:0;margin-top:10px;font-weight:800}
+
+.why{margin:10px 0 0;padding:11px 13px;background:#E8EDFF;border:1px solid #B9CAFF;border-radius:14px;text-align:left}
+
+.why-label{font-size:9px;letter-spacing:1.5px;color:var(--blue);font-weight:800}.why p{font-size:10px;line-height:1.5;color:#26385E;margin:5px 0 0}
+
+.rating-area{margin:12px 0 0;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+
+.rating-top{display:flex;justify-content:space-between;align-items:center}.rating-title{font-size:13px}.rating-value{font-size:19px;color:var(--blue)}
+
+input[type=range]{width:100%;height:23px;margin:6px 0 0;accent-color:var(--blue)}
+
+.range-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
+.primary,.secondary{width:100%;border-radius:12px;padding:12px;font-size:13px}
+
+.primary{background:linear-gradient(110deg,var(--blue),#3476F5);color:#fff;border:0;margin-top:8px;box-shadow:0 5px 15px #1554E82B}
+
+.primary:disabled{opacity:.4;box-shadow:none}
+
+.secondary{background:#FFF0E5;color:#A94314;border:1px solid #F4C8A9;margin-top:7px}
+
+.status{text-align:center;color:var(--blue);font-size:10px;line-height:1.5;min-height:14px;margin-top:6px;font-weight:700}
+
+.discover-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}.discover-actions button{margin-top:5px}
+
+#anotherButton{background:#E8EDFF;border-color:#C5D2FF;color:#1648B8}
+
+details.search-panel{margin-top:9px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}
+
+details.search-panel summary{padding:10px 12px;font-size:11px;color:var(--blue);cursor:pointer;font-weight:800}
+
+.search-inner{padding:0 10px 10px}.search,.greeting-input,.duo-input,.duo-select,.profile-select{width:100%;padding:12px;border:1px solid #DCCDBA;border-radius:11px;background:#FFF9F1;color:var(--text);font-size:13px}
+
+.result{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+
+.result img{width:43px;height:43px;border-radius:8px;object-fit:cover;background:var(--panel2)}
+
+.result strong{font-size:11px;display:block}.result small{color:var(--muted);display:block;margin-top:3px;font-size:9px}
+
+.section-head{flex:none}.section-description{font-size:11px;margin:0;color:var(--muted);font-weight:600}
+
+.history{padding:11px;margin:6px 0;background:var(--panel);border:1px solid var(--line);border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+
+.history-main{min-width:0;flex:1}.history strong{display:block;font-size:11px}.history small{color:var(--muted);display:block;margin-top:4px;font-size:9px}
+
+.score{color:var(--blue);font-size:13px;white-space:nowrap;font-weight:800}
+
+.edit-rating{border:1px solid #C5D2FF;background:#E8EDFF;color:#1648B8;border-radius:9px;padding:7px 9px;font-size:10px}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+
+.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:15px}
+
+.stat strong.stat-number{display:block;font-size:27px;margin-top:4px;color:var(--blue)}
+
+.stat-label{font-size:10px;color:var(--muted);font-weight:700}.tag{display:inline-block;padding:7px 10px;background:#E8EDFF;border:1px solid #C5D2FF;border-radius:30px;margin:3px;color:#1648B8;font-size:10px;font-weight:700}
+
+.empty{text-align:center;padding:24px 12px;color:var(--muted);font-size:12px;line-height:1.5}
+
+.setting-card{margin-top:9px}.setting-card p{line-height:1.5;font-size:11px;margin:6px 0;color:var(--muted)}
+
+.connection-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#777;margin-right:7px}.connection-dot.on{background:var(--spotify)}
+
+.progress{height:7px;background:var(--line);border-radius:10px;overflow:hidden;margin-top:9px}.progress div{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--orange))}
+
+.profile-controls{display:flex;gap:7px;align-items:center;margin-top:9px}.profile-select{min-width:0;flex:1}
+
+.small-button{padding:10px 12px;border-radius:11px;border:1px solid #F4C8A9;background:#FFF0E5;color:#A94314;font-size:11px;font-weight:800}
+
+#connectButton{background:var(--spotify);color:#062E18;border:0}#disconnectButton{background:#FCE8E8;border-color:#E9B9B9;color:#9E3030}
+
+#importButton{background:var(--blue);border:0;color:white}#importButton:disabled{opacity:.4}
+
+.file-input{width:100%;margin-top:10px;font-size:11px}
+
+nav{flex:none;z-index:10;background:#FFFCF7F2;backdrop-filter:blur(22px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px max(10px,env(safe-area-inset-bottom))}
+
+nav button{background:none;border:0;color:var(--muted);font-size:9px;display:flex;flex-direction:column;gap:3px;align-items:center;min-width:0;flex:1;padding:3px 1px;border-radius:10px}
+
+nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.active{color:var(--blue);background:#E8EDFF}
+
+.duo-card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px;margin:9px 0;box-shadow:0 3px 12px #17264B08}
+
+.duo-card h3{margin:0 0 7px}.duo-card p{font-size:11px;line-height:1.5;color:var(--muted);margin:5px 0}
+
+.duo-input,.duo-select{margin-top:8px}.duo-code{font-family:'Righteous';font-size:32px;letter-spacing:7px;text-align:center;color:var(--blue);background:#E8EDFF;border:1px dashed #9CB5FF;border-radius:13px;padding:15px;margin:10px 0}
+
+.duo-player{padding:10px;border-radius:10px;background:var(--panel2);margin:6px 0;font-size:12px;font-weight:700}
+
+.duo-status{text-align:center;font-size:11px;font-weight:700;color:var(--blue);min-height:17px;margin:8px 0}
+
+.duo-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.duo-small{font-size:10px!important;color:#737D91!important}
+
+#duoRoomPanel[hidden],#duoConnectedPanel[hidden],#duoSetupPanel[hidden]{display:none}
+
+.duo-song{display:grid;grid-template-columns:75px 1fr;gap:10px;align-items:center;padding:9px;background:#F5E9D9;border-radius:12px;margin:8px 0}
+
+.duo-song img{width:75px;height:75px;object-fit:cover;border-radius:9px}
+
+.duo-song strong{display:block;font-size:12px}.duo-song small{display:block;font-size:10px;color:var(--muted);margin-top:4px}
+
+.duo-song a{font-size:10px;color:var(--blue);font-weight:800;display:inline-block;margin-top:6px}
+
+.winner-button{width:100%;border:0;border-radius:12px;padding:13px;margin-top:7px;background:var(--blue);color:white;font-family:'Righteous';font-size:14px}
+
+.winner-button.orange{background:var(--orange)}
+
+.round-label{font-size:10px;font-weight:800;color:var(--blue);letter-spacing:1px}
+
+#bracketModal{display:none;position:fixed;inset:0;z-index:1000;background:var(--bg);padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);flex-direction:column}
+
+#bracketModal.open{display:flex}
+
+.bracket-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px;border-bottom:1px solid var(--line);background:var(--panel);flex:none}
+
+.bracket-top h2{font-family:'Righteous';font-size:20px;margin:0;color:var(--blue)}
+
+.bracket-close{border:0;border-radius:11px;padding:9px 13px;background:#FFF0E5;color:#A94314;font-weight:800}
+
+.bracket-subtitle{padding:8px 15px;font-size:11px;color:var(--muted);flex:none}
+
+.bracket-scroll{flex:1;min-height:0;overflow:auto;padding:8px 12px 24px;overscroll-behavior:contain}
+
+.bracket-board{display:flex;align-items:stretch;gap:13px;min-width:max-content;padding:5px 0 18px}
+
+.bracket-round{width:210px;display:flex;flex-direction:column;gap:12px}
+
+.bracket-round-title{font-family:'Righteous';font-size:14px;color:var(--blue);padding:5px 2px;position:sticky;left:0}
+
+.bracket-match{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:9px;box-shadow:0 3px 10px #17264B0A;cursor:pointer}
+
+.bracket-match.selected{border:2px solid var(--orange);padding:8px}
+
+.bracket-match.done{background:#F0F5FF}
+
+.bracket-match-head{font-size:9px;color:var(--muted);font-weight:800;margin-bottom:7px;display:flex;justify-content:space-between}
+
+.bracket-team{display:flex;align-items:center;gap:7px;padding:6px;border-radius:8px;font-size:10px;font-weight:700;min-height:34px}
+
+.bracket-team+.bracket-team{margin-top:3px}
+
+.bracket-team.winner{background:#E2F3E4;color:#17623A}
+
+.bracket-team img{width:27px;height:27px;border-radius:5px;object-fit:cover;flex:none}
+
+.bracket-team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.bracket-team .seed{font-size:9px;color:var(--muted);margin-left:auto}
+
+.bracket-edit{background:var(--panel);border-top:1px solid var(--line);padding:12px 14px;max-height:42%;overflow:auto;flex:none}
+
+.bracket-edit h3{margin:0 0 5px;font-size:16px}
+
+.bracket-edit p{font-size:10px;color:var(--muted);margin:4px 0 8px;line-height:1.4}
+
+.bracket-edit-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+
+.bracket-edit-actions button{border:0;border-radius:10px;padding:10px 6px;font-size:10px;font-weight:800;background:#E8EDFF;color:#1648B8}
+
+.bracket-edit-actions button.orange{background:#FFF0E5;color:#A94314}
+
+.bracket-edit-actions button:disabled{opacity:.4}
+
+.bracket-empty{padding:25px;text-align:center;color:var(--muted);font-size:12px}
+
+#bracketBusy{font-size:10px;color:var(--blue);font-weight:800;margin-top:8px;min-height:14px}
+
+@media(max-height:700px){header{padding-top:7px;padding-bottom:5px}.logo-mark{width:44px;height:44px}.logo-mark svg{width:40px;height:40px}main{padding-left:13px;padding-right:13px}h1{font-size:24px;margin-top:2px}.hero-line{margin:6px 0}.art-link{width:min(38vw,145px);margin:5px auto 2px}.rating-area{margin-top:7px;padding:7px 10px}.primary,.secondary{padding:9px}}
+
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* High-contrast icon chips keep button symbols visible across every theme. */
+.button-icon{display:inline-grid;place-items:center;min-width:1.7em;height:1.7em;padding:0 .18em;margin-right:.32em;border-radius:.48em;background:#E8EDFF;color:#1648B8;border:1px solid #C5D2FF;font-family:'DM Sans',sans-serif;font-size:1.12em;font-weight:900;line-height:1;vertical-align:middle;text-shadow:none;box-shadow:0 1px 2px #17264B20}
+.primary .button-icon,.winner-button .button-icon,.mode-button.active .button-icon,.updates-close .button-icon{background:#fff;color:#1648B8;border-color:#fff}
+.spotify-button .button-icon,#connectButton .button-icon{background:#fff;color:#087A3B;border-color:#fff}
+:root[data-theme="midnight"] .button-icon{background:#3B4B70;color:#FFFFFF;border-color:#6479A6}
+:root[data-theme="midnight"] .primary .button-icon,:root[data-theme="midnight"] .winner-button .button-icon,:root[data-theme="midnight"] .mode-button.active .button-icon,:root[data-theme="midnight"] .updates-close .button-icon{background:#FFFFFF;color:#263B88;border-color:#FFFFFF}
+:root[data-theme="ocean"] .button-icon{background:#C8E9EF;color:#075D72;border-color:#9CCFD9}
+:root[data-theme="lavender"] .button-icon{background:#E2D5F6;color:#56328F;border-color:#CBB7EB}
+:root[data-theme="forest"] .button-icon{background:#D0E4C8;color:#245B36;border-color:#B0CCA4}
+button:disabled .button-icon{opacity:.75}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<div class="logo-mark" aria-label="TuneTrail music logo"><svg viewBox="0 0 100 100" fill="none"><path d="M8 22H65" stroke="#FF702B" stroke-width="6" stroke-linecap="round"/><path d="M8 34H48" stroke="#FFF5E9" stroke-width="4" stroke-linecap="round"/><path d="M8 46H37" stroke="#1554E8" stroke-width="5" stroke-linecap="round"/><path d="M56 20V66" stroke="#FFF5E9" stroke-width="7" stroke-linecap="round"/><path d="M56 20L83 13V57" stroke="#FF702B" stroke-width="7" stroke-linecap="round"/><path d="M56 66C56 74 50 80 42 80C36 80 32 76 32 70C32 63 38 58 46 58C50 58 53 59 56 62" stroke="#FFF5E9" stroke-width="6"/><path d="M83 57C83 65 77 71 69 71C63 71 59 67 59 61" stroke="#FF702B" stroke-width="6"/><path d="M69 10H91V32H69Z" fill="#FFF5E9"/><path d="M69 10H80V21H69Z" fill="#17264B"/><path d="M80 21H91V32H80Z" fill="#17264B"/><path d="M13 89H87" stroke="#FF702B" stroke-width="4"/></svg></div>
+
+<div class="brand-wordmark"><div class="brand-name">Tune<span>Trail</span></div><div class="brand-stripe"></div></div>
+
+</div><div class="header-actions"><button class="updates-button" id="updatesButton" aria-label="What's new">♧ Updates<span class="updates-dot" aria-hidden="true"></span></button><div id="saved">● Saved</div></div>
+
+</header>
+
+<main>
+
+<section id="discover" class="section active">
+
+<div class="section-head"><div class="greeting" id="greeting">Hi, Listener!</div><h1>Find your next favorite.</h1><p class="intro">A new song, picked from the wider music catalog.</p><div class="hero-line"></div></div>
+
+<div class="discover-content">
+
+<div class="mode-switch"><button class="mode-button active" id="forYouMode">✦ For You</button><button class="mode-button" id="discoveryMode">⌕ Music Discovery</button></div>
+
+<p class="mode-caption" id="modeCaption">Recommendations guided by your Spotify Liked Songs and TuneTrail ratings.</p>
+
+<a id="artLink" class="art-link" href="https://open.spotify.com" target="_blank" rel="noopener"><div class="art empty" id="art"></div></a>
+
+<div class="swipe-hint">← Swipe left to skip · Swipe right to go back →</div>
+
+<div class="song" id="songStage"><div class="sub" id="songModeLabel">PERSONALIZED MUSIC PICK</div><h2><a id="songLink" class="song-link" href="https://open.spotify.com" target="_blank" rel="noopener"><span id="title">Finding your next song...</span></a></h2><p id="artist"></p><div class="album" id="album"></div><a id="spotifyButton" class="spotify-button" href="https://open.spotify.com" target="_blank" rel="noopener">♫ Open in Spotify ↗</a><div class="why" id="whyBox" style="display:none"><div class="why-label">WHY THIS SONG?</div><p id="whyText"></p></div></div>
+
+<div class="rating-area" id="ratingArea"><div class="rating-top"><div class="rating-title">How much do you like it?</div><div class="rating-value" id="rateValue">— / 100</div></div><input id="ratingSlider" type="range" min="1" max="100" value="50"><div class="range-labels"><span>Not for me</span><span>Love it</span></div><button class="primary" id="rateButton" disabled>Rate this song</button></div>
+
+<div class="status" id="message"></div><div class="discover-actions"><button class="secondary" id="anotherButton">↻ Find another</button><button class="secondary" id="openSpotifySearch">⌕ Search music</button></div>
+
+<details class="search-panel" id="searchPanel"><summary>Search the music catalog for a song or artist</summary><div class="search-inner"><input class="search" id="query" placeholder="Try an artist, song or genre"><button class="secondary" id="searchButton">⌕ Search music</button><div id="results"></div></div></details>
+
+</div>
+
+</section>
+
+<section id="library" class="section"><div class="section-head"><h1>Your library.</h1><p class="section-description">Every song you've rated.</p><div class="hero-line"></div></div><div class="scroll-area" id="history"></div></section>
+
+<section id="favorites" class="section"><div class="section-head"><h1>Your favorites.</h1><p class="section-description">Songs rated 80 or higher.</p><div class="hero-line"></div></div><div class="scroll-area" id="favs"></div></section>
+
+<section id="insights" class="section"><div class="section-head"><h1>Your music taste.</h1><p class="section-description">Your taste profile grows with every rating.</p></div><div class="scroll-area"><div class="stats"><div class="stat"><span class="stat-label">Songs rated</span><strong class="stat-number" id="total">0</strong></div><div class="stat"><span class="stat-label">Average rating</span><strong class="stat-number" id="average">—</strong></div></div><h3>Your strongest artists</h3><div id="taste"></div><h3>Your rating breakdown</h3><div id="breakdown"></div><h3>Your discovery method</h3><div id="balance"></div><h3>Your discovery profile</h3><div id="profile"></div></div></section>
+
+<section id="duo" class="section">
+
+<div class="section-head"><h1>Duo Bracket.</h1><p class="section-description">Discover music together, one matchup at a time.</p><div class="hero-line"></div></div>
+
+<div class="scroll-area">
+
+<div class="duo-card"><h3>Two phones. One music tournament.</h3><p>Your Spotify accounts, tokens, full libraries, and individual ratings stay private. The room shares song-exclusion fingerprints and compact artist-preference summaries to build joint recommendations.</p><p class="duo-small">Known history only: imported Liked Songs, TuneTrail ratings, and TuneTrail discoveries. It cannot check every song you've ever heard.</p></div>
+
+<div id="duoRoomPanel">
+
+<div class="duo-card"><h3>Create a room</h3><p>Start a shared room and send the six-character code to the other phone.</p><input class="duo-input" id="duoNameCreate" maxlength="24" placeholder="Your name in the room"><button class="primary" id="duoCreateButton">＋ Create Duo Room</button></div>
+
+<div class="duo-card"><h3>Join a room</h3><p>Enter the code shown on the other phone.</p><input class="duo-input" id="duoNameJoin" maxlength="24" placeholder="Your name in the room"><input class="duo-input" id="duoJoinCode" maxlength="6" placeholder="Six-character room code" style="text-transform:uppercase;letter-spacing:3px"><button class="primary" id="duoJoinButton">Join Room</button></div>
+
+</div>
+
+<div id="duoConnectedPanel" hidden>
+
+<div class="duo-card"><h3>Your shared room</h3><div class="duo-code" id="duoRoomCode">------</div><div class="duo-actions"><button class="secondary" id="duoCopyButton">Copy invite code</button><button class="secondary" id="duoLeaveButton">Leave room</button></div><p id="duoRoomStatus" class="duo-status">Connecting...</p><h3>Players</h3><div id="duoPlayers"></div></div>
+
+<div id="duoSetupPanel" hidden>
+
+<div class="duo-card"><h3>1. Tournament size</h3><p>Choose how many songs you want to compete.</p><select class="duo-select" id="duoSize"><option value="8">8 songs</option><option value="16">16 songs</option><option value="32">32 songs</option><option value="64">64 songs</option></select><button class="primary" id="duoSaveSetupButton">Save tournament size</button><p id="duoSetupStatus" class="duo-status"></p></div>
+
+<div class="duo-card"><h3>2. Submit your music profile</h3><p>Import your Liked Songs first. TuneTrail shares a compact artist summary and hashed known-song fingerprints—not your Spotify token, full library, or individual ratings.</p><button class="primary" id="duoReadyButton">Submit my taste & history</button><div id="duoReadyStatus" class="duo-status"></div></div>
+
+<div class="duo-card"><h3>3. Generate the tournament</h3><p>Both players' artist preferences guide the song search. TuneTrail searches the wider music catalog for eligible tracks.</p><button class="primary" id="duoGenerateButton">♫ Find new songs & build bracket</button><p id="duoGenerateStatus" class="duo-status"></p></div>
+
+<div class="duo-card" id="duoGameCard"><h3>Your shared tournament</h3><div id="duoTournamentSummary"><p>No tournament has been generated yet.</p></div><button class="primary" id="openBracketButton" style="display:none">⛶ View Full Bracket</button><div id="duoMatchArea"></div></div>
+
+<div class="duo-card"><h3>Champions</h3><div id="duoChampions"><p>No champions yet. Your first winner will appear here.</p></div></div>
+
+</div>
+
+</div>
+
+<div id="duoMessage" class="duo-status" aria-live="polite"></div>
+
+</div>
+
+</section>
+
+<section id="settings" class="section">
+
+<div class="section-head"><h1>Settings.</h1><p class="section-description">Personalize your profiles, Spotify connection and TuneTrail data.</p><div class="hero-line"></div></div>
+
+<div class="scroll-area">
+
+<div class="stat setting-card"><strong>App appearance</strong><p>Choose a TuneTrail look. Your choice is saved on this browser and will still be here when you close and reopen it.</p><select class="profile-select" id="themeSelect" aria-label="Choose app theme"><option value="original">Original — Warm &amp; bright</option><option value="midnight">Midnight — Dark mode</option><option value="ocean">Ocean — Cool blue</option><option value="lavender">Lavender — Soft purple</option><option value="forest">Forest — Natural green</option></select><p id="themeStatus" aria-live="polite">Your appearance is saved automatically.</p></div>
+
+<div class="stat setting-card"><strong>Your greeting</strong><p>Choose what TuneTrail calls you.</p><input class="greeting-input" id="greetingInput" maxlength="24" placeholder="Listener"><button class="secondary" id="saveGreetingButton">Save greeting</button></div>
+
+<div class="stat setting-card"><strong>Your profiles</strong><p>Each profile has its own Spotify account, ratings, imports and recommendations.</p><div class="profile-controls"><select class="profile-select" id="profileSelect"></select><button class="small-button" id="addProfileButton">＋ Add</button></div><p id="profileMessage">Your data stays separate between profiles.</p></div>
+
+<div class="stat setting-card"><strong>Spotify connection</strong><p><span id="connectionDot" class="connection-dot"></span><span id="connectionText">Not connected</span></p><button class="spotify-button" id="connectButton">Connect Spotify</button><button class="secondary" id="disconnectButton">Disconnect Spotify</button></div>
+
+<div class="stat setting-card"><strong>Your Liked Songs</strong><p id="likedCount">No Spotify songs imported yet.</p><button class="secondary" id="importButton" disabled>↓ Import my Liked Songs</button><div class="progress"><div id="importProgress"></div></div><p id="importStatus"></p></div>
+
+<div class="stat setting-card"><strong>Automatic saving</strong><p>Your current profile saves automatically on this device.</p><button class="secondary" id="exportButton">↓ Export this profile's backup</button></div>
+
+<div class="stat setting-card"><strong>Restore backup</strong><p>Restore a TuneTrail JSON backup into the selected profile.</p><input class="file-input" type="file" id="importFile" accept=".json,application/json"></div>
+
+<div class="stat setting-card"><strong>About TuneTrail</strong><p>Your personal music discovery journey.</p><p id="aboutVersion">Version 8.8 · A Wider World of Music</p><button class="secondary" id="aboutUpdatesButton">♧ View update notes</button></div>
+
+</div>
+
+</section>
+
+</main>
+
+<nav>
+
+<button class="active" data-tab="discover"><b>⌕</b>Discover</button><button data-tab="library"><b>▤</b>Library</button><button data-tab="favorites"><b>♡</b>Favorites</button><button data-tab="insights"><b>⌁</b>Insights</button><button data-tab="duo"><b>⚔</b>Duo</button><button data-tab="settings"><b>⚙</b>Settings</button>
+
+</nav>
+
+<div id="updatesModal" role="dialog" aria-modal="true" aria-labelledby="updatesTitle"><div class="updates-dialog"><div class="updates-kicker" id="updatesVersion">TuneTrail update</div><h2 id="updatesTitle">A Wider World of Music</h2><div id="updatesContent"></div><button class="updates-close" id="updatesCloseButton">Got it — let’s discover</button></div></div>
+
+<div id="bracketModal" role="dialog" aria-modal="true" aria-label="Full tournament bracket">
+
+<div class="bracket-top"><h2>⚔ Tournament Bracket</h2><button class="bracket-close" id="closeBracketButton">✕ Close</button></div>
+
+<div class="bracket-subtitle" id="bracketSubtitle">Tap any matchup to edit it. Scroll sideways to see every round.</div>
+
+<div class="bracket-scroll"><div class="bracket-board" id="bracketBoard"></div></div>
+
+<div class="bracket-edit" id="bracketEdit"><h3>Select a matchup</h3><p>Tap a matchup above to change its winner or replace a song.</p><div id="bracketBusy"></div></div>
+
+</div>
+
+<script>
+
+"use strict";
+const THEME_KEY="tunetrail-app-theme-v1";
+const TUNETRAIL_THEMES=["original","midnight","ocean","lavender","forest"];
+function applyTheme(theme,saveChoice=false){const chosen=TUNETRAIL_THEMES.includes(theme)?theme:"original";document.documentElement.dataset.theme=chosen;const picker=document.getElementById("themeSelect");if(picker&&picker.value!==chosen)picker.value=chosen;if(saveChoice){try{localStorage.setItem(THEME_KEY,chosen)}catch(e){const status=document.getElementById("themeStatus");if(status)status.textContent="Could not save this appearance in this browser.";return}}const status=document.getElementById("themeStatus");if(status)status.textContent="Appearance saved: "+({original:"Warm & bright",midnight:"Midnight",ocean:"Ocean",lavender:"Lavender",forest:"Forest"}[chosen])+". It will stay selected when you reopen TuneTrail on this browser."}
+try{applyTheme(localStorage.getItem(THEME_KEY)||"original")}catch(e){applyTheme("original")}
+const TUNETRAIL_RELEASES=[{version:"8.9",title:"Make TuneTrail Yours",date:"December 2026",notes:["Choose from five app appearances: Original, Midnight, Ocean, Lavender and Forest.","Your selected appearance is saved automatically in this browser and stays selected after closing and reopening TuneTrail.","Your profiles, Spotify connection, ratings, music library, recommendations and Duo Mode remain intact."]},{version:"8.8",title:"A Wider World of Music",date:"December 2026",notes:["Discover a broader mix of genres instead of getting stuck in one sound.","More variety in artist recommendations, with fewer repeat artists.","Your existing profiles, Spotify connection, ratings, library and Duo Mode stay the same."]},{version:"8.7",title:"Rate-Limit Fix",date:"Previous update",notes:["Improved handling of music catalog requests to make discovery more reliable."]}];
+const UPDATES_SEEN_KEY="tunetrail-updates-seen-version";
+function renderUpdates(){const latest=TUNETRAIL_RELEASES[0];document.getElementById("updatesVersion").textContent="Version "+latest.version+" · "+latest.date;document.getElementById("updatesTitle").textContent=latest.title;document.getElementById("updatesContent").innerHTML=TUNETRAIL_RELEASES.map((r,i)=>`<div class="updates-release"><h3>${escapeHTML(r.title)} <span class="muted">v${escapeHTML(r.version)}</span></h3><p>${escapeHTML(r.date)}</p><ul>${r.notes.map(n=>"<li>"+escapeHTML(n)+"</li>").join("")}</ul></div>`).join("");document.getElementById("aboutVersion").textContent="Version "+latest.version+" · "+latest.title;document.getElementById("updatesButton").classList.toggle("has-new",localStorage.getItem(UPDATES_SEEN_KEY)!==latest.version)}
+function openUpdates(){renderUpdates();document.getElementById("updatesModal").classList.add("open");document.body.style.overflow="hidden"}
+function closeUpdates(){document.getElementById("updatesModal").classList.remove("open");document.body.style.overflow="";localStorage.setItem(UPDATES_SEEN_KEY,TUNETRAIL_RELEASES[0].version);document.getElementById("updatesButton").classList.remove("has-new")}
+const SUPABASE_URL="https://dfbpibcfhjvenguqwygb.supabase.co";
+
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f0bR4iB4";
+
+const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+
+const CLIENT_ID="e2e07b4868b645a99630d59df92489cd",REDIRECT_URI="https://nicwerehere.github.io/TuneTrail/",SCOPES="user-library-read user-read-private",SPOTIFY_API="https://api.spotify.com/v1";
+
+const KEY="tunetrail-data",TOKEN_KEY="tunetrail-spotify-token",VERIFIER_KEY="tunetrail-spotify-verifier",STATE_KEY="tunetrail-spotify-state",PROFILES_KEY="tunetrail-profiles-v1",ACTIVE_PROFILE_KEY="tunetrail-active-profile-v1",AUTH_PROFILE_KEY="tunetrail-auth-profile-v1";
+
+const DISCOVERY_SEARCHES=["genre:pop","genre:rock","genre:electronic","genre:r-n-b","genre:indie","genre:disco","genre:funk","genre:new-wave","genre:alternative","genre:dance","genre:soul","genre:hip-hop","genre:post-punk","genre:synth-pop","genre:house","genre:indie-pop","genre:classic-rock","genre:britpop","genre:electropop","genre:garage-rock","genre:trip-hop"];
+
+const DECADES=[{query:"year:1980-1989"},{query:"year:1990-1999"},{query:"year:2000-2009"},{query:"year:2010-2019"},{query:"year:2020-2026"}];
+
+const RANDOM_GENRES=["pop","rock","electronic","r-n-b","indie","disco","funk","new-wave","alternative","dance","soul","hip-hop","post-punk","synth-pop","house","indie-pop","classic-rock","britpop","electropop","garage-rock","trip-hop","folk","metal","punk","latin","jazz","reggae","blues","country","grunge","shoegaze","techno","trance","drum-and-bass","dubstep","ska","gospel","afrobeat","k-pop","j-pop","ambient","industrial","singer-songwriter"];
+
+const RANDOM_TERMS=["love","night","time","heart","life","dream","dance","world","home","blue","fire","light","run","baby","summer","feel","girl","boy","rain","city","music","good","wild","gold","black","white","beautiful","forever","tonight","way","one","day","mind","eyes","party","sun","moon","water","fall","stay","move","free","high","sweet","hard","true","alive","dreams","road","change","heaven","rock","stars","magic","people","never","always","young","money","angel","river","ocean","shadow","electric","lonely","happy"];
+
+let duoRoomCode="",duoRoomId="",duoPollHandle=null,duoBusy=false,duoLastState=null,bracketSelected=null,bracketActionBusy=false;
+
+let spotifyRequestQueue=Promise.resolve(),spotifyCooldownUntil=0,spotifyLastRequestAt=0;
+
+let recommendBusy=false;
+
+const discoveryPools=new Map(),discoveryFillPromises=new Map();
+
+function emptyData(){return{ratings:[],seen:[],spotifyLiked:[],recommendationMeta:{},ratingScale:100}}
+
+function cleanData(s){if(!s||!Array.isArray(s.ratings))return emptyData();let ratings=s.ratings.map(r=>{let x={...r};let score=Number(x.score??x.rating??0);if(s.ratingScale!==100&&score>=1&&score<=10)score*=10;if(Number.isFinite(score)&&score>0)x.score=score;delete x.rating;return x});return{...s,ratings,seen:Array.isArray(s.seen)?s.seen:[],spotifyLiked:Array.isArray(s.spotifyLiked)?s.spotifyLiked:[],recommendationMeta:s.recommendationMeta&&typeof s.recommendationMeta==="object"?s.recommendationMeta:{},ratingScale:100}} function loadProfiles(){try{let p=JSON.parse(localStorage.getItem(PROFILES_KEY)||"null");if(Array.isArray(p)&&p.length)return p.map(x=>({id:String(x.id||"profile-"+Date.now()),name:String(x.name||"Profile"),greeting:String(x.greeting||"Listener"),data:cleanData(x.data),token:x.token||null}))}catch(e){}let d=emptyData(),t=null;try{d=cleanData(JSON.parse(localStorage.getItem(KEY)||"null"));t=JSON.parse(localStorage.getItem(TOKEN_KEY)||"null")}catch(e){}return[{id:"you",name:"My Profile",greeting:"Listener",data:d,token:t}]}
+
+let profiles=loadProfiles(),activeProfileId=localStorage.getItem(ACTIVE_PROFILE_KEY)||profiles[0].id;if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id; function activeProfile(){return profiles.find(p=>p.id===activeProfileId)||profiles[0]}
+
+let data=activeProfile().data,current=null,selected=0,requestNumber=0,currentMode="forYou";
+
+function persistProfiles(){localStorage.setItem(PROFILES_KEY,JSON.stringify(profiles));localStorage.setItem(ACTIVE_PROFILE_KEY,activeProfileId)}
+
+function save(){activeProfile().data=data;persistProfiles();if(activeProfileId==="you")localStorage.setItem(KEY,JSON.stringify(data));document.getElementById("saved").textContent="● Saved"}
+
+function spotifyToken(){return activeProfile().token||null}
+
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+
+function renderGreeting(){let n=activeProfile().greeting||"Listener";document.getElementById("greeting").textContent="Hi, "+n+"!";document.getElementById("greetingInput").value=n}
+
+function renderProfileSelector(){let s=document.getElementById("profileSelect");s.innerHTML="";profiles.forEach(p=>{let o=document.createElement("option");o.value=p.id;o.textContent=p.name;s.appendChild(o)});s.value=activeProfileId}
+
+function switchProfile(id){if(!profiles.some(p=>p.id===id))return;activeProfile().data=data;activeProfileId=id;data=activeProfile().data;current=null;requestNumber++;render();renderGreeting();renderProfileSelector();updateConnectionUI();recommend()}
+
+function addProfile(){let n=prompt("What should this profile be called?");if(n===null||!n.trim())return;let id="profile-"+Date.now()+"-"+Math.random().toString(36).slice(2,7);profiles.push({id,name:n.trim().slice(0,30),greeting:"Listener",data:emptyData(),token:null});persistProfiles();switchProfile(id);document.getElementById("profileMessage").textContent="Connect this profile to its own Spotify account."}
+
+function saveGreeting(){activeProfile().greeting=document.getElementById("greetingInput").value.trim().slice(0,24)||"Listener";persistProfiles();renderGreeting()}
+
+function randomString(n){let c="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789",v=crypto.getRandomValues(new Uint8Array(n));return Array.from(v,x=>c[x%c.length]).join("")}
+
+async function sha256(v){return crypto.subtle.digest("SHA-256",new TextEncoder().encode(v))}
+
+function base64url(b){return btoa(String.fromCharCode(...new Uint8Array(b))).replace(/=/g,"").replace(/\+/g,"-").replace(/\//g,"_")}
+
+async function connectSpotify(){try{let verifier=randomString(96),challenge=base64url(await sha256(verifier)),state=randomString(32);localStorage.setItem(VERIFIER_KEY+"-"+activeProfileId,verifier);localStorage.setItem(STATE_KEY+"-"+activeProfileId,state);localStorage.setItem(AUTH_PROFILE_KEY,activeProfileId);let p=new URLSearchParams({client_id:CLIENT_ID,response_type:"code",redirect_uri:REDIRECT_URI,code_challenge_method:"S256",code_challenge:challenge,state,scope:SCOPES,show_dialog:"true"});location.href="https://accounts.spotify.com/authorize?"+p}catch(e){alert(e.message)}}
+
+async function handleSpotifyCallback(){let p=new URLSearchParams(location.search),code=p.get("code"),state=p.get("state");if(p.get("error")){history.replaceState({},document.title,REDIRECT_URI);return}if(!code)return;let id=localStorage.getItem(AUTH_PROFILE_KEY)||activeProfileId,profile=profiles.find(x=>x.id===id),verifier=localStorage.getItem(VERIFIER_KEY+"-"+id),expected=localStorage.getItem(STATE_KEY+"-"+id);if(!profile||!verifier||state!==expected){history.replaceState({},document.title,REDIRECT_URI);alert("Spotify login could not be verified. Try again.");return}try{let r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:CLIENT_ID,grant_type:"authorization_code",code,redirect_uri:REDIRECT_URI,code_verifier:verifier})}),j=await r.json();if(!r.ok)throw Error(j.error_description||"Token exchange failed");profile.token={access_token:j.access_token,refresh_token:j.refresh_token||"",expires_at:Date.now()+j.expires_in*1000};activeProfileId=id;data=profile.data;localStorage.setItem(ACTIVE_PROFILE_KEY,id);localStorage.removeItem(VERIFIER_KEY+"-"+id);localStorage.removeItem(STATE_KEY+"-"+id);persistProfiles();history.replaceState({},document.title,REDIRECT_URI);renderProfileSelector();await getSpotifyProfile();showTab("settings")}catch(e){alert("Spotify connection failed: "+e.message)}}
+
+async function refreshToken(){let t=spotifyToken();if(!t?.refresh_token)throw Error("Please reconnect Spotify.");let r=await fetch("https://accounts.spotify.com/api/token",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({client_id:CLIENT_ID,grant_type:"refresh_token",refresh_token:t.refresh_token})}),j=await r.json();if(!r.ok)throw Error("Spotify session expired. Reconnect.");activeProfile().token={access_token:j.access_token,refresh_token:j.refresh_token||t.refresh_token,expires_at:Date.now()+j.expires_in*1000};persistProfiles();return j.access_token}
+
+async function getAccessToken(){let t=spotifyToken();if(!t?.access_token)throw Error("Connect Spotify first.");return Date.now()>t.expires_at-60000?refreshToken():t.access_token}
+
+function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+
+async function spotifyRequestNow(path){
+
+  if(Date.now()<spotifyCooldownUntil){
+
+    let remaining=spotifyCooldownUntil-Date.now();
+
+    await wait(remaining);
+
+  }
+
+  let gap=350-(Date.now()-spotifyLastRequestAt);
+
+  if(gap>0)await wait(gap);
+
+  let token=await getAccessToken();
+
+  let r=await fetch(SPOTIFY_API+path,{headers:{Authorization:"Bearer "+token}});
+
+  spotifyLastRequestAt=Date.now();
+
+  if(r.status===401){
+
+    token=await refreshToken();
+
+    await wait(350);
+
+    r=await fetch(SPOTIFY_API+path,{headers:{Authorization:"Bearer "+token}});
+
+    spotifyLastRequestAt=Date.now();
+
+  }
+
+  if(r.status===429){
+
+    let retryHeader=r.headers.get("Retry-After"),retryAfter=Number(retryHeader);
+
+    if(!Number.isFinite(retryAfter)||retryAfter<=0)retryAfter=30;
+
+    spotifyCooldownUntil=Math.max(spotifyCooldownUntil,Date.now()+retryAfter*1000);
+
+    let body={};try{body=await r.json()}catch(e){}
+
+    let details=JSON.stringify(body).toLowerCase();
+
+    if(details.includes("quota_exceeded")){
+
+      throw Error("Spotify has blocked this app because it reached a developer API quota limit. Waiting will not fix this particular restriction. The app owner needs to review the Spotify Developer Dashboard.");
+
+    }
+
+    throw Error("Spotify is rate-limiting TuneTrail. I've paused new Spotify requests for about "+Math.ceil(retryAfter)+" seconds. Wait for the cooldown, then try again.");
+
+  }
+
+  if(!r.ok){
+
+    let j={};try{j=await r.json()}catch(e){}
+
+    let details=JSON.stringify(j).toLowerCase();
+
+    if(details.includes("quota_exceeded"))throw Error("Spotify has blocked this app because it reached a developer API quota limit. The app owner needs to review the Spotify Developer Dashboard.");
+
+    throw Error(j.error?.message||"Spotify request failed ("+r.status+").");
+
+  }
+
+  return r.json();
+
+}
+
+function spotifyRequest(path){
+
+  const task=spotifyRequestQueue.then(()=>spotifyRequestNow(path));
+
+  spotifyRequestQueue=task.catch(()=>{});
+
+  return task;
+
+}
+
+async function getSpotifyProfile(){try{let p=await spotifyRequest("/me");document.getElementById("connectionText").textContent="Connected as "+(p.display_name||p.id)}catch(e){document.getElementById("connectionText").textContent="Spotify connected"}updateConnectionUI()}
+
+function normaliseSpotify(t){let a=t.album||{};return{id:String(t.id||""),title:t.name||"Unknown song",artist:(t.artists||[]).map(x=>x.name).join(", "),artistIds:(t.artists||[]).map(x=>x.id).filter(Boolean),album:a.name||"",artwork:a.images?.[0]?.url||"",link:t.external_urls?.spotify||"https://open.spotify.com",genre:"Spotify",date:a.release_date||""}}
+
+function normaliseITunes(t){let title=t.trackName||"Unknown song",artist=t.artistName||"Unknown artist",art=t.artworkUrl600||t.artworkUrl100||"";if(art)art=art.replace(/\d+x\d+bb\./,"600x600bb.");return{id:"itunes:"+String(t.trackId||title+"|"+artist),title,artist,artistIds:[],album:t.collectionName||"",artwork:art,link:"https://open.spotify.com/search/"+encodeURIComponent(title+" "+artist),genre:t.primaryGenreName||"",date:t.releaseDate||""}}
+
+async function searchMusicCatalog(term,limit=10,offset=0){
+  const safeLimit=Math.max(1,Math.min(50,Number(limit)||10));
+  const safeOffset=Math.max(0,Math.min(200,Number(offset)||0));
+  let query=String(term||"").trim(),yearMatch=query.match(/^year:(\d{4})(?:-(\d{4}))?$/i);
+  let yearStart=0,yearEnd=9999;
+  if(yearMatch){yearStart=Number(yearMatch[1]);yearEnd=Number(yearMatch[2]||yearMatch[1]);query=yearStart+" music"}
+  else query=query.replace(/^(artist|track|genre):/i,"").replace(/^"|"$/g,"");
+  const params=new URLSearchParams({term:query,entity:"song",limit:String(safeLimit),offset:String(safeOffset),country:"US"});
+  const endpoint="https://itunes.apple.com/search?"+params.toString();
+  let payload;
+  try{
+    const response=await fetch(endpoint,{method:"GET"});
+    if(!response.ok)throw Error("Music catalog returned HTTP "+response.status);
+    payload=await response.json();
+  }catch(fetchError){
+    payload=await new Promise((resolve,reject)=>{
+      const callback="__tunetrailItunes"+Date.now()+Math.random().toString(36).slice(2);
+      const script=document.createElement("script");
+      let finished=false;
+      const cleanup=()=>{if(finished)return;finished=true;clearTimeout(timer);script.remove();try{delete window[callback]}catch(e){window[callback]=undefined}};
+      const timer=setTimeout(()=>{cleanup();reject(Error("The music catalog did not respond. Check your connection and try again."))},12000);
+      window[callback]=data=>{cleanup();resolve(data)};
+      script.onerror=()=>{cleanup();reject(Error("Could not reach the music catalog. Check your connection and try again."))};
+      script.src=endpoint+"&callback="+callback;
+      document.head.appendChild(script);
+    });
+  }
+  let songs=(payload.results||[]).map(normaliseITunes).filter(x=>x.id&&x.title&&x.artist);
+  if(yearMatch){const filtered=songs.filter(x=>{const y=Number(String(x.date||"").slice(0,4));return y>=yearStart&&y<=yearEnd});if(filtered.length)songs=filtered}
+  return songs;
+}
+
+function trackKey(s){return String(s.title||"").trim().toLowerCase()+"|"+String(s.artist||"").trim().toLowerCase()}
+
+function safeSpotifyLink(s){try{let u=new URL(s?.link||"");if(u.protocol==="https:"&&u.hostname==="open.spotify.com"&&(u.pathname.startsWith("/track/")||u.pathname.startsWith("/search/")))return u.href}catch(e){}return"https://open.spotify.com"}
+
+function updateSongLinks(s){["artLink","songLink","spotifyButton"].forEach(id=>{let e=document.getElementById(id);e.href=s?safeSpotifyLink(s):"https://open.spotify.com";e.style.display=s?"":"none"})}
+
+function meta(){if(!data.recommendationMeta)data.recommendationMeta={};let m=data.recommendationMeta;["recentTrackIds","recentTrackKeys","recentArtists","recentLikedArtists","recentDiscoveryQueries"].forEach(k=>{if(!Array.isArray(m[k]))m[k]=[]});return m}
+
+function alreadySeen(s){let m=meta(),key=trackKey(s);return data.seen.includes(String(s.id))||data.ratings.some(x=>String(x.id)===String(s.id)||trackKey(x)===key)||data.spotifyLiked.some(x=>String(x.id)===String(s.id)||trackKey(x)===key)||m.recentTrackIds.includes(String(s.id))||m.recentTrackKeys.includes(key)}
+
+function artistProfile(){let a={};data.ratings.forEach(r=>{let n=Number(r.score||0);String(r.artist||"").split(/\s*,\s*/).forEach(name=>{if(!name)return;let k=name.toLowerCase();if(!a[k])a[k]={name,total:0,count:0};a[k].total+=n;a[k].count++})});return Object.values(a).map(x=>({...x,average:x.total/x.count})).sort((x,y)=>y.average-x.average)}
+
+function likedArtists(){let a={};data.spotifyLiked.forEach(s=>String(s.artist||"").split(/\s*,\s*/).forEach(n=>{if(!n)return;let k=n.toLowerCase();if(!a[k])a[k]={name:n,count:0};a[k].count++}));return Object.values(a).sort((x,y)=>y.count-x.count)}
+
+function shuffle(a){let x=a.slice();for(let i=x.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x}
+
+function quoteArtist(n){return'artist:"'+String(n).replace(/"/g,"").slice(0,80)+'"'}
+
+function randomOffset(){return Math.floor(Math.random()*20)*50}
+
+function randomCatalogPlans(count=10){
+
+  const plans=[];
+
+  shuffle(RANDOM_GENRES).slice(0,4).forEach(genre=>plans.push({query:"genre:"+genre,type:"random",offset:randomOffset()}));
+
+  const decadeStarts=[1950,1960,1970,1980,1990,2000,2010,2020];
+
+  shuffle(decadeStarts).slice(0,2).forEach(start=>plans.push({query:"year:"+start+"-"+Math.min(start+9,2026),type:"random",offset:randomOffset()}));
+
+  for(let i=0;i<2;i++){let year=1950+Math.floor(Math.random()*77);plans.push({query:"year:"+year,type:"random",offset:randomOffset()})}
+
+  shuffle(RANDOM_TERMS).slice(0,2).forEach(term=>plans.push({query:"track:"+term,type:"random",offset:randomOffset()}));
+
+  return shuffle(plans).slice(0,count);
+
+}
+
+function plansForYou(){
+
+  const plans=[];
+
+  const liked=likedArtists().map(a=>({...a,weight:Math.sqrt(a.count)*2.5,source:"liked"}));
+
+  const rated=artistProfile().filter(a=>a.average>=65).map(a=>({...a,weight:(a.average/100)*Math.sqrt(a.count)*4,source:"rated"}));
+
+  const combined=new Map();
+
+  [...liked,...rated].forEach(a=>{
+    const key=a.name.toLowerCase();
+    const old=combined.get(key)||{name:a.name,weight:0,likedCount:0,ratedCount:0};
+    old.weight+=a.weight;
+    if(a.source==="liked")old.likedCount=a.count;
+    if(a.source==="rated")old.ratedCount=a.count;
+    combined.set(key,old);
+  });
+
+  const artistPlans=Array.from(combined.values()).sort((a,b)=>b.weight-a.weight).slice(0,8)
+    .map(a=>({query:quoteArtist(a.name),type:"taste",artist:a.name,weight:a.weight,offset:randomOffset()}));
+
+  // Always mix artist-led searches with broad genre/era searches. This prevents
+  // one heavily represented artist from dominating the recommendation pool.
+  const discoveryPlans=shuffle(DISCOVERY_SEARCHES).slice(0,6)
+    .map(query=>({query,type:"discovery",weight:0,offset:randomOffset()}));
+
+  // Keep For You personalized, but let broad genre searches lead the mix.
+  // One artist-led search is enough; three discovery searches help prevent a
+  // heavily represented genre (such as hip-hop/rap) from taking over.
+  plans.push(...shuffle(artistPlans).slice(0,1),...shuffle(discoveryPlans).slice(0,3));
+
+  if(!plans.length)return randomCatalogPlans(10);
+
+  return plans;
+}
+
+function plansDiscovery(){return randomCatalogPlans(10)}
+
+function songTasteScore(song){
+
+  const names=String(song.artist||"").split(/\s*,\s*/).map(x=>x.trim().toLowerCase()).filter(Boolean);
+
+  let score=0;
+
+  likedArtists().forEach(a=>{
+
+    if(names.some(n=>n===a.name.toLowerCase()||n.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(n)))score+=Math.min(12,Math.sqrt(a.count)*3);
+
+  });
+
+  artistProfile().forEach(a=>{
+
+    if(a.average<65)return;
+
+    if(names.some(n=>n===a.name.toLowerCase()||n.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(n)))score+=(a.average/100)*Math.min(15,Math.sqrt(a.count)*4);
+
+  });
+
+  return score;
+
+}
+
+async function searchSpotify(term,limit=10,offset=0){
+
+  const safeLimit=Math.max(1,Math.min(50,Number(limit)||10));
+
+  const safeOffset=Math.max(0,Math.min(950,Number(offset)||0));
+
+  const p=new URLSearchParams({q:term,type:"track",limit:String(safeLimit),offset:String(safeOffset)});
+
+  const r=await spotifyRequest("/search?"+p);
+
+  return(r.tracks?.items||[]).map(normaliseSpotify);
+
+}
+
+function recommendationArtistKey(song){
+  // This must stay synchronous: callers use the result as a Map key.
+  // Returning a Promise here made every song look like a different artist.
+  return String(song?.artist||"Unknown artist").split(/\s*,\s*/)[0].trim().toLowerCase()||"unknown artist";
+}
+
+function recommendationGenreKey(song){
+  const genre=String(song?.genre||"").trim().toLowerCase();
+  // Treat related catalog labels as the same broad genre for balancing.
+  if(!genre)return "unknown:"+recommendationArtistKey(song);
+  if(/hip.?hop|rap/.test(genre))return "hip-hop/rap";
+  if(/r.?&.?b|rhythm|blues/.test(genre))return "r&b/soul";
+  if(/country/.test(genre))return "country";
+  if(/electronic|dance|house|techno|trance/.test(genre))return "electronic/dance";
+  if(/rock|metal|punk|grunge/.test(genre))return "rock";
+  if(/pop/.test(genre))return "pop";
+  if(/jazz/.test(genre))return "jazz";
+  if(/classical/.test(genre))return "classical";
+  return genre;
+}
+
+function diversifyRecommendationPool(items,perArtist=2,perGenre=5){
+  const artistCounts=new Map(),genreCounts=new Map(),result=[];
+  for(const item of items){
+    const artistKey=recommendationArtistKey(item?.song);
+    const genreKey=recommendationGenreKey(item?.song);
+    const artistCount=artistCounts.get(artistKey)||0;
+    const genreCount=genreCounts.get(genreKey)||0;
+    if(artistCount>=perArtist||genreCount>=perGenre)continue;
+    artistCounts.set(artistKey,artistCount+1);
+    genreCounts.set(genreKey,genreCount+1);
+    result.push(item);
+  }
+  return result;
+}
+
+async function candidatePool(plans,max=4){
+
+  const profileId=activeProfileId;
+
+  if(!discoveryPools.has(profileId))discoveryPools.set(profileId,[]);
+
+  let pool=discoveryPools.get(profileId);
+
+  pool=diversifyRecommendationPool(pool.filter(x=>x?.song&&!alreadySeen(x.song)),3);
+
+  discoveryPools.set(profileId,pool);
+
+  if(pool.length>=8)return pool;
+
+  if(discoveryFillPromises.has(profileId))return discoveryFillPromises.get(profileId);
+
+  const fill=(async()=>{
+
+    let found=new Map(pool.map(x=>[x.song.id,x]));
+
+    let failures=[];
+
+    for(const plan of plans.slice(0,Math.min(max,4))){
+
+      try{
+
+        const songs=await searchMusicCatalog(plan.query,50,plan.offset||0);
+
+        songs.filter(song=>song.id&&!alreadySeen(song)&&!found.has(song.id)).forEach(song=>{
+          const artistKey=recommendationArtistKey(song);
+          const genreKey=recommendationGenreKey(song);
+          const artistCount=Array.from(found.values()).filter(x=>recommendationArtistKey(x.song)===artistKey).length;
+          const genreCount=Array.from(found.values()).filter(x=>recommendationGenreKey(x.song)===genreKey).length;
+          if(artistCount<2&&genreCount<5)found.set(song.id,{song,plan});
+        });
+
+      }catch(error){
+
+        failures.push(error);
+
+        break;
+
+      }
+
+      if(found.size>=100)break;
+
+      await wait(450);
+
+    }
+
+    const updated=diversifyRecommendationPool(Array.from(found.values()).filter(x=>!alreadySeen(x.song)),3);
+
+    discoveryPools.set(profileId,updated);
+
+    if(!updated.length&&failures.length)throw failures[0];
+
+    return updated;
+
+  })();
+
+  discoveryFillPromises.set(profileId,fill);
+
+  try{return await fill}
+
+  finally{discoveryFillPromises.delete(profileId)}
+
+}
+
+function explainSong(song,plan){
+
+  const liked=likedArtists();
+
+  const rated=artistProfile().filter(a=>a.average>=65);
+
+  const names=String(song.artist||"").split(/\s*,\s*/).map(x=>x.trim().toLowerCase());
+
+  const likedMatch=liked.find(a=>names.some(n=>n===a.name.toLowerCase()||n.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(n)));
+
+  const ratedMatch=rated.find(a=>names.some(n=>n===a.name.toLowerCase()||n.includes(a.name.toLowerCase())||a.name.toLowerCase().includes(n)));
+
+  if(likedMatch&&ratedMatch)return"Recommended because "+likedMatch.name+" appears in your Spotify Liked Songs and you've rated "+ratedMatch.name+" highly.";
+
+  if(likedMatch)return"Recommended because "+likedMatch.name+" is one of the artists you listen to in your Spotify Liked Songs.";
+
+  if(ratedMatch)return"Recommended because you've rated songs by "+ratedMatch.name+" highly.";
+
+  if(plan?.type==="taste")return"Found through an artist connected to your music taste. TuneTrail is using your Liked Songs and ratings to guide For You.";
+
+  return"Your music taste helped guide this discovery. TuneTrail also mixes in a few broader searches so you can find something unexpected.";
+
+}
+
+function showSong(s,reason){current=s;document.getElementById("title").textContent=s.title;document.getElementById("artist").textContent=s.artist;document.getElementById("album").textContent=s.album;updateSongLinks(s);let art=document.getElementById("art");art.innerHTML="";art.classList.toggle("empty",!s.artwork);if(s.artwork){let i=document.createElement("img");i.src=s.artwork;i.alt="Album artwork";art.appendChild(i)}document.getElementById("whyText").textContent=reason||"";document.getElementById("whyBox").style.display=reason?"block":"none";document.getElementById("ratingSlider").value=50;document.getElementById("rateValue").textContent="— / 100";document.getElementById("rateButton").disabled=true;selected=0}
+
+function rememberSong(s){
+  let m=meta();
+  if(s.id)m.recentTrackIds.unshift(s.id);
+  m.recentTrackIds=m.recentTrackIds.slice(0,40);
+  m.recentTrackKeys.unshift(trackKey(s));
+  m.recentTrackKeys=m.recentTrackKeys.slice(0,40);
+  const artist=recommendationArtistKey(s);
+  if(artist&&artist!=="unknown artist")m.recentArtists.unshift(artist);
+  m.recentArtists=[...new Set(m.recentArtists)].slice(0,20);
+  save();
+}
+
+async function recommend(){
+
+  if(recommendBusy)return;
+
+  recommendBusy=true;
+
+  const msg=document.getElementById("message");
+
+  const thisRequest=++requestNumber;
+
+  const profileAtStart=activeProfileId;
+
+  const hasTaste=data.spotifyLiked.length>0||data.ratings.length>0;
+
+  msg.textContent=currentMode==="forYou"?(hasTaste?"Finding songs based on your music taste...":"Import your Liked Songs or rate a few tracks to personalize For You..."):"Exploring the wider music catalog...";
+
+  document.getElementById("anotherButton").disabled=true;
+
+  try{
+
+    let pool=await candidatePool(currentMode==="forYou"?plansForYou():plansDiscovery(),4);
+
+    if(thisRequest!==requestNumber||profileAtStart!==activeProfileId)return;
+
+    pool=pool.filter(x=>x?.song&&!alreadySeen(x.song));
+
+    // Prefer artists not recommended recently. If the catalog has no alternatives,
+    // relax this cooldown rather than getting stuck without a recommendation.
+    const recentArtists=new Set(meta().recentArtists.slice(0,12));
+    const freshArtistPool=pool.filter(x=>!recentArtists.has(recommendationArtistKey(x.song)));
+    if(freshArtistPool.length)pool=freshArtistPool;
+
+    if(!pool.length){
+
+      discoveryPools.set(profileAtStart,[]);
+
+      pool=await candidatePool(randomCatalogPlans(10),4);
+
+    }
+
+    if(thisRequest!==requestNumber||profileAtStart!==activeProfileId)return;
+
+    if(!pool.length){
+
+      msg.textContent="No fresh songs were found. Try again, or check your Spotify connection.";
+
+      return;
+
+    }
+
+    let ranked=pool.map(x=>({...x,score:currentMode==="forYou"?songTasteScore(x.song):0}));
+
+    ranked.sort((a,b)=>b.score-a.score);
+
+    let shortlist=pool;
+    if(currentMode==="forYou"){
+      shortlist=[];
+      const usedArtists=new Set(),genreCounts=new Map();
+      for(const item of ranked){
+        const artistKey=recommendationArtistKey(item.song);
+        const genreKey=recommendationGenreKey(item.song);
+        const genreCount=genreCounts.get(genreKey)||0;
+        if(usedArtists.has(artistKey)||genreCount>=2)continue;
+        usedArtists.add(artistKey);
+        genreCounts.set(genreKey,genreCount+1);
+        shortlist.push(item);
+        if(shortlist.length>=8)break;
+      }
+      if(!shortlist.length)shortlist=ranked.slice(0,8);
+    }
+
+    const index=Math.floor(Math.random()*shortlist.length);
+
+    const x=shortlist[index];
+
+    pool=pool.filter(item=>item.song.id!==x.song.id);
+
+    discoveryPools.set(profileAtStart,pool);
+
+    showSong(x.song,currentMode==="forYou"?explainSong(x.song,x.plan):"A fresh discovery from the wider music catalog.");
+
+    rememberSong(x.song);
+
+    msg.textContent=currentMode==="forYou"?(hasTaste?"Picked using your Liked Songs and ratings.":"For You is ready. Import Liked Songs or rate tracks to make recommendations more personal."):"A fresh music catalog discovery.";  }catch(e){
+
+    if(thisRequest===requestNumber)msg.textContent=e.message||"The music catalog could not complete the search. Try again.";
+
+  }finally{
+
+    recommendBusy=false;
+
+    document.getElementById("anotherButton").disabled=false;
+
+    if(profileAtStart!==activeProfileId)recommend();
+
+  }
+
+}
+
+function setMode(m){
+
+  currentMode=m;
+
+  document.getElementById("forYouMode").classList.toggle("active",m==="forYou");
+
+  document.getElementById("discoveryMode").classList.toggle("active",m==="discovery");
+
+  document.getElementById("modeCaption").textContent=m==="forYou"?"Recommendations guided by your Spotify Liked Songs and TuneTrail ratings.":"Explore random songs from across the music catalog.";
+
+  document.getElementById("songModeLabel").textContent=m==="forYou"?"PICKED FOR YOU":"RANDOM DISCOVERY";
+
+  recommend();
+
+}
+
+document.getElementById("forYouMode").onclick=()=>setMode("forYou");
+
+document.getElementById("discoveryMode").onclick=()=>setMode("discovery");
+
+document.getElementById("anotherButton").onclick=recommend;
+
+document.getElementById("ratingSlider").oninput=e=>{selected=Number(e.target.value);document.getElementById("rateValue").textContent=selected+" / 100";document.getElementById("rateButton").disabled=!current};
+
+document.getElementById("rateButton").onclick=()=>{if(!current||!selected)return;let old=data.ratings.find(x=>x.id===current.id||trackKey(x)===trackKey(current));if(old){old.score=selected;old.date=new Date().toISOString()}else data.ratings.unshift({...current,score:selected,date:new Date().toISOString()});if(current.id&&!data.seen.includes(current.id))data.seen.push(current.id);save();render();document.getElementById("message").textContent="Your rating has been saved. ✓";document.getElementById("rateButton").textContent="Saved ✓";document.getElementById("rateButton").disabled=true};
+
+async function searchSongs(){let q=document.getElementById("query").value.trim(),box=document.getElementById("results");if(!q)return;box.textContent="Searching the music catalog...";try{let songs=await searchMusicCatalog(q);box.innerHTML="";songs.forEach(s=>{let row=document.createElement("div");row.className="result";let img=document.createElement("img");img.src=s.artwork;let info=document.createElement("div"),b=document.createElement("strong"),small=document.createElement("small");b.textContent=s.title;small.textContent=s.artist+" · "+s.album;info.append(b,small);row.append(img,info);row.onclick=()=>{showSong(s,"You selected this song from the music catalog.");document.getElementById("searchPanel").open=false};box.append(row)});if(!songs.length)box.textContent="No results found."}catch(e){box.textContent=e.message}}
+
+document.getElementById("searchButton").onclick=searchSongs;
+
+document.getElementById("query").onkeydown=e=>{if(e.key==="Enter")searchSongs()};
+
+document.getElementById("openSpotifySearch").onclick=()=>{document.getElementById("searchPanel").open=true;document.getElementById("query").focus()};
+
+async function importLikedSongs(){let btn=document.getElementById("importButton"),status=document.getElementById("importStatus"),bar=document.getElementById("importProgress");btn.disabled=true;status.textContent="Importing your Liked Songs...";try{let all=[],offset=0,total=0;do{let p=await spotifyRequest("/me/tracks?limit=50&offset="+offset);total=p.total||0;all.push(...(p.items||[]).map(x=>x.track).filter(x=>x?.id).map(normaliseSpotify));offset+=p.items?.length||0;bar.style.width=(total?Math.min(100,all.length/total*100):100)+"%";status.textContent="Imported "+all.length+" of "+total+" songs...";if(!p.items?.length)break}while(offset<total);data.spotifyLiked=all;save();render();status.textContent="Imported "+all.length+" Liked Songs.";discoveryPools.delete(activeProfileId);if(currentMode==="forYou")recommend()}catch(e){status.textContent=e.message}finally{btn.disabled=!spotifyToken()}}
+
+document.getElementById("importButton").onclick=importLikedSongs;
+
+function editRating(i){let r=data.ratings[i],n=prompt("Change rating for "+r.title+" (1–100):",r.score);if(n===null)return;n=Number(n);if(!Number.isInteger(n)||n<1||n>100){alert("Enter a whole number from 1 to 100.");return}r.score=n;save();render()}
+
+function rowHTML(r,i){return'<div class="history"><div class="history-main"><strong>'+escapeHTML(r.title)+'</strong><small>'+escapeHTML(r.artist)+'</small></div><span class="score">'+Number(r.score||0)+'/100</span><button class="edit-rating" data-i="'+i+'">Edit</button></div>'}
+
+function attachEdits(el){el.querySelectorAll("[data-i]").forEach(b=>b.onclick=()=>editRating(Number(b.dataset.i)))}
+
+function render(){
+
+  let h=document.getElementById("history");
+
+  h.innerHTML=data.ratings.length?data.ratings.map(rowHTML).join(""):'<div class="empty">Your discoveries will appear here.</div>';
+
+  attachEdits(h);
+
+  let f=data.ratings.map((r,i)=>({r,i})).filter(x=>Number(x.r.score)>=80),fav=document.getElementById("favs");
+
+  fav.innerHTML=f.length?f.map(x=>rowHTML(x.r,x.i)).join(""):'<div class="empty">Rate a song 80 or higher to add it here.</div>';
+
+  attachEdits(fav);
+
+  let n=data.ratings.length,avg=n?data.ratings.reduce((s,r)=>s+Number(r.score||0),0)/n:0;
+
+  document.getElementById("total").textContent=n;
+
+  document.getElementById("average").textContent=n?avg.toFixed(1):"—";
+
+  let artists=artistProfile();
+
+  document.getElementById("taste").innerHTML=artists.filter(x=>x.average>=70).slice(0,10).map(x=>'<span class="tag">'+escapeHTML(x.name)+' · '+x.average.toFixed(1)+'</span>').join("")||'<p>Rate more songs to discover your strongest artists.</p>';
+
+  let bins=Array(10).fill(0);
+
+  data.ratings.forEach(r=>{let s=Number(r.score||0);if(s>=1&&s<=100)bins[Math.min(9,Math.ceil(s/10)-1)]++});
+
+  document.getElementById("breakdown").innerHTML=bins.map((x,i)=>'<p style="font-size:11px">'+(i*10+1)+'–'+((i+1)*10)+' — '+x+' songs</p>').join("");
+
+  document.getElementById("balance").innerHTML='<p style="font-size:11px">Taste-based recommendations: <strong>For You</strong></p><p style="font-size:11px">Broad catalog sampling: <strong>Music Discovery</strong></p>';
+
+  document.getElementById("profile").innerHTML='<p style="font-size:11px;line-height:1.5">For You uses your imported Spotify Liked Songs and TuneTrail ratings to identify artists you already enjoy. the wider music catalog searches for those artists, then ranks candidates by how closely their artists match your listening and rating history. Music Discovery remains a separate random catalog mode. Previously known songs are skipped where possible. Duo Bracket continues to use both players’ submitted taste profiles.</p>';
+
+  document.getElementById("likedCount").textContent=data.spotifyLiked.length?data.spotifyLiked.length.toLocaleString()+" Spotify songs imported.":"No Spotify songs imported yet.";
+
+  renderProfileSelector();
+
+  renderGreeting();
+
+}
+
+function showTab(tab){document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===tab));render();if(tab==="duo"&&duoRoomCode)duoRefreshRoom()}
+
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+document.getElementById("profileSelect").onchange=e=>switchProfile(e.target.value);
+
+document.getElementById("addProfileButton").onclick=addProfile;
+
+document.getElementById("saveGreetingButton").onclick=saveGreeting;
+
+function updateConnectionUI(){let connected=!!spotifyToken()?.access_token;document.getElementById("connectionDot").classList.toggle("on",connected);document.getElementById("connectionText").textContent=connected?"Spotify connected":"Not connected";document.getElementById("connectButton").textContent=connected?"Reconnect Spotify":"Connect Spotify";document.getElementById("importButton").disabled=!connected;document.getElementById("disconnectButton").disabled=!connected}
+
+document.getElementById("connectButton").onclick=connectSpotify;
+
+document.getElementById("disconnectButton").onclick=()=>{if(!confirm("Disconnect Spotify from this profile?"))return;activeProfile().token=null;persistProfiles();updateConnectionUI();document.getElementById("title").textContent="Finding your next song...";updateSongLinks(null)};
+
+function exportData(){let b={format:"TuneTrail profile backup",version:8,profileName:activeProfile().name,exportedAt:new Date().toISOString(),...data},blob=new Blob([JSON.stringify(b,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="tunetrail-backup.json";a.click();URL.revokeObjectURL(url)}
+
+document.getElementById("exportButton").onclick=exportData;
+
+document.getElementById("importFile").onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.ratings))throw Error();if(confirm("Replace this profile's TuneTrail data with the backup?")){data=cleanData(x);save();render();alert("Backup restored.")}}catch(err){alert("That backup could not be read.")}e.target.value=""};
+
+/* DUO ROOM AND SHARED TOURNAMENT */
+
+function duoMessage(t,error=false){let e=document.getElementById("duoMessage");e.textContent=t;e.style.color=error?"#A94314":"#1554E8"}
+
+function duoSetBusy(v){duoBusy=v;["duoCreateButton","duoJoinButton","duoSaveSetupButton","duoReadyButton","duoGenerateButton"].forEach(id=>{let e=document.getElementById(id);if(e)e.disabled=v})}
+
+async function duoEnsureAuth(){if(!supabaseClient)throw Error("Supabase did not load. Refresh and try again.");let{data:{session},error}=await supabaseClient.auth.getSession();if(error)throw error;if(!session){let r=await supabaseClient.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}if(!session)throw Error("Could not start a room session.");return session}
+
+async function duoRpc(name,args){await duoEnsureAuth();let{data,error}=await supabaseClient.rpc(name,args);if(error)throw error;return Array.isArray(data)?data[0]:data}
+
+async function duoCreateRoom(){if(duoBusy)return;duoSetBusy(true);try{let name=(document.getElementById("duoNameCreate").value.trim()||activeProfile().greeting||"Player").slice(0,24),r=await duoRpc("create_duo_room",{p_display_name:name});if(!r?.room_code)throw Error("No room code was returned.");duoRoomCode=String(r.room_code).toUpperCase();duoRoomId=r.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("Room created. Send the code to the other phone.")}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
+
+async function duoJoinRoom(){if(duoBusy)return;duoSetBusy(true);try{let code=document.getElementById("duoJoinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==6)throw Error("Enter the complete six-character room code.");let name=(document.getElementById("duoNameJoin").value.trim()||activeProfile().greeting||"Player").slice(0,24),r=await duoRpc("join_duo_room",{p_room_code:code,p_display_name:name});if(!r)throw Error("Could not join room.");duoRoomCode=String(r.room_code||code).toUpperCase();duoRoomId=r.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("You're in! The room is shared.")}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
+
+async function duoEnterConnected(){document.getElementById("duoRoomPanel").hidden=true;document.getElementById("duoConnectedPanel").hidden=false;document.getElementById("duoRoomCode").textContent=duoRoomCode;await duoRefreshRoom();if(duoPollHandle)clearInterval(duoPollHandle);duoPollHandle=setInterval(()=>{if(duoRoomCode&&!document.hidden)duoRefreshRoom()},4000)}
+
+async function duoGetRoom(){let r=await duoRpc("get_duo_room",{p_room_code:duoRoomCode});if(!r)throw Error("Room not found.");return r}
+
+async function duoSaveState(state){state.updated_at=new Date().toISOString();let{error}=await supabaseClient.rpc("save_duo_tournament",{p_room_code:duoRoomCode,p_tournament_state:state});if(error)throw error;duoLastState=state}
+
+async function duoRefreshRoom(){if(!duoRoomCode||!supabaseClient)return;try{let r=await duoGetRoom(),players=r.players||r.members||[],state=r.tournament_state||{};duoLastState=state;duoRoomId=r.room_id||duoRoomId;document.getElementById("duoRoomStatus").textContent=players.length>=2?"Both players are in the room.":"Waiting for the second player...";document.getElementById("duoPlayers").innerHTML=players.map(p=>'<div class="duo-player">♫ '+escapeHTML(p.display_name||"Player")+'</div>').join("")||"No players listed.";document.getElementById("duoSetupPanel").hidden=players.length<2;if(state.size)document.getElementById("duoSize").value=String(state.size);renderDuoState(state,players)}catch(e){document.getElementById("duoRoomStatus").textContent=e.message}}
+
+function duoReadyPlayers(state){return state.ready&&typeof state.ready==="object"?state.ready:{}}
+
+function duoTasteProfile(){let liked=likedArtists().sort((a,b)=>b.count-a.count).slice(0,30).map(a=>({name:a.name,count:a.count}));let rated=artistProfile().filter(a=>a.average>=70).sort((a,b)=>(b.average*b.count)-(a.average*a.count)).slice(0,20).map(a=>({name:a.name,average:Math.round(a.average),count:a.count}));return{likedArtists:liked,ratedArtists:rated,likedSongCount:data.spotifyLiked.length,ratedSongCount:data.ratings.length,submittedAt:new Date().toISOString()}}
+
+function renderDuoState(state,players=[]){let ready=duoReadyPlayers(state),entries=Object.values(ready).filter(x=>x?.ready),count=entries.length,tasteCount=entries.filter(x=>x.taste).length;document.getElementById("duoReadyStatus").textContent=count+" of 2 histories submitted · "+tasteCount+" of 2 taste profiles received.";document.getElementById("duoTournamentSummary").innerHTML=state.bracket?'<p><strong>'+escapeHTML(state.size)+'-song tournament.</strong></p><p>'+escapeHTML(state.status||"Playing")+'</p><p class="duo-small">'+tasteCount+'/2 taste profiles contributed to this room.</p>':'<p>No tournament has been generated yet.</p>';let champs=state.history||[];document.getElementById("duoChampions").innerHTML=champs.length?champs.slice().reverse().map(x=>'<div class="duo-player">🏆 '+escapeHTML(x.title)+' — '+escapeHTML(x.artist)+'<div class="duo-small">'+escapeHTML(x.date||"")+'</div></div>').join(""):'<p>No champions yet. Your first winner will appear here.</p>';document.getElementById("openBracketButton").style.display=state.bracket?"block":"none";renderDuoMatch(state);if(document.getElementById("bracketModal").classList.contains("open"))renderFullBracket(state)}
+
+async function duoSaveSetup(){if(duoBusy||!duoRoomCode)return;duoSetBusy(true);try{let r=await duoGetRoom(),state=r.tournament_state||{};state.size=Number(document.getElementById("duoSize").value);state.status=state.bracket?"Tournament active":"setup";state.ready=state.ready||{};await duoSaveState(state);document.getElementById("duoSetupStatus").textContent="Tournament size shared with both phones.";await duoRefreshRoom()}catch(e){document.getElementById("duoSetupStatus").textContent=e.message}finally{duoSetBusy(false)}}
+
+async function duoFingerprint(){let set=new Set();data.spotifyLiked.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.ratings.forEach(s=>{if(s.id)set.add("id:"+s.id);set.add("key:"+trackKey(s))});data.seen.forEach(id=>set.add("id:"+id));let m=meta();m.recentTrackIds.forEach(id=>set.add("id:"+id));m.recentTrackKeys.forEach(k=>set.add("key:"+k));let hashes=[];for(let value of set){let digest=await sha256(value);hashes.push(Array.from(new Uint8Array(digest)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return hashes}
+
+function duoSubmitReady(){return duoSubmitReadyImpl()}
+
+async function duoSubmitReadyImpl(){if(duoBusy)return;duoSetBusy(true);try{if(!data.spotifyLiked.length)throw Error("Import your Spotify Liked Songs first in Settings.");let r=await duoGetRoom(),state=r.tournament_state||{},session=await duoEnsureAuth(),hashes=await duoFingerprint(),taste=duoTasteProfile();state.ready=state.ready||{};state.ready[session.user.id]={ready:true,hashes,taste,submitted_at:new Date().toISOString(),display_name:activeProfile().greeting||"Player"};state.size=Number(document.getElementById("duoSize").value);await duoSaveState(state);document.getElementById("duoReadyStatus").textContent="Your taste profile and known-song history were submitted. Waiting for your partner.";await duoRefreshRoom()}catch(e){document.getElementById("duoReadyStatus").textContent=e.message}finally{duoSetBusy(false)}}
+
+async function duoSongFingerprints(s){let values=["id:"+s.id,"key:"+trackKey(s)],out=[];for(let v of values){let d=await sha256(v);out.push(Array.from(new Uint8Array(d)).map(x=>x.toString(16).padStart(2,"0")).join(""))}return out}
+
+function duoCombinedTaste(ready){let map=new Map();Object.values(ready).filter(x=>x?.ready&&x.taste).forEach((entry,playerIndex)=>{let taste=entry.taste||{};(taste.likedArtists||[]).forEach(a=>{if(!a?.name)return;let k=a.name.toLowerCase(),x=map.get(k)||{name:a.name,weight:0,players:new Set()};x.weight+=Math.min(8,Math.sqrt(Math.max(1,Number(a.count)||1)))*1.25;x.players.add(playerIndex);map.set(k,x)});(taste.ratedArtists||[]).forEach(a=>{if(!a?.name)return;let k=a.name.toLowerCase(),x=map.get(k)||{name:a.name,weight:0,players:new Set()};let avg=Math.max(0,Math.min(100,Number(a.average)||0)),count=Math.max(1,Number(a.count)||1);x.weight+=(avg/100)*Math.min(10,Math.sqrt(count))*2.2;x.players.add(playerIndex);map.set(k,x)})});return Array.from(map.values()).map(x=>({...x,playersCount:x.players.size,score:x.weight+(x.players.size>1?3:0)})).sort((a,b)=>b.score-a.score)}
+
+function duoLearningArtists(state){let counts={};(state.sharedPreferences||[]).forEach(x=>{let k=String(x.artist||"").toLowerCase();if(!k)return;counts[k]=(counts[k]||0)+Number(x.wins||0)*2+Number(x.advances||0)});return counts}
+
+function duoBuildSearchPlans(ready,state){let combined=duoCombinedTaste(ready),learning=duoLearningArtists(state),plans=[];combined.forEach(a=>{let boost=learning[a.name.toLowerCase()]||0;plans.push({query:quoteArtist(a.name),artist:a.name,weight:a.score+boost,type:"taste",players:a.playersCount})});Object.keys(learning).sort((a,b)=>learning[b]-learning[a]).slice(0,8).forEach(k=>{if(!combined.some(a=>a.name.toLowerCase()===k))plans.push({query:quoteArtist(k),artist:k,weight:learning[k]+1,type:"shared-favorite",players:0})});return{plans:plans.sort((a,b)=>b.weight-a.weight),combined}}
+
+function duoArtistMatch(song,artist){let target=String(artist||"").toLowerCase();return String(song.artist||"").toLowerCase().split(/\s*,\s*/).some(n=>n===target||n.includes(target)||target.includes(n))}
+
+function duoRecalculateSharedLearning(state){
+
+ let b=state.bracket;
+
+ if(!b)return;
+
+ if(!Array.isArray(b.learningBase))b.learningBase=Array.isArray(state.sharedPreferences)?JSON.parse(JSON.stringify(state.sharedPreferences)):[];
+
+ let rebuilt=JSON.parse(JSON.stringify(b.learningBase));
+
+ function add(song,field,amount){
+
+  if(!song||!song.artist)return;
+
+  String(song.artist).split(/\s*,\s*/).filter(Boolean).forEach(name=>{
+
+   let key=name.toLowerCase(),entry=rebuilt.find(x=>String(x.artist||"").toLowerCase()===key);
+
+   if(!entry){entry={artist:name,wins:0,advances:0};rebuilt.push(entry)}
+
+   entry[field]=(Number(entry[field])||0)+amount;
+
+  });
+
+ }
+
+ b.rounds.forEach(round=>round.forEach(match=>{if(match.winner)add(match.winner,"advances",1)}));
+
+ if(b.champion)add(b.champion,"wins",1);
+
+ state.sharedPreferences=rebuilt;
+
+}
+
+async function duoGenerate(){if(duoBusy)return;duoSetBusy(true);document.getElementById("duoGenerateStatus").textContent="Combining both music profiles and searching the music catalog...";try{let r=await duoGetRoom(),state=r.tournament_state||{},ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);if(keys.length<2)throw Error("Both players must submit their music profiles first.");if(keys.some(k=>!ready[k].taste))throw Error("Both players need to submit updated taste profiles. Tap Submit my taste & history on both phones.");let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),size=Number(state.size||document.getElementById("duoSize").value),{plans,combined}=duoBuildSearchPlans(ready,state),found=new Map(),searchPlans=plans.slice(0,24),broad=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:world-music"]),queryList=[...searchPlans,...broad.map(query=>({query,type:"broad",weight:0}))];for(let plan of queryList){let songs=[];try{songs=await searchMusicCatalog(plan.query,10)}catch(e){continue}for(let s of songs){if(!s.id||found.has(s.id))continue;let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;if(alreadySeen(s))continue;let matching=combined.filter(a=>duoArtistMatch(s,a.name)),matchScore=matching.reduce((sum,a)=>sum+a.score,0),learned=(state.sharedPreferences||[]).filter(a=>duoArtistMatch(s,a.artist)).reduce((sum,a)=>sum+(Number(a.wins)||0)*2+(Number(a.advances)||0),0),score=plan.type==="taste"?plan.weight+matchScore+learned:matchScore+learned;found.set(s.id,{song:s,score,plan:plan.query})}if(found.size>=size*3)break}let candidates=Array.from(found.values()).sort((a,b)=>b.score-a.score),high=candidates.filter(x=>x.score>0),rest=shuffle(candidates.filter(x=>x.score<=0)),pool=shuffle([...high.slice(0,Math.ceil(size*1.5)),...rest]);if(pool.length<size)throw Error("The music catalog only returned "+pool.length+" eligible songs. Try again after both players import their latest Liked Songs.");let chosen=pool.slice(0,size),round=[];for(let i=0;i<chosen.length;i+=2)round.push({id:"m1-"+(i/2),a:chosen[i].song,b:chosen[i+1].song,winner:null});state.size=size;state.status="Tournament in progress";state.bracket={rounds:[round],roundIndex:0,matchIndex:0,champion:null,started_at:new Date().toISOString(),tasteArtists:combined.slice(0,20).map(a=>a.name),learningBase:JSON.parse(JSON.stringify(state.sharedPreferences||[]))};state.history=state.history||[];duoRecalculateSharedLearning(state);await duoSaveState(state);document.getElementById("duoGenerateStatus").textContent="Tournament generated using both players' taste profiles.";await duoRefreshRoom()}catch(e){document.getElementById("duoGenerateStatus").textContent=e.message}finally{duoSetBusy(false)}}
+
+function currentDuoMatch(state){let b=state.bracket;if(!b||!b.rounds)return null;let round=b.rounds[b.roundIndex];return round?.[b.matchIndex]||null}
+
+function renderDuoMatch(state){let box=document.getElementById("duoMatchArea"),b=state.bracket;if(!b){box.innerHTML='<p>Once both players are ready, generate your bracket here.</p>';return}if(b.champion){box.innerHTML='<div class="duo-card"><div class="round-label">TOURNAMENT CHAMPION</div>'+duoSongHTML(b.champion,"🏆")+'<p>Congratulations! This is your shared champion.</p><button class="secondary" onclick="openFullBracket()">Review or edit the bracket</button></div>';return}let m=currentDuoMatch(state);if(!m){box.innerHTML="<p>Loading the next matchup...</p>";return}let round=b.roundIndex+1,match=b.matchIndex+1,total=b.rounds[b.roundIndex].length;box.innerHTML='<div class="round-label">ROUND '+round+' · MATCH '+match+' OF '+total+'</div>'+duoSongHTML(m.a,"A")+duoSongHTML(m.b,"B")+'<p class="duo-small">Listen to both songs, discuss them, and make one shared decision. Either player can submit the winner.</p><button class="winner-button" data-winner="a">Advance '+escapeHTML(m.a.title)+'</button><button class="winner-button orange" data-winner="b">Advance '+escapeHTML(m.b.title)+'</button><button class="secondary" onclick="openFullBracket()">⛶ View Full Bracket & Edit</button><p class="duo-small">The first submitted decision becomes the shared result for both phones.</p>';box.querySelectorAll("[data-winner]").forEach(btn=>btn.onclick=()=>duoChooseWinner(btn.dataset.winner))}
+
+function duoSongHTML(s,label){return'<div class="duo-song"><img src="'+escapeHTML(s.artwork||"")+'" alt=""><div><strong>'+label+'. '+escapeHTML(s.title)+'</strong><small>'+escapeHTML(s.artist)+'</small><a href="'+safeSpotifyLink(s)+'" target="_blank" rel="noopener">Listen in Spotify ↗</a></div></div>'}
+
+async function duoChooseWinner(which){if(duoBusy)return;duoSetBusy(true);try{let r=await duoGetRoom(),state=r.tournament_state||{},b=state.bracket,m=currentDuoMatch(state);if(!m)throw Error("No active matchup.");if(m.winner)throw Error("This matchup already has a shared winner.");m.winner=which==="a"?m.a:m.b;m.winner_side=which;m.decided_at=new Date().toISOString();let round=b.rounds[b.roundIndex];if(b.matchIndex<round.length-1)b.matchIndex++;else{let winners=round.map(x=>x.winner).filter(Boolean);if(winners.length===1){b.champion=winners[0];state.status="Complete";state.history=state.history||[];state.history.push({title:b.champion.title,artist:b.champion.artist,artwork:b.champion.artwork,link:b.champion.link,date:new Date().toLocaleDateString(),tournament_id:b.started_at})}else{let next=[];for(let i=0;i<winners.length;i+=2)next.push({id:"r"+(b.roundIndex+2)+"-"+(i/2),a:winners[i],b:winners[i+1],winner:null});b.rounds.push(next);b.roundIndex++;b.matchIndex=0}}duoRecalculateSharedLearning(state);await duoSaveState(state);await duoRefreshRoom()}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
+
+/* FULL BRACKET VIEW AND EDITING */
+
+function openFullBracket(){let modal=document.getElementById("bracketModal");modal.classList.add("open");document.body.style.overflow="hidden";bracketSelected=null;duoGetRoom().then(r=>renderFullBracket(r.tournament_state||{})).catch(e=>{document.getElementById("bracketBoard").innerHTML='<div class="bracket-empty">'+escapeHTML(e.message)+'</div>'})}
+
+function closeFullBracket(){document.getElementById("bracketModal").classList.remove("open");document.body.style.overflow="hidden";bracketSelected=null}
+
+document.getElementById("openBracketButton").onclick=openFullBracket;
+
+document.getElementById("closeBracketButton").onclick=closeFullBracket;
+
+function bracketRoundName(index,total){if(index===total-1)return"Championship";if(index===total-2)return"Semifinals";if(index===total-3)return"Quarterfinals";return"Round "+(index+1)}
+
+function renderFullBracket(state){let board=document.getElementById("bracketBoard"),b=state.bracket;if(!b||!Array.isArray(b.rounds)){board.innerHTML='<div class="bracket-empty">No tournament has been generated yet.</div>';return}let rounds=b.rounds,total=rounds.length;document.getElementById("bracketSubtitle").textContent=(state.size||"")+'-song tournament · Tap any matchup to edit winners or replace songs · Scroll sideways for later rounds';board.innerHTML=rounds.map((round,ri)=>'<div class="bracket-round"><div class="bracket-round-title">'+bracketRoundName(ri,total)+'</div>'+round.map((m,mi)=>{let selected=bracketSelected&&bracketSelected.ri===ri&&bracketSelected.mi===mi;return'<div class="bracket-match '+(m.winner?'done ':'')+(selected?'selected':'')+'" data-ri="'+ri+'" data-mi="'+mi+'"><div class="bracket-match-head"><span>MATCH '+(mi+1)+'</span><span>'+(m.winner?'✓ DECIDED':'UPCOMING')+'</span></div>'+bracketTeamHTML(m.a,m.winner&&sameSong(m.winner,m.a),"A")+bracketTeamHTML(m.b,m.winner&&sameSong(m.winner,m.b),"B")+'</div>'}).join("")+'</div>').join("");board.querySelectorAll(".bracket-match").forEach(el=>el.onclick=()=>{bracketSelected={ri:Number(el.dataset.ri),mi:Number(el.dataset.mi)};renderFullBracket(state);renderBracketEditor(state)});renderBracketEditor(state)}
+
+function sameSong(a,b){return !!a&&!!b&&(String(a.id||"")===String(b.id||"")||trackKey(a)===trackKey(b))}
+
+function bracketTeamHTML(song,isWinner,side){return'<div class="bracket-team '+(isWinner?'winner':'')+'"><img src="'+escapeHTML(song?.artwork||"")+'" alt=""><span>'+escapeHTML(song?.title||"TBD")+'</span><span class="seed">'+(isWinner?'✓':side)+'</span></div>'}
+
+function renderBracketEditor(state){let box=document.getElementById("bracketEdit"),b=state.bracket;if(!bracketSelected||!b){box.innerHTML='<h3>Select a matchup</h3><p>Tap a matchup above to change its winner or replace a song.</p><div id="bracketBusy"></div>';return}let {ri,mi}=bracketSelected,m=b.rounds[ri]?.[mi];if(!m){box.innerHTML="<p>That matchup is no longer available. Refresh the bracket.</p>";return}let decided=m.winner,roundName=bracketRoundName(ri,b.rounds.length);box.innerHTML='<h3>'+roundName+' · Match '+(mi+1)+'</h3><p>'+(decided?'Current winner: '+escapeHTML(decided.title)+'. You can change this decision.':'Choose which song advances, or replace a song before deciding.')+'</p><div class="bracket-edit-actions"><button data-edit-winner="a">Advance Song A</button><button data-edit-winner="b">Advance Song B</button><button class="orange" data-replace="a">↻ Replace Song A</button><button class="orange" data-replace="b">↻ Replace Song B</button></div><div id="bracketBusy"></div>';box.querySelectorAll("[data-edit-winner]").forEach(btn=>btn.onclick=()=>bracketChangeWinner(ri,mi,btn.dataset.editWinner));box.querySelectorAll("[data-replace]").forEach(btn=>btn.onclick=()=>bracketReplaceSong(ri,mi,btn.dataset.replace))}
+
+async function bracketChangeWinner(ri,mi,side){if(bracketActionBusy)return;bracketActionBusy=true;setBracketBusy("Saving shared decision...");try{let r=await duoGetRoom(),state=r.tournament_state||{},b=state.bracket,m=b?.rounds?.[ri]?.[mi];if(!m)throw Error("Matchup not found.");let winner=side==="a"?m.a:m.b;if(m.winner&&sameSong(m.winner,winner)){setBracketBusy("That song is already the winner.");return}if(ri<b.rounds.length-1){if(!confirm("Changing this winner will reset all later-round decisions and rebuild the later matchups. Continue?"))return}let oldChampion=b.champion;m.winner=winner;m.winner_side=side;m.decided_at=new Date().toISOString();rebuildBracketAfterEdit(state,ri);if(oldChampion){let h=state.history||[];let last=h[h.length-1];if(last&&(last.tournament_id===b.started_at||(last.title===oldChampion.title&&last.artist===oldChampion.artist)))h.pop();state.history=h}duoRecalculateSharedLearning(state);await duoSaveState(state);await duoRefreshRoom();setBracketBusy("Winner updated. Later rounds have been rebuilt.");}catch(e){setBracketBusy(e.message)}finally{bracketActionBusy=false}}
+
+function rebuildBracketAfterEdit(state,roundIndex){let b=state.bracket;if(!b)return;b.rounds=b.rounds.slice(0,roundIndex+1);b.champion=null;for(let i=roundIndex;i<b.rounds.length;i++){let round=b.rounds[i];if(!round.every(m=>m.winner)){b.rounds=b.rounds.slice(0,i+1);b.roundIndex=i;b.matchIndex=round.findIndex(m=>!m.winner);if(b.matchIndex<0)b.matchIndex=0;state.status="Tournament in progress";return}let winners=round.map(m=>m.winner);if(winners.length===1){b.champion=winners[0];b.roundIndex=i;b.matchIndex=0;state.status="Complete";state.history=state.history||[];state.history.push({title:b.champion.title,artist:b.champion.artist,artwork:b.champion.artwork,link:b.champion.link,date:new Date().toLocaleDateString(),tournament_id:b.started_at});return}let next=[];for(let j=0;j<winners.length;j+=2)next.push({id:"edit-r"+(i+2)+"-"+(j/2),a:winners[j],b:winners[j+1],winner:null});b.rounds.push(next)}let last=b.rounds.length-1;b.roundIndex=last;b.matchIndex=0;state.status="Tournament in progress"}
+
+function setBracketBusy(message){let e=document.getElementById("bracketBusy");if(e)e.textContent=message||""}
+
+function collectBracketSongs(b){let all=[];if(!b?.rounds)return all;b.rounds.forEach(round=>round.forEach(m=>{[m.a,m.b].forEach(s=>{if(s&&!all.some(x=>sameSong(x,s)))all.push(s)})}));return all}
+
+async function bracketReplaceSong(ri,mi,side){if(bracketActionBusy)return;bracketActionBusy=true;setBracketBusy("Finding a fresh song neither of you has submitted...");try{let r=await duoGetRoom(),state=r.tournament_state||{},b=state.bracket,m=b?.rounds?.[ri]?.[mi];if(!m)throw Error("Matchup not found.");let ready=duoReadyPlayers(state),keys=Object.keys(ready).filter(k=>ready[k]?.ready);if(keys.length<2)throw Error("Both players' profiles must be submitted to check known-song exclusions.");let excluded=new Set(keys.flatMap(k=>ready[k].hashes||[])),existing=collectBracketSongs(b),old=side==="a"?m.a:m.b,other=side==="a"?m.b:m.a,plans=duoBuildSearchPlans(ready,state).plans.slice(0,18),broad=shuffle([...DISCOVERY_SEARCHES,...DECADES.map(x=>x.query),"year:1970-1979","genre:folk","genre:metal","genre:punk","genre:latin","genre:world-music"]).map(query=>({query,type:"broad",weight:0})),queries=[...plans,...broad],candidates=new Map();for(let plan of queries){let songs=[];try{songs=await searchMusicCatalog(plan.query,10)}catch(e){continue}for(let s of songs){if(!s.id||sameSong(s,old)||sameSong(s,other)||existing.some(x=>sameSong(x,s))||candidates.has(s.id))continue;let fp=await duoSongFingerprints(s);if(fp.some(x=>excluded.has(x)))continue;if(alreadySeen(s))continue;let combined=duoCombinedTaste(ready),match=combined.filter(a=>duoArtistMatch(s,a.name)).reduce((sum,a)=>sum+a.score,0),learn=(state.sharedPreferences||[]).filter(a=>duoArtistMatch(s,a.artist)).reduce((sum,a)=>sum+(Number(a.wins)||0)*2+(Number(a.advances)||0),0);candidates.set(s.id,{song:s,score:match+learn+(plan.weight||0)+Math.random()*1.5})}if(candidates.size>=25)break}let list=Array.from(candidates.values()).sort((a,b)=>b.score-a.score);if(!list.length)throw Error("No eligible replacement was found. Try again or import both players' latest Liked Songs.");let replacement=list[0].song;if(!confirm('Replace "'+old.title+'" with "'+replacement.title+'" by '+replacement.artist+'? This will reset later-round decisions if this matchup has already advanced.'))return;if(ri<b.rounds.length-1&&b.rounds.slice(ri+1).some(round=>round.some(x=>x.winner))){if(!confirm("This change affects later rounds. Their decisions will be cleared and rebuilt. Continue?"))return}if(side==="a")m.a=replacement;else m.b=replacement;m.winner=null;m.winner_side=null;m.decided_at=null;rebuildBracketAfterEdit(state,ri);duoRecalculateSharedLearning(state);await duoSaveState(state);await duoRefreshRoom();setBracketBusy("Song replaced. The shared bracket has been updated.");}catch(e){setBracketBusy(e.message)}finally{bracketActionBusy=false}}
+
+async function duoCopyCode(){try{await navigator.clipboard.writeText(duoRoomCode);duoMessage("Invite code copied: "+duoRoomCode)}catch(e){duoMessage("Your invite code is "+duoRoomCode)}}
+
+function duoLeaveRoom(){if(!confirm("Leave this room on this device? The room remains available to the other player."))return;if(duoPollHandle)clearInterval(duoPollHandle);duoPollHandle=null;duoRoomCode="";duoRoomId="";duoLastState=null;localStorage.removeItem("tunetrail-duo-room-code");localStorage.removeItem("tunetrail-duo-room-id");document.getElementById("duoConnectedPanel").hidden=true;document.getElementById("duoRoomPanel").hidden=false;closeFullBracket();duoMessage("You left the room on this device.")}
+
+document.getElementById("duoCreateButton").onclick=duoCreateRoom;
+
+document.getElementById("duoJoinButton").onclick=duoJoinRoom;
+
+document.getElementById("duoSaveSetupButton").onclick=duoSaveSetup;
+
+document.getElementById("duoReadyButton").onclick=duoSubmitReady;
+
+document.getElementById("duoGenerateButton").onclick=duoGenerate;
+
+document.getElementById("duoCopyButton").onclick=duoCopyCode;
+
+document.getElementById("duoLeaveButton").onclick=duoLeaveRoom;
+
+document.getElementById("duoJoinCode").oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
+
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&duoRoomCode)duoRefreshRoom()});
+
+document.getElementById("themeSelect").addEventListener("change",e=>applyTheme(e.target.value,true));
+document.getElementById("updatesButton").onclick=openUpdates;document.getElementById("aboutUpdatesButton").onclick=openUpdates;document.getElementById("updatesCloseButton").onclick=closeUpdates;document.getElementById("updatesModal").addEventListener("click",e=>{if(e.target.id==="updatesModal")closeUpdates()});
+async function startApp(){renderUpdates();renderProfileSelector();renderGreeting();updateConnectionUI();render();await handleSpotifyCallback();updateConnectionUI();render();await recommend();if(localStorage.getItem(UPDATES_SEEN_KEY)!==TUNETRAIL_RELEASES[0].version)openUpdates();let saved=localStorage.getItem("tunetrail-duo-room-code");if(saved){duoRoomCode=saved;duoRoomId=localStorage.getItem("tunetrail-duo-room-id")||"";try{await duoEnsureAuth();await duoEnterConnected()}catch(e){duoRoomCode="";duoMessage("Your previous room session could not be restored. Join again with the invite code.")}}}
+
+
+
+// Turn leading button symbols into high-contrast icon chips. A mutation observer
+// also handles buttons rendered later (for example, Duo Mode and bracket actions).
+function decorateButtonIcons(root=document){
+  const symbols=/^[\s]*([\p{S}\p{Emoji_Presentation}])([\s]*)/u;
+  const buttons=[...(root.matches?.('button')?[root]:[]),...(root.querySelectorAll?.('button')||[])];
+  buttons.forEach(button=>{
+    if(button.querySelector(':scope > .button-icon')) return;
+    const node=Array.from(button.childNodes).find(n=>n.nodeType===Node.TEXT_NODE && n.textContent.trim());
+    if(!node) return;
+    const match=node.textContent.match(symbols);
+    if(!match) return;
+    const leading=node.textContent.slice(0,match.index+match[0].indexOf(match[1]));
+    const trailing=node.textContent.slice(leading.length+match[1].length);
+    const icon=document.createElement('span');
+    icon.className='button-icon';
+    icon.setAttribute('aria-hidden','true');
+    icon.textContent=match[1];
+    node.textContent=leading+trailing;
+    button.insertBefore(icon,node);
+  });
+}
+decorateButtonIcons();
+const buttonIconObserver=new MutationObserver(records=>{
+  for(const record of records){
+    if(record.type==='childList'){
+      const target=record.target;
+      const button=target.nodeType===Node.ELEMENT_NODE?target.closest('button'):target.parentElement?.closest('button');
+      if(button) decorateButtonIcons(button);
+      record.addedNodes.forEach(node=>{
+        if(node.nodeType===Node.ELEMENT_NODE && !node.closest?.('button')) decorateButtonIcons(node);
+      });
+    }
+  }
+});
+buttonIconObserver.observe(document.body,{childList:true,subtree:true});
+
+startApp();
+
+</script>
+
+</body>
+
+</html>
