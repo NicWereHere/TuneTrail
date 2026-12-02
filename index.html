@@ -1704,6 +1704,44 @@ input,select,textarea,.search,.greeting-input,.duo-input,.duo-select,.profile-se
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
 </style>
 
+
+<style id="tunetrail-home-screen-polish">
+/* Main-screen polish: brighter workshop sign, more vivid header mark, tactile buttons. */
+.tt-motorworks-sign { filter: drop-shadow(0 2px 5px #f0bd4b66); }
+.brand .logo-mark {
+  background: linear-gradient(145deg,#f5fbff 0%,#bce7ff 48%,#69b9ed 100%) !important;
+  border: 2px solid #68b8e9 !important;
+  box-shadow: 0 0 0 2px #ffffffb8, 0 5px 0 #2879b5, 0 8px 18px #278bd966 !important;
+}
+.brand .logo-mark img { filter: saturate(1.22) contrast(1.06); }
+.brand-name { color:#173b59 !important; text-shadow: 0 1px 0 #fff, 0 2px 9px #61b8ed55 !important; }
+.brand-name span { color:#078bd2 !important; }
+.brand-stripe { height:4px !important; background:linear-gradient(90deg,#38bdf8,#087bc2,#f4b942) !important; box-shadow:0 1px 5px #38a9e866; }
+button.primary, button.generate-button, button.winner-button, button.updates-close, nav button.active {
+  color:#fff !important; text-shadow:0 1px 1px #17334f, 0 0 8px #ffffff35 !important;
+  border:1px solid #ffffff70 !important;
+  box-shadow:0 3px 0 #174d78, 0 6px 13px #153c5b35, inset 0 1px 0 #ffffff55 !important;
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+}
+button.secondary, button.small-button, button.mode-button, button.updates-button, nav button {
+  text-shadow:0 1px 1px #132b4050 !important;
+  box-shadow:0 2px 0 #173b5940, inset 0 1px 0 #ffffff55 !important;
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease !important;
+}
+button.primary:hover, button.generate-button:hover, button.winner-button:hover, nav button:hover, button.secondary:hover, button.mode-button:hover {
+  filter:brightness(1.09) saturate(1.12); transform:translateY(-2px);
+  box-shadow:0 5px 0 #174d7866, 0 9px 16px #153c5b28, inset 0 1px 0 #ffffff70 !important;
+}
+button.primary:active, button.generate-button:active, button.winner-button:active, button.secondary:active, button.mode-button:active, nav button:active {
+  transform:translateY(1px) scale(.985); box-shadow:0 1px 0 #173b5966, inset 0 1px 2px #102a4030 !important;
+}
+@media (prefers-reduced-motion:no-preference) {
+  .brand .logo-mark { animation:tt-logo-arrive .65s ease-out both; }
+  @keyframes tt-logo-arrive { from{transform:translateY(-3px) scale(.94);filter:brightness(1.2)} to{transform:translateY(0) scale(1);filter:brightness(1)} }
+}
+@media (prefers-reduced-motion:reduce) { button, .brand .logo-mark { transition:none !important; animation:none !important; } }
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -3054,7 +3092,7 @@ function carPaint(){try{return col(localStorage.getItem(key()+'-car'),'#df4358')
 <g fill="#d9e8e7" opacity=".35"><path d="M452 168H538V224H452Z"/><path d="M552 168H638V224H552Z"/><path d="M652 168H738V224H652Z"/></g>
 <path d="M445 305H745" stroke="#182632" stroke-width="12"/>
 <!-- wall sign -->
-<g transform="translate(470 122)"><rect width="260" height="35" rx="5" fill="#152431" stroke="#e6bd65" stroke-width="2"/><text x="130" y="23" text-anchor="middle" font-size="17" font-family="Arial,sans-serif" font-weight="900" letter-spacing="4" fill="#f6d37e">TUNETRAIL MOTOR WORKS</text></g>
+<g transform="translate(410 120)" class="tt-motorworks-sign"><rect width="380" height="40" rx="6" fill="#152431" stroke="#f0c45e" stroke-width="3"/><rect x="5" y="5" width="370" height="30" rx="3" fill="none" stroke="#f6d37e" stroke-opacity=".42" stroke-width="1"/><text x="190" y="26" text-anchor="middle" textLength="350" lengthAdjust="spacingAndGlyphs" font-size="18" font-family="Arial,sans-serif" font-weight="900" letter-spacing="2.2" fill="#fff0b8">TUNETRAIL MOTOR WORKS</text></g>
 <!-- left-side storage shelves with bottles and parts -->
 <g transform="translate(26 170)"><rect x="0" y="0" width="220" height="255" fill="#263743" stroke="#172631" stroke-width="9"/><path d="M0 76H220M0 157H220M0 238H220" stroke="#9aa6a8" stroke-width="8"/><path d="M8 82H212M8 163H212" stroke="#111e28" stroke-width="4"/>
  <g stroke="#111e28" stroke-width="3"><rect x="18" y="20" width="25" height="49" rx="5" fill="#bd6045"/><rect x="51" y="30" width="24" height="39" rx="4" fill="#d4a64f"/><rect x="85" y="15" width="30" height="54" rx="5" fill="#568c75"/><rect x="126" y="26" width="24" height="43" rx="4" fill="#648fa9"/><rect x="162" y="20" width="38" height="49" rx="5" fill="#a74b45"/>
