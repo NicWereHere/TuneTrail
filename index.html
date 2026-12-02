@@ -309,7 +309,144 @@ button:disabled .button-icon{opacity:.75}
 .settings-audio-toggle{display:flex;align-items:center;gap:9px;font-size:11px}
 .settings-audio-toggle input{width:17px;height:17px;accent-color:var(--blue)}
 @media(max-width:520px){.settings-layout{grid-template-columns:104px minmax(0,1fr);gap:7px}.settings-side-button{padding:9px 6px;gap:5px;font-size:10px}.settings-side-icon{width:17px;font-size:14px}.settings-panel .setting-card{padding:9px}.generate-button{font-size:16px;padding:15px}}
+/* ===== TuneTrail 3D BUTTONS ===== */
 
+.primary,
+.secondary,
+.small-button,
+.mode-button,
+.updates-button,
+.spotify-button,
+.winner-button,
+.bracket-close,
+.bracket-edit-actions button,
+.audio-preview button,
+#connectButton,
+#disconnectButton,
+#importButton,
+.generate-button,
+.updates-close {
+    border-radius: 12px;
+    box-shadow:
+        0 4px 0 rgba(0, 0, 0, 0.18),
+        0 7px 14px rgba(0, 0, 0, 0.10),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        filter 0.15s ease;
+}
+
+.primary:hover,
+.secondary:hover,
+.small-button:hover,
+.mode-button:hover,
+.updates-button:hover,
+.spotify-button:hover,
+.winner-button:hover,
+.generate-button:hover,
+.audio-preview button:hover {
+    filter: brightness(1.07);
+    transform: translateY(-2px);
+}
+
+.primary:active,
+.secondary:active,
+.small-button:active,
+.mode-button:active,
+.updates-button:active,
+.spotify-button:active,
+.winner-button:active,
+.generate-button:active,
+.audio-preview button:active {
+    transform: translateY(2px) scale(0.99);
+    box-shadow:
+        0 1px 0 rgba(0, 0, 0, 0.18),
+        inset 0 2px 4px rgba(0, 0, 0, 0.12);
+}
+
+
+/* ===== RAINBOW THEME ===== */
+
+:root[data-theme="rainbow"] {
+    --bg: #11121D;
+    --panel: #1C1D2B;
+    --panel2: #292A3D;
+    --text: #F8F7FF;
+    --muted: #B6B4C8;
+    --blue: #9B8CFF;
+    --orange: #FF8B7B;
+    --line: #3D3E55;
+    --spotify: #1DB954;
+}
+
+:root[data-theme="rainbow"] body {
+    background:
+        radial-gradient(ellipse at top left, #45205A55, transparent 45%),
+        radial-gradient(ellipse at top right, #123E6655, transparent 45%),
+        var(--bg);
+}
+
+:root[data-theme="rainbow"] nav {
+    background: #1C1D2BF2;
+}
+
+:root[data-theme="rainbow"] .primary,
+:root[data-theme="rainbow"] .generate-button,
+:root[data-theme="rainbow"] .winner-button,
+:root[data-theme="rainbow"] .updates-close {
+    background: linear-gradient(
+        110deg,
+        #FF4D6D,
+        #FF9F43,
+        #FFE66D,
+        #4CD964,
+        #36C5F0,
+        #9B5DE5
+    );
+    background-size: 200% 200%;
+    color: white;
+    border: 0;
+    animation: rainbowShift 6s ease infinite;
+    box-shadow:
+        0 5px 0 #171321,
+        0 9px 20px rgba(155, 93, 229, 0.25),
+        inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+@keyframes rainbowShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+:root[data-theme="rainbow"] .secondary,
+:root[data-theme="rainbow"] .small-button,
+:root[data-theme="rainbow"] .mode-button,
+:root[data-theme="rainbow"] .updates-button,
+:root[data-theme="rainbow"] .audio-preview button {
+    background: #292A3D;
+    color: #F8F7FF;
+    border-color: #65518D;
+}
+
+:root[data-theme="rainbow"] .mode-button.active {
+    background: linear-gradient(110deg, #FF4D6D, #9B5DE5, #36C5F0);
+    color: white;
+    border-color: transparent;
+}
+
+:root[data-theme="rainbow"] .button-icon {
+    background: #38334F;
+    color: white;
+    border-color: #7866A9;
+}
+
+:root[data-theme="rainbow"] .settings-side-button.active {
+    background: linear-gradient(110deg, #45205A, #193D59);
+    color: white;
+    border-color: #9B5DE5;
+}
 </style>
 
 </head>
@@ -425,7 +562,7 @@ button:disabled .button-icon{opacity:.75}
 </div>
 <div class="settings-panel-content" data-settings-panel="appearance">
 <div class="settings-panel-title">Appearance</div>
-<div class="stat setting-card"><strong>App appearance</strong><p>Choose a TuneTrail look. Your choice is saved on this browser and will still be here when you close and reopen it.</p><select class="profile-select" id="themeSelect" aria-label="Choose app theme"><option value="original">Original — Warm &amp; bright</option><option value="midnight">Midnight — Dark mode</option><option value="ocean">Ocean — Cool blue</option><option value="lavender">Lavender — Soft purple</option><option value="forest">Forest — Natural green</option></select><p id="themeStatus" aria-live="polite">Your appearance is saved automatically.</p></div>
+<div class="stat setting-card"><strong>App appearance</strong><p>Choose a TuneTrail look. Your choice is saved on this browser and will still be here when you close and reopen it.</p><select class="profile-select" id="themeSelect" aria-label="Choose app theme"><option value="original">Original — Warm &amp; bright</option><option value="midnight">Midnight — Dark mode</option><option value="ocean">Ocean — Cool blue</option><option value="lavender">Lavender — Soft purple</option><option value="forest">Forest — Natural green</option><option value="rainbow">Rainbow — Colorful gradients</option></select><p id="themeStatus" aria-live="polite">Your appearance is saved automatically.</p></div>
 </div>
 <div class="settings-panel-content" data-settings-panel="audio">
 <div class="settings-panel-title">Audio</div>
@@ -475,8 +612,61 @@ button:disabled .button-icon{opacity:.75}
 
 "use strict";
 const THEME_KEY="tunetrail-app-theme-v1";
-const TUNETRAIL_THEMES=["original","midnight","ocean","lavender","forest"];
-function applyTheme(theme,saveChoice=false){const chosen=TUNETRAIL_THEMES.includes(theme)?theme:"original";document.documentElement.dataset.theme=chosen;const picker=document.getElementById("themeSelect");if(picker&&picker.value!==chosen)picker.value=chosen;if(saveChoice){try{localStorage.setItem(THEME_KEY,chosen)}catch(e){const status=document.getElementById("themeStatus");if(status)status.textContent="Could not save this appearance in this browser.";return}}const status=document.getElementById("themeStatus");if(status)status.textContent="Appearance saved: "+({original:"Warm & bright",midnight:"Midnight",ocean:"Ocean",lavender:"Lavender",forest:"Forest"}[chosen])+". It will stay selected when you reopen TuneTrail on this browser."}
+
+const TUNETRAIL_THEMES=[
+    "original",
+    "midnight",
+    "ocean",
+    "lavender",
+    "forest",
+    "rainbow"
+];
+function applyTheme(theme, saveChoice = false) {
+    const chosen = TUNETRAIL_THEMES.includes(theme)
+        ? theme
+        : "original";
+
+    document.documentElement.dataset.theme = chosen;
+
+    const picker = document.getElementById("themeSelect");
+
+    if (picker && picker.value !== chosen) {
+        picker.value = chosen;
+    }
+
+    if (saveChoice) {
+        try {
+            localStorage.setItem(THEME_KEY, chosen);
+        } catch (e) {
+            const status = document.getElementById("themeStatus");
+
+            if (status) {
+                status.textContent =
+                    "Could not save this appearance in this browser.";
+            }
+
+            return;
+        }
+    }
+
+    const themeNames = {
+        original: "Warm & bright",
+        midnight: "Midnight",
+        ocean: "Ocean",
+        lavender: "Lavender",
+        forest: "Forest",
+        rainbow: "Rainbow"
+    };
+
+    const status = document.getElementById("themeStatus");
+
+    if (status) {
+        status.textContent =
+            "Appearance saved: " +
+            themeNames[chosen] +
+            ". It will stay selected when you reopen TuneTrail on this browser.";
+    }
+}{const chosen=TUNETRAIL_THEMES.includes(theme)?theme:"original";document.documentElement.dataset.theme=chosen;const picker=document.getElementById("themeSelect");if(picker&&picker.value!==chosen)picker.value=chosen;if(saveChoice){try{localStorage.setItem(THEME_KEY,chosen)}catch(e){const status=document.getElementById("themeStatus");if(status)status.textContent="Could not save this appearance in this browser.";return}}const status=document.getElementById("themeStatus");if(status)status.textContent="Appearance saved: "+({original:"Warm & bright",midnight:"Midnight",ocean:"Ocean",lavender:"Lavender",forest:"Forest"}[chosen])+". It will stay selected when you reopen TuneTrail on this browser."}
 try{applyTheme(localStorage.getItem(THEME_KEY)||"original")}catch(e){applyTheme("original")}
 const TUNETRAIL_RELEASES=[{version:"9.1",title:"A Cleaner TuneTrail",date:"December 2026",notes:["Generate New Song is now the main action on the Discover screen.","Play available song previews directly in TuneTrail, with a mute button and saved audio preference.","Settings now use a compact left sidebar with General, Appearance, Audio, Account, Data and About sections.","Button symbols have been updated to clearer, more recognizable icons.","Removed the swipe-to-skip hint; use Generate New Song to find another track.","Your update announcements, five themes, profiles, Spotify connection, ratings, library and Duo Mode remain intact."]},{version:"8.9",title:"Make TuneTrail Yours",date:"December 2026",notes:["Choose from five app appearances: Original, Midnight, Ocean, Lavender and Forest.","Your selected appearance is saved automatically in this browser and stays selected after closing and reopening TuneTrail.","Your profiles, Spotify connection, ratings, music library, recommendations and Duo Mode remain intact."]},{version:"8.8",title:"A Wider World of Music",date:"December 2026",notes:["Discover a broader mix of genres instead of getting stuck in one sound.","More variety in artist recommendations, with fewer repeat artists.","Your existing profiles, Spotify connection, ratings, library and Duo Mode stay the same."]},{version:"8.7",title:"Rate-Limit Fix",date:"Previous update",notes:["Improved handling of music catalog requests to make discovery more reliable."]}];
 const UPDATES_SEEN_KEY="tunetrail-updates-seen-versions";
