@@ -2955,8 +2955,8 @@ document.querySelectorAll("[data-setup-theme]").forEach(button=>button.addEventL
 }));
 try{if(localStorage.getItem("tunetrail-first-run-complete-v1")!=="yes"){document.getElementById("firstRunSetup").classList.add("open")}else if(!localStorage.getItem(THEME_KEY)){applyTheme("arcade",true)}}catch(e){}
 
-document.getElementById("favoriteThemeUnlock").addEventListener("click",unlockFavoriteTheme);
-document.getElementById("favoriteThemeCode").addEventListener("keydown",e=>{if(e.key==="Enter")unlockFavoriteTheme()});
+document.getElementById("favoriteThemeUnlock")?.addEventListener("click",unlockFavoriteTheme);
+document.getElementById("favoriteThemeCode")?.addEventListener("keydown",e=>{if(e.key==="Enter")unlockFavoriteTheme()});
 document.getElementById("updatesButton").onclick=openUpdates;document.getElementById("aboutUpdatesButton").onclick=openUpdates;document.getElementById("updatesCloseButton").onclick=closeUpdates;document.getElementById("updatesModal").addEventListener("click",e=>{if(e.target.id==="updatesModal")closeUpdates()});
 async function startApp(){renderUpdates();renderProfileSelector();renderGreeting();updateConnectionUI();render();await handleSpotifyCallback();updateConnectionUI();render();await recommend();if(getUnseenUpdates().length>0)openUpdates();let saved=localStorage.getItem("tunetrail-duo-room-code");if(saved){duoRoomCode=saved;duoRoomId=localStorage.getItem("tunetrail-duo-room-id")||"";try{await duoEnsureAuth();await duoEnterConnected()}catch(e){duoRoomCode="";duoMessage("Your previous room session could not be restored. Join again with the invite code.")}}}
 
