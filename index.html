@@ -1833,6 +1833,188 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
   margin-bottom:24px;
 }
 </style>
+
+<style id="tunetrail-spotify-garage">
+/* TuneTrail Music Garage — immersive Now Playing layout */
+#discover.garage-discover{
+  --np-ink:#fff;--np-muted:rgba(255,255,255,.68);--np-green:#1ed760;
+  min-height:100svh;padding:0 0 24px!important;color:var(--np-ink);
+  background:linear-gradient(180deg,#55201f 0%,#3b1718 48%,#211416 100%)!important;
+  overflow:hidden;
+}
+#discover.garage-discover:before{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.38;
+  background:
+    radial-gradient(ellipse at 50% 20%,rgba(198,91,65,.52),transparent 48%),
+    radial-gradient(ellipse at 12% 75%,rgba(111,39,45,.48),transparent 45%),
+    linear-gradient(180deg,rgba(255,255,255,.035),transparent 42%);
+}
+#discover.garage-discover>*{position:relative;z-index:1}
+#discover.garage-discover .garage-topline{
+  max-width:760px;margin:0 auto;padding:18px 22px 10px;
+  color:rgba(255,255,255,.58);font-size:9px;letter-spacing:1.8px
+}
+#discover.garage-discover .garage-topline strong{color:#fff}
+#discover.garage-discover .garage-heading{
+  max-width:760px;margin:0 auto;padding:2px 22px 14px;text-align:center
+}
+#discover.garage-discover .garage-heading .greeting{font-size:11px;color:rgba(255,255,255,.65)}
+#discover.garage-discover .garage-heading h1{
+  color:#fff;font-size:13px;letter-spacing:1.8px;font-weight:800;margin:3px 0
+}
+#discover.garage-discover .garage-heading p{display:none}
+#discover.garage-discover .garage-bay{
+  max-width:760px;margin:0 auto;border:0;border-radius:0;overflow:visible;
+  background:transparent;box-shadow:none
+}
+#discover.garage-discover .garage-sign,
+#discover.garage-discover .garage-toolbar,
+#discover.garage-discover .mode-caption,
+#discover.garage-discover .garage-intensity,
+#discover.garage-discover .garage-art-caption{display:none!important}
+#discover.garage-discover .garage-floor{
+  padding:clamp(18px,4vw,34px) clamp(18px,5vw,38px) 10px;
+  background:transparent
+}
+#discover.garage-discover .garage-floor:after{display:none}
+#discover.garage-discover .garage-workbench{
+  display:flex;flex-direction:column;gap:18px;align-items:stretch
+}
+#discover.garage-discover .garage-art-zone{width:100%;gap:16px}
+#discover.garage-discover .garage-art-frame{
+  width:min(78vw,440px);padding:0;aspect-ratio:1/1;border:0;border-radius:5px;
+  background:transparent;box-shadow:0 22px 55px rgba(0,0,0,.3);overflow:hidden
+}
+#discover.garage-discover .garage-art-frame:before{display:none}
+#discover.garage-discover #art{
+  width:100%;height:100%;border-radius:5px;background-size:cover;background-position:center;
+  box-shadow:none
+}
+#discover.garage-discover #art.empty:after{letter-spacing:4px}
+#discover.garage-discover .garage-song-card{
+  width:100%;max-width:none;padding:0;border:0;border-radius:0;
+  background:transparent;box-shadow:none
+}
+#discover.garage-discover .garage-song-card .sub{display:none}
+#discover.garage-discover .garage-song-card h2{
+  margin:0 0 3px;font-size:clamp(26px,7vw,36px);line-height:1.15;
+  letter-spacing:-.8px;font-weight:850
+}
+#discover.garage-discover .garage-song-card .song-link{color:#fff}
+#discover.garage-discover .garage-song-card #artist{
+  margin:0;color:rgba(255,255,255,.72);font-size:18px;font-weight:500
+}
+#discover.garage-discover .garage-song-card .album{color:rgba(255,255,255,.52);font-size:12px;margin-top:3px}
+#discover.garage-discover .garage-song-card .why{
+  margin-top:12px;background:rgba(0,0,0,.16);border:0;border-left:3px solid var(--np-green);
+  color:rgba(255,255,255,.8)
+}
+#discover.garage-discover .why-label{color:#fff}
+#discover.garage-discover .garage-console{
+  width:100%;min-width:0;border:0;border-radius:0;overflow:visible;
+  background:transparent;box-shadow:none
+}
+#discover.garage-discover .console-head{display:none}
+#discover.garage-discover .console-body{
+  padding:0;display:flex;flex-direction:column;gap:14px
+}
+#discover.garage-discover .spotify-button{
+  order:5;min-height:42px!important;border-radius:999px!important;
+  background:rgba(255,255,255,.12)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.22)!important
+}
+#discover.garage-discover .audio-preview{
+  order:1;padding:0;border:0;background:transparent;border-radius:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:12px
+}
+#discover.garage-discover #audioPlayButton,
+#discover.garage-discover #audioMuteButton{
+  min-height:54px;border-radius:999px!important;font-size:14px;font-weight:800;
+  border:0!important
+}
+#discover.garage-discover #audioPlayButton{
+  background:#fff!important;color:#241719!important
+}
+#discover.garage-discover #audioMuteButton{
+  background:rgba(255,255,255,.12)!important;color:#fff!important;
+  border:1px solid rgba(255,255,255,.2)!important
+}
+#discover.garage-discover .preview-timeline{grid-column:1/-1;margin:2px 0 0}
+#discover.garage-discover .preview-timeline-head{
+  color:rgba(255,255,255,.72);font-size:12px;letter-spacing:0;
+  text-transform:none
+}
+#discover.garage-discover .preview-timeline-head span{font-size:0}
+#discover.garage-discover .preview-timeline-head span:after{
+  content:"PREVIEW";font-size:10px;letter-spacing:1px;color:rgba(255,255,255,.55)
+}
+#discover.garage-discover .preview-track{
+  height:5px;background:rgba(255,255,255,.25);margin-top:9px;border-radius:10px
+}
+#discover.garage-discover .preview-track-fill{background:#fff}
+#discover.garage-discover .audio-preview-status{
+  grid-column:1/-1;color:rgba(255,255,255,.58);font-size:11px
+}
+#discover.garage-discover #anotherButton{
+  order:2;min-height:48px;border-radius:999px!important;
+  background:var(--np-green)!important;color:#071b0d!important;
+  border:0!important;box-shadow:none!important;font-size:14px;font-weight:900
+}
+#discover.garage-discover .rating-area{
+  order:3;padding:16px;border-radius:14px;
+  background:rgba(0,0,0,.16);border:1px solid rgba(255,255,255,.12)
+}
+#discover.garage-discover .rating-title{color:rgba(255,255,255,.7)}
+#discover.garage-discover .rating-value{color:#fff}
+#discover.garage-discover #ratingSlider{accent-color:var(--np-green)}
+#discover.garage-discover .range-labels{color:rgba(255,255,255,.6)}
+#discover.garage-discover #rateButton{
+  border-radius:999px!important;background:#fff!important;color:#241719!important
+}
+#discover.garage-discover .garage-bottom{
+  max-width:760px;margin:0 auto;padding:12px 22px 18px;
+  border:0;background:transparent
+}
+#discover.garage-discover .garage-bottom .status{color:rgba(255,255,255,.68)}
+#discover.garage-discover .garage-bottom .secondary{
+  border-radius:999px!important;background:rgba(255,255,255,.12)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.2)!important
+}
+#discover.garage-discover .search-panel{
+  max-width:716px;margin:10px auto 0;border:1px solid rgba(255,255,255,.18);
+  border-radius:14px;background:rgba(0,0,0,.18);color:#fff
+}
+#discover.garage-discover .search-panel summary{color:#fff}
+#discover.garage-discover .search-inner input{
+  background:rgba(0,0,0,.2);color:#fff;border:1px solid rgba(255,255,255,.2)
+}
+#discover.garage-discover .search-inner .result{border-color:rgba(255,255,255,.14)}
+@media(min-width:761px){
+  #discover.garage-discover .garage-topline,
+  #discover.garage-discover .garage-heading,
+  #discover.garage-discover .garage-bay,
+  #discover.garage-discover .garage-bottom{max-width:650px}
+  #discover.garage-discover .garage-floor{padding-top:22px}
+  #discover.garage-discover .garage-art-frame{width:min(52vw,390px)}
+  #discover.garage-discover .garage-song-card{text-align:left}
+}
+@media(max-width:480px){
+  #discover.garage-discover .garage-topline{padding-top:12px}
+  #discover.garage-discover .garage-heading{padding-bottom:8px}
+  #discover.garage-discover .garage-floor{padding-top:12px}
+  #discover.garage-discover .garage-art-frame{width:min(82vw,390px)}
+  #discover.garage-discover .garage-workbench{gap:15px}
+  #discover.garage-discover .garage-song-card h2{font-size:29px}
+  #discover.garage-discover .garage-song-card #artist{font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #discover.garage-discover .garage-art-frame{animation:np-art-in .45s ease both}
+  #discover.garage-discover .garage-song-card{animation:np-meta-in .5s .06s ease both}
+  @keyframes np-art-in{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:scale(1)}}
+  @keyframes np-meta-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
