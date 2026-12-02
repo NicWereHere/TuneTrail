@@ -1810,6 +1810,29 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
   #discover.garage-discover .garage-workbench{align-items:stretch}
 }
 </style>
+<style id="tunetrail-music-garage-scroll-fix">
+/* Keep the Music Garage within the available app viewport and let the whole
+   section scroll on iPhone instead of clipping its lower artwork and controls. */
+#discover.garage-discover,
+#discover.garage-discover.active {
+  height:100% !important;
+  min-height:0 !important;
+  max-height:100% !important;
+  flex:1 1 0 !important;
+  overflow-x:hidden !important;
+  overflow-y:auto !important;
+  -webkit-overflow-scrolling:touch !important;
+  overscroll-behavior-y:contain;
+  box-sizing:border-box !important;
+}
+#discover.garage-discover .garage-bay {
+  flex:0 0 auto;
+}
+#discover.garage-discover .search-panel {
+  flex:0 0 auto;
+  margin-bottom:24px;
+}
+</style>
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
