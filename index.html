@@ -398,7 +398,7 @@ nav button b{font-family:'DM Sans';font-size:19px;line-height:21px}nav button.ac
 
 "use strict"; const SUPABASE_URL="https://dfbpibcfhjvenguqwygb.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f4B0r4B4";
+const SUPABASE_PUBLISHABLE_KEY="sb_publishable_CKo2ta0YWz8hNzg3Ang0Ew_f0bR4iB4";
 
 const supabaseClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
 
@@ -426,9 +426,7 @@ function emptyData(){return{ratings:[],seen:[],spotifyLiked:[],recommendationMet
 
 function cleanData(s){if(!s||!Array.isArray(s.ratings))return emptyData();let ratings=s.ratings.map(r=>{let x={...r};let score=Number(x.score??x.rating??0);if(s.ratingScale!==100&&score>=1&&score<=10)score*=10;if(Number.isFinite(score)&&score>0)x.score=score;delete x.rating;return x});return{...s,ratings,seen:Array.isArray(s.seen)?s.seen:[],spotifyLiked:Array.isArray(s.spotifyLiked)?s.spotifyLiked:[],recommendationMeta:s.recommendationMeta&&typeof s.recommendationMeta==="object"?s.recommendationMeta:{},ratingScale:100}} function loadProfiles(){try{let p=JSON.parse(localStorage.getItem(PROFILES_KEY)||"null");if(Array.isArray(p)&&p.length)return p.map(x=>({id:String(x.id||"profile-"+Date.now()),name:String(x.name||"Profile"),greeting:String(x.greeting||"Listener"),data:cleanData(x.data),token:x.token||null}))}catch(e){}let d=emptyData(),t=null;try{d=cleanData(JSON.parse(localStorage.getItem(KEY)||"null"));t=JSON.parse(localStorage.getItem(TOKEN_KEY)||"null")}catch(e){}return[{id:"you",name:"My Profile",greeting:"Listener",data:d,token:t}]}
 
-let profiles=loadProfiles(),activeProfileId=localStorage.getItem(ACTIVE_PROFILE_KEY)||profiles[0].id;if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id;
-
-function activeProfile(){return profiles.find(p=>p.id===activeProfileId)||profiles[0]}
+let profiles=loadProfiles(),activeProfileId=localStorage.getItem(ACTIVE_PROFILE_KEY)||profiles[0].id;if(!profiles.some(p=>p.id===activeProfileId))activeProfileId=profiles[0].id; function activeProfile(){return profiles.find(p=>p.id===activeProfileId)||profiles[0]}
 
 let data=activeProfile().data,current=null,selected=0,requestNumber=0,currentMode="forYou";
 
@@ -856,9 +854,7 @@ function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.r
 
     rememberSong(x.song);
 
-    msg.textContent=currentMode==="forYou"?(hasTaste?"Picked using your Liked Songs and ratings.":"For You is ready. Import Liked Songs or rate tracks to make recommendations more personal."):"A fresh music catalog discovery.";
-
-  }catch(e){
+    msg.textContent=currentMode==="forYou"?(hasTaste?"Picked using your Liked Songs and ratings.":"For You is ready. Import Liked Songs or rate tracks to make recommendations more personal."):"A fresh music catalog discovery.";  }catch(e){
 
     if(thisRequest===requestNumber)msg.textContent=e.message||"The music catalog could not complete the search. Try again.";
 
