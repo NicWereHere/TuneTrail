@@ -631,33 +631,27 @@ function plansForYou(){
   const combined=new Map();
 
   [...liked,...rated].forEach(a=>{
-
     const key=a.name.toLowerCase();
-
     const old=combined.get(key)||{name:a.name,weight:0,likedCount:0,ratedCount:0};
-
     old.weight+=a.weight;
-
     if(a.source==="liked")old.likedCount=a.count;
-
     if(a.source==="rated")old.ratedCount=a.count;
-
     combined.set(key,old);
-
   });
 
-  Array.from(combined.values()).sort((a,b)=>b.weight-a.weight).slice(0,12).forEach(a=>{
+  const artistPlans=Array.from(combined.values()).sort((a,b)=>b.weight-a.weight).slice(0,8)
+    .map(a=>({query:quoteArtist(a.name),type:"taste",artist:a.name,weight:a.weight,offset:randomOffset()}));
 
-    plans.push({query:quoteArtist(a.name),type:"taste",artist:a.name,weight:a.weight,offset:randomOffset()});
+  // Always mix artist-led searches with broad genre/era searches. This prevents
+  // one heavily represented artist from dominating the recommendation pool.
+  const discoveryPlans=shuffle(DISCOVERY_SEARCHES).slice(0,6)
+    .map(query=>({query,type:"discovery",weight:0,offset:randomOffset()}));
 
-  });
-
-  shuffle(DISCOVERY_SEARCHES).slice(0,3).forEach(query=>plans.push({query,type:"discovery",weight:0,offset:randomOffset()}));
+  plans.push(...shuffle(artistPlans).slice(0,2),...shuffle(discoveryPlans).slice(0,2));
 
   if(!plans.length)return randomCatalogPlans(10);
 
   return plans;
-
 }
 
 function plansDiscovery(){return randomCatalogPlans(10)}
@@ -700,6 +694,24 @@ async function searchSpotify(term,limit=10,offset=0){
 
 }
 
+function recommendationArtistKey(song){
+  // This must stay synchronous: callers use the result as a Map key.
+  // Returning a Promise here made every song look like a different artist.
+  return String(song?.artist||"Unknown artist").split(/\s*,\s*/)[0].trim().toLowerCase()||"unknown artist";
+}
+
+function diversifyRecommendationPool(items,perArtist=3){
+  const counts=new Map(),result=[];
+  for(const item of items){
+    const key=recommendationArtistKey(item?.song);
+    const count=counts.get(key)||0;
+    if(count>=perArtist)continue;
+    counts.set(key,count+1);
+    result.push(item);
+  }
+  return result;
+}
+
 async function candidatePool(plans,max=4){
 
   const profileId=activeProfileId;
@@ -708,7 +720,7 @@ async function candidatePool(plans,max=4){
 
   let pool=discoveryPools.get(profileId);
 
-  pool=pool.filter(x=>x?.song&&!alreadySeen(x.song));
+  pool=diversifyRecommendationPool(pool.filter(x=>x?.song&&!alreadySeen(x.song)),3);
 
   discoveryPools.set(profileId,pool);
 
@@ -729,9 +741,9 @@ async function candidatePool(plans,max=4){
         const songs=await searchMusicCatalog(plan.query,50,plan.offset||0);
 
         songs.filter(song=>song.id&&!alreadySeen(song)&&!found.has(song.id)).forEach(song=>{
-
-          found.set(song.id,{song,plan});
-
+          const artistKey=recommendationArtistKey(song);
+          const artistCount=Array.from(found.values()).filter(x=>recommendationArtistKey(x.song)===artistKey).length;
+          if(artistCount<3)found.set(song.id,{song,plan});
         });
 
       }catch(error){
@@ -748,7 +760,7 @@ async function candidatePool(plans,max=4){
 
     }
 
-    const updated=Array.from(found.values()).filter(x=>!alreadySeen(x.song));
+    const updated=diversifyRecommendationPool(Array.from(found.values()).filter(x=>!alreadySeen(x.song)),3);
 
     discoveryPools.set(profileId,updated);
 
@@ -792,7 +804,19 @@ function explainSong(song,plan){
 
 function showSong(s,reason){current=s;document.getElementById("title").textContent=s.title;document.getElementById("artist").textContent=s.artist;document.getElementById("album").textContent=s.album;updateSongLinks(s);let art=document.getElementById("art");art.innerHTML="";art.classList.toggle("empty",!s.artwork);if(s.artwork){let i=document.createElement("img");i.src=s.artwork;i.alt="Album artwork";art.appendChild(i)}document.getElementById("whyText").textContent=reason||"";document.getElementById("whyBox").style.display=reason?"block":"none";document.getElementById("ratingSlider").value=50;document.getElementById("rateValue").textContent="— / 100";document.getElementById("rateButton").disabled=true;selected=0}
 
-function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.recentTrackIds=m.recentTrackIds.slice(0,40);m.recentTrackKeys.unshift(trackKey(s));m.recentTrackKeys=m.recentTrackKeys.slice(0,40);save()} async function recommend(){
+function rememberSong(s){
+  let m=meta();
+  if(s.id)m.recentTrackIds.unshift(s.id);
+  m.recentTrackIds=m.recentTrackIds.slice(0,40);
+  m.recentTrackKeys.unshift(trackKey(s));
+  m.recentTrackKeys=m.recentTrackKeys.slice(0,40);
+  const artist=recommendationArtistKey(s);
+  if(artist&&artist!=="unknown artist")m.recentArtists.unshift(artist);
+  m.recentArtists=[...new Set(m.recentArtists)].slice(0,20);
+  save();
+}
+
+async function recommend(){
 
   if(recommendBusy)return;
 
@@ -818,6 +842,12 @@ function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.r
 
     pool=pool.filter(x=>x?.song&&!alreadySeen(x.song));
 
+    // Prefer artists not recommended recently. If the catalog has no alternatives,
+    // relax this cooldown rather than getting stuck without a recommendation.
+    const recentArtists=new Set(meta().recentArtists.slice(0,12));
+    const freshArtistPool=pool.filter(x=>!recentArtists.has(recommendationArtistKey(x.song)));
+    if(freshArtistPool.length)pool=freshArtistPool;
+
     if(!pool.length){
 
       discoveryPools.set(profileAtStart,[]);
@@ -840,7 +870,19 @@ function rememberSong(s){let m=meta();if(s.id)m.recentTrackIds.unshift(s.id);m.r
 
     ranked.sort((a,b)=>b.score-a.score);
 
-    let shortlist=currentMode==="forYou"?ranked.slice(0,Math.min(8,ranked.length)):pool;
+    let shortlist=pool;
+    if(currentMode==="forYou"){
+      shortlist=[];
+      const usedArtists=new Set();
+      for(const item of ranked){
+        const key=recommendationArtistKey(item.song);
+        if(usedArtists.has(key))continue;
+        usedArtists.add(key);
+        shortlist.push(item);
+        if(shortlist.length>=8)break;
+      }
+      if(!shortlist.length)shortlist=ranked.slice(0,8);
+    }
 
     const index=Math.floor(Math.random()*shortlist.length);
 
@@ -990,7 +1032,7 @@ async function duoRpc(name,args){await duoEnsureAuth();let{data,error}=await sup
 
 async function duoCreateRoom(){if(duoBusy)return;duoSetBusy(true);try{let name=(document.getElementById("duoNameCreate").value.trim()||activeProfile().greeting||"Player").slice(0,24),r=await duoRpc("create_duo_room",{p_display_name:name});if(!r?.room_code)throw Error("No room code was returned.");duoRoomCode=String(r.room_code).toUpperCase();duoRoomId=r.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("Room created. Send the code to the other phone.")}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
 
-async function duoJoinRoom(){if(duoBusy)return;duoSetBusy(true);try{let code=document.getElementById("duoJoinCode").value.trim().toUpperCase().replace(/[^A-F0-9]/g,"");if(code.length!==6)throw Error("Enter the complete six-character room code.");let name=(document.getElementById("duoNameJoin").value.trim()||activeProfile().greeting||"Player").slice(0,24),r=await duoRpc("join_duo_room",{p_room_code:code,p_display_name:name});if(!r)throw Error("Could not join room.");duoRoomCode=String(r.room_code||code).toUpperCase();duoRoomId=r.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("You're in! The room is shared.")}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
+async function duoJoinRoom(){if(duoBusy)return;duoSetBusy(true);try{let code=document.getElementById("duoJoinCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g,"");if(code.length!==6)throw Error("Enter the complete six-character room code.");let name=(document.getElementById("duoNameJoin").value.trim()||activeProfile().greeting||"Player").slice(0,24),r=await duoRpc("join_duo_room",{p_room_code:code,p_display_name:name});if(!r)throw Error("Could not join room.");duoRoomCode=String(r.room_code||code).toUpperCase();duoRoomId=r.room_id||"";localStorage.setItem("tunetrail-duo-room-code",duoRoomCode);localStorage.setItem("tunetrail-duo-room-id",duoRoomId);await duoEnterConnected();duoMessage("You're in! The room is shared.")}catch(e){duoMessage(e.message,true)}finally{duoSetBusy(false)}}
 
 async function duoEnterConnected(){document.getElementById("duoRoomPanel").hidden=true;document.getElementById("duoConnectedPanel").hidden=false;document.getElementById("duoRoomCode").textContent=duoRoomCode;await duoRefreshRoom();if(duoPollHandle)clearInterval(duoPollHandle);duoPollHandle=setInterval(()=>{if(duoRoomCode&&!document.hidden)duoRefreshRoom()},4000)}
 
@@ -1116,7 +1158,7 @@ document.getElementById("duoCopyButton").onclick=duoCopyCode;
 
 document.getElementById("duoLeaveButton").onclick=duoLeaveRoom;
 
-document.getElementById("duoJoinCode").oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-F0-9]/g,"").slice(0,6);
+document.getElementById("duoJoinCode").oninput=e=>e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,6);
 
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&duoRoomCode)duoRefreshRoom()});
 
