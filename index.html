@@ -2102,6 +2102,48 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
   :root[data-theme] #game-home .tl-foreground-avatars{width:74%!important; height:54%!important}
 }
 </style>
+
+<style id="tt-final-rework-css">
+:root{--tt-ink:#172438;--tt-blue:#1769a8;--tt-gold:#ffbf27;--tt-paper:#f6f8fb;--tt-card:#fff;--tt-line:#d5e0ea}
+html,body{min-height:100%;}body{padding-bottom:calc(82px + env(safe-area-inset-bottom))!important;background:var(--tt-paper)!important;color:var(--tt-ink)!important}
+.tl-global{position:sticky!important;top:0!important;z-index:90!important;background:rgba(18,35,54,.96)!important;border-bottom:3px solid #e3a522!important;backdrop-filter:blur(14px)}
+.tl-global .tl-top{min-height:54px!important;padding:7px 14px!important;justify-content:center!important}
+.tl-global .tl-logo{font-weight:1000!important;letter-spacing:-.04em!important;font-size:clamp(20px,4vw,29px)!important;color:#fff!important}
+.tl-global .tl-tabs{display:none!important}.tl-global .tl-quick{position:absolute!important;right:10px!important;top:9px!important}
+.tl-global .tl-quick summary{font-size:0!important;list-style:none!important;width:38px;height:38px;border-radius:12px;background:#1e73b4;display:grid;place-items:center;border:2px solid #9bd7ff}
+.tl-global .tl-quick summary:after{content:'•••';font-size:17px;color:#fff;letter-spacing:2px}
+.tt-bottom-nav{position:fixed;z-index:999;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(16,32,50,.97);border-top:3px solid #e6ad2a;box-shadow:0 -8px 24px #0a1b2b22;backdrop-filter:blur(16px)}
+.tt-bottom-nav button{border:0;background:transparent;color:#b9cad9;border-radius:12px;min-height:54px;padding:5px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font:900 10px/1.1 system-ui;letter-spacing:.04em;cursor:pointer;touch-action:manipulation}
+.tt-bottom-nav button .tt-nav-icon{font-size:21px;line-height:1.1}.tt-bottom-nav button.active{background:linear-gradient(180deg,#ffcf48,#f3a91d);color:#172438;box-shadow:0 3px 0 #a66b10,inset 0 1px #fff9;transform:translateY(-3px)}
+.tt-bottom-nav button:active{transform:scale(.96)}
+.section{scroll-margin-top:70px!important}.section.active{padding-bottom:18px!important}
+#game-home.active .tt-home{border-radius:0!important;overflow:hidden!important}
+#game-home .tl-stage{isolation:isolate}
+#game-home .tl-mode,#game-home .tl-quests{border:2px solid #e6b23b!important;border-radius:17px!important;box-shadow:0 8px 22px #061a2b55!important}
+#game-home #tlPlay{border-radius:17px!important;min-height:58px!important;font-weight:1000!important;letter-spacing:.04em!important}
+#discover.active,#daily-mix.active,#library.active,#duo.active,#game-arcade.active,#game-levels.active,#settings.active,#locker.active{max-width:1100px;margin:0 auto;width:100%;}
+.tt-locker-screen{padding:24px 14px 35px!important;min-height:70vh}
+.tt-locker-wrap{max-width:900px;margin:0 auto;background:var(--tt-card);border:2px solid var(--tt-line);border-radius:22px;padding:clamp(18px,4vw,32px);box-shadow:0 12px 32px #17243812}
+.tt-locker-kicker{font-size:10px;font-weight:1000;letter-spacing:.15em;color:#2378b8}.tt-locker-wrap h1{font-size:clamp(30px,6vw,48px);margin:7px 0;color:var(--tt-ink);font-weight:1000}.tt-locker-wrap>p{color:#647487;line-height:1.5}
+#lockerCharacterMount #tlEdit{position:static!important;display:block!important;inset:auto!important;max-height:none!important;overflow:visible!important;margin:18px 0 0!important;padding:0!important;background:transparent!important;box-shadow:none!important;border:0!important}
+#lockerCharacterMount #tlEdit[hidden]{display:block!important}
+#lockerCharacterMount .tt-character-garage-head{display:none!important}
+#lockerCharacterMount .tt-character-grid{grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;gap:12px!important}
+#lockerCharacterMount .tt-character-option{border-radius:17px!important;min-height:180px!important;background:#f4f8fc!important;border:2px solid #d7e3ed!important;box-shadow:0 5px 0 #c6d5e2!important}
+#lockerCharacterMount .tt-character-option.selected{border-color:#f2b52a!important;background:#fff7df!important;box-shadow:0 5px 0 #c18a13!important}
+#lockerCharacterMount .tt-character-art img{max-height:118px!important;object-fit:contain!important}
+#lockerCharacterMount .tt-character-footer{display:flex!important;gap:12px!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important}
+#lockerCharacterMount #ttCharacterDone{display:none!important}
+.tt-locker-note{margin-top:18px;padding:12px 14px;border-radius:12px;background:#edf5fb;color:#50677c;font-size:13px}
+body[data-theme="dark"],html[data-theme="dark"] body{--tt-paper:#111c2a;--tt-card:#1c2b3d;--tt-ink:#f2f6fa;--tt-line:#33475d;background:var(--tt-paper)!important;color:var(--tt-ink)!important}
+html[data-theme="dark"] .tt-locker-wrap{background:var(--tt-card)!important;color:var(--tt-ink)!important}
+html[data-theme="dark"] .tt-locker-wrap h1{color:var(--tt-ink)!important}html[data-theme="dark"] .tt-locker-note{background:#263b50;color:#d4e4f2}
+html[data-theme="dark"] #lockerCharacterMount .tt-character-option{background:#24364a!important;border-color:#3c5268!important;color:#fff!important}
+html[data-theme="dark"] #lockerCharacterMount .tt-character-option.selected{background:#54451f!important;border-color:#f2b52a!important}
+@media(min-width:760px){.tt-bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:min(650px,calc(100% - 40px));border:2px solid #dca52b;border-bottom:0;border-radius:18px 18px 0 0}.tl-global .tl-top{justify-content:flex-start!important}}
+@media(prefers-reduced-motion:reduce){.tt-bottom-nav button{transition:none!important}}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -2267,6 +2309,15 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
 
 </section>
 
+<section id="locker" class="section tt-locker-screen">
+  <div class="tt-locker-wrap">
+    <div class="tt-locker-kicker">TUNETRAIL MOTOR WORKS / THE GARAGE LOCKER</div>
+    <h1>YOUR CREW</h1>
+    <p>Choose the mascot that represents each player. Your choices are saved on this device.</p>
+    <div id="lockerCharacterMount"></div>
+    <div class="tt-locker-note">Five ready-to-play characters. No custom outfits or complicated editing — just pick your favorite.</div>
+  </div>
+</section>
 <section id="settings" class="section">
 <div class="section-head"><h1>SETTINGS</h1><p class="section-description">A simpler place to manage TuneTrail.</p><div class="hero-line"></div></div>
 <div class="settings-layout">
@@ -3621,6 +3672,46 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
  #discover.garage-discover .garage-art-frame{width:min(100%,280px)!important}
 }
 </style>
+
+<script id="tt-final-rework">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const navItems=[['game-home','⌂','HOME'],['discover','♫','DISCOVER'],['game-arcade','★','CHALLENGES'],['duo','♥','DUO'],['locker','♟','LOCKER']];
+ const nav=document.createElement('nav');nav.className='tt-bottom-nav';nav.setAttribute('aria-label','Main navigation');
+ nav.innerHTML=navItems.map(([id,icon,label])=>`<button type="button" data-tt-tab="${id}" aria-label="${label}" class="${id==='game-home'?'active':''}"><span class="tt-nav-icon" aria-hidden="true">${icon}</span><span>${label}</span></button>`).join('');
+ document.body.append(nav);
+ const mount=$('lockerCharacterMount');
+ function setActive(tab){nav.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.ttTab===tab));}
+ function go(tab){
+   if(tab==='locker'){
+     // Reuse the existing, tested five-character picker and its local-save logic.
+     if($('tlLocker')) $('tlLocker').click();
+     const panel=$('tlEdit');
+     if(panel&&mount){mount.append(panel);panel.hidden=false;panel.style.display='block';}
+     if(typeof window.showTab==='function')window.showTab('locker');
+     const done=$('ttCharacterDone');
+     if(done)done.onclick=()=>{panel.hidden=false;setActive('locker');};
+     setActive('locker');
+     return;
+   }
+   if(typeof window.showTab==='function') window.showTab(tab);
+   else {document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===tab));}
+   setActive(tab);
+ }
+ nav.addEventListener('click',e=>{const b=e.target.closest('button[data-tt-tab]');if(b)go(b.dataset.ttTab)});
+ // Replace legacy header shortcuts with the five-screen navigation while retaining the quick utilities menu.
+ document.querySelectorAll('.tl-tabs button').forEach(b=>{b.setAttribute('tabindex','-1');});
+ const originalShow=window.showTab;
+ if(typeof originalShow==='function'){
+   window.showTab=function(tab){originalShow(tab);if(tab!=='locker')setActive(tab==='game-levels'?'game-home':tab==='daily-mix'||tab==='library'?'discover':tab==='settings'?'locker':tab);};
+ }
+ // Make the first visit land on the garage rather than the discovery workbench.
+ if(!$('tt-final-started')){const mark=document.createElement('span');mark.id='tt-final-started';mark.hidden=true;document.body.append(mark);go('game-home');}
+ // Preserve and expose the existing appearance picker in Settings; its saved light/dark preference remains authoritative.
+ const theme=$('themeSelect');if(theme){theme.addEventListener('change',()=>{if(typeof applyTheme==='function')applyTheme(theme.value,true)});}
+})();
+</script>
+
 </body>
 
 </html>
