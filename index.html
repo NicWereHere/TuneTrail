@@ -2203,6 +2203,59 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
   #game-home .tl-stage{gap:8px!important}
 }
 </style>
+<style id="tt-discovery-v155">
+
+/* V15.5 — simplified Music Discovery */
+#discover.garage-discover{padding:12px 14px 18px!important;overflow-y:auto!important}
+#discover.garage-discover .garage-topline{margin-bottom:8px!important;font-size:9px!important}
+#discover.garage-discover .garage-heading{margin-bottom:12px!important}
+#discover.garage-discover .garage-heading h1{font-size:clamp(23px,6vw,29px)!important}
+#discover.garage-discover .garage-heading p{font-size:12px!important;margin-top:4px!important}
+#discover.garage-discover .garage-bay{max-width:520px!important;margin:0 auto!important;padding:14px!important;border-radius:20px!important}
+#discover.garage-discover .garage-sign{padding:8px 10px!important;margin-bottom:12px!important}
+#discover.garage-discover .garage-lights,
+#discover.garage-discover .garage-toolbar,
+#discover.garage-discover .mode-caption,
+#discover.garage-discover .garage-intensity,
+#discover.garage-discover .garage-art-caption,
+#discover.garage-discover .console-head,
+#discover.garage-discover #spotifyButton,
+#discover.garage-discover #audioMuteButton,
+#discover.garage-discover .preview-timeline,
+#discover.garage-discover .audio-preview-status,
+#discover.garage-discover #whyBox,
+#discover.garage-discover .garage-bottom .discover-actions,
+#discover.garage-discover .search-panel{display:none!important}
+#discover.garage-discover .garage-floor{padding:0!important;background:transparent!important}
+#discover.garage-discover .garage-workbench{display:flex!important;flex-direction:column!important;gap:12px!important;align-items:stretch!important}
+#discover.garage-discover .garage-art-zone{width:100%!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+#discover.garage-discover .art-link{width:min(66vw,260px)!important;margin:0 auto 14px!important;display:block!important}
+#discover.garage-discover .garage-art-frame{border-radius:19px!important;padding:5px!important}
+#discover.garage-discover .art{border-radius:14px!important}
+#discover.garage-discover .garage-song-card{width:100%!important;padding:4px 2px 0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:center!important}
+#discover.garage-discover .garage-song-card .sub{font-size:9px!important;letter-spacing:1.2px!important}
+#discover.garage-discover .garage-song-card h2{font-size:clamp(21px,5.5vw,27px)!important;margin:6px 0 3px!important}
+#discover.garage-discover .garage-song-card p{font-size:13px!important;margin:0!important}
+#discover.garage-discover .garage-song-card .album{font-size:10px!important;margin-top:4px!important}
+#discover.garage-discover .song-link{color:var(--text)!important;text-decoration:none!important}
+#discover.garage-discover .song-link:active{opacity:.72}
+#discover.garage-discover .rating-area{display:block!important;width:100%!important;margin:15px 0 0!important;padding:13px 14px!important;background:var(--panel2)!important;border:1px solid var(--line)!important;border-radius:15px!important;text-align:left!important}
+#discover.garage-discover .rating-title{font-size:11px!important;letter-spacing:.7px!important}
+#discover.garage-discover .rating-value{font-size:21px!important;font-weight:900!important}
+#discover.garage-discover #ratingSlider{width:100%!important;margin:10px 0 3px!important;height:26px!important;accent-color:var(--blue)!important}
+#discover.garage-discover .range-labels{font-size:10px!important;color:var(--muted)!important}
+#discover.garage-discover #rateButton{width:100%!important;min-height:39px!important;margin-top:9px!important;padding:9px 12px!important;font-size:12px!important}
+#discover.garage-discover .garage-console{width:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#discover.garage-discover .console-body{display:flex!important;flex-direction:column!important;gap:9px!important;padding:0!important}
+#discover.garage-discover .audio-preview{display:flex!important;flex-direction:column!important;gap:0!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#discover.garage-discover #audioPlayButton{width:100%!important;min-height:46px!important;border-radius:13px!important;font-size:14px!important;font-weight:800!important}
+#discover.garage-discover #anotherButton{width:100%!important;min-height:44px!important;margin:0!important;border-radius:13px!important;font-size:13px!important}
+#discover.garage-discover #anotherButton + button{display:none!important}
+#discover.garage-discover .garage-bottom{display:block!important;padding:6px 0 0!important;background:transparent!important;border:0!important;text-align:center!important}
+#discover.garage-discover #message{font-size:10px!important;min-height:14px!important;color:var(--muted)!important}
+@media(min-width:560px){#discover.garage-discover .art-link{width:230px!important}}
+
+</style>
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -2224,7 +2277,7 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 <header class="tl-global"><button id="ttHomeButton" data-go="game-home" hidden>Home</button><div class="tl-top"><div class="tl-logo">Tune<span>Trail</span></div><div class="tl-tabs"><button id="tlLobby" data-go="game-home">PLAY</button><button id="tlLocker">LOCKER</button><button data-go="game-levels">LEVELS</button><button data-go="library">LIBRARY</button><button data-go="game-arcade" data-home-daily="true">QUESTS</button><button data-go="duo">DUO</button><button data-go="settings">SETTINGS</button><button data-go="daily-mix">DAILY MIX</button></div><details class="tl-quick"><summary>More</summary><div class="tl-quick-items"><div class="header-actions"><button id="ttFull" type="button">Fullscreen</button><button id="drivingModeButton" type="button">🚗 Drive</button><button class="updates-button" id="updatesButton" aria-label="What's new">🔔 Updates<span class="updates-dot" aria-hidden="true"></span></button><div id="saved">● Saved</div></div></div></details></div></header>
 
 <main>
-<section id="game-home" class="section"><div class="tt-home"><svg class="tt-title-scene" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tt-mountains" d="M0 260L100 145 210 250 345 160 510 250 650 140 720 230V440H0Z"/><path class="tt-hills" d="M0 280Q180 210 360 280T720 260V440H0Z"/><path class="tt-grass" d="M0 330Q180 250 360 300T720 280V440H0Z"/><path class="tt-road" d="M275 260Q140 310 220 360L320 440H580Q240 320 300 260Z"/><path d="M288 263Q190 310 260 360L448 440" fill="none" stroke="#ffe292" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="tl-stage"><aside class="tl-mode"><div id="tlModeInfo"></div><button id="tlChange" type="button">CHANGE MODE</button><button id="tlPlay">PLAY!</button><p id="tlPlayQuip" class="tl-play-quip" aria-live="polite"></p></aside><div id="tlAvatars" class="tl-avatars"></div><aside class="tl-quests"><h3>DAILY CHALLENGES</h3><div id="tlQuestInfo"></div></aside></div><div id="tlPicker" hidden><div class="tl-picker-head"><h2>SELECT GAME MODE</h2><button id="tlPickerClose">Close</button></div><div id="tlModes" class="tl-modes"></div></div><small class="tl-version">V15.4 • LOCKER, LEVELS, QUESTS & DUO FIXES · DEC 3, 2026 · 2:17 PM ET</small><div id="tlEdit" hidden></div></div></section>
+<section id="game-home" class="section"><div class="tt-home"><svg class="tt-title-scene" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tt-mountains" d="M0 260L100 145 210 250 345 160 510 250 650 140 720 230V440H0Z"/><path class="tt-hills" d="M0 280Q180 210 360 280T720 260V440H0Z"/><path class="tt-grass" d="M0 330Q180 250 360 300T720 280V440H0Z"/><path class="tt-road" d="M275 260Q140 310 220 360L320 440H580Q240 320 300 260Z"/><path d="M288 263Q190 310 260 360L448 440" fill="none" stroke="#ffe292" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="tl-stage"><aside class="tl-mode"><div id="tlModeInfo"></div><button id="tlChange" type="button">CHANGE MODE</button><button id="tlPlay">PLAY!</button><p id="tlPlayQuip" class="tl-play-quip" aria-live="polite"></p></aside><div id="tlAvatars" class="tl-avatars"></div><aside class="tl-quests"><h3>DAILY CHALLENGES</h3><div id="tlQuestInfo"></div></aside></div><div id="tlPicker" hidden><div class="tl-picker-head"><h2>SELECT GAME MODE</h2><button id="tlPickerClose">Close</button></div><div id="tlModes" class="tl-modes"></div></div><small class="tl-version">V15.5 • SIMPLIFIED MUSIC DISCOVERY · DEC 3, 2026 · 2:33 PM ET</small><div id="tlEdit" hidden></div></div></section>
 <section id="game-levels" class="section"><div class="tt-shell tt-level-shell"><h1>LEVELS</h1><div id="ttLevelCards"></div><h2>XP REWARDS</h2><div class="tt-level-rewards"><span>Rate a song <b>+25</b></span><span>90+ rating bonus <b>+25</b></span><span>Arcade game <b>+50</b></span><span>High score bonus <b>+100</b></span><span>Daily Delivery <b>+150</b></span><span>Daily challenge <b>+100</b></span><span>All challenges bonus <b>+250</b></span></div><h2 class="tt-recent-heading">RECENT XP</h2><div id="ttLevelRecent" class="tt-level-recent-compact"></div></div></section><section id="game-arcade" class="section"><div class="tt-shell"><div class="tt-top"><div><small>TUNETRAIL / PLAY</small><h1>THE ARCADE</h1></div><button id="ttBack">Choose Game</button></div><div id="ttQuestProgressBoard" class="tt-quest-progress-board"><h2>DAILY CHALLENGES</h2><p class="tt-quest-board-note">Your progress today — tap a challenge to continue.</p><div id="ttQuestProgressCards"></div></div><div id="ttGame"></div></div></section>
 
 
@@ -2267,6 +2320,12 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
             <p id="artist"></p>
             <div class="album" id="album"></div>
             <div class="why" id="whyBox" style="display:none"><div class="why-label">WHY THIS SONG?</div><p id="whyText"></p></div>
+            <div class="rating-area" id="ratingArea">
+              <div class="rating-top"><div class="rating-title">YOUR RATING</div><div class="rating-value" id="rateValue">— / 100</div></div>
+              <input id="ratingSlider" type="range" min="1" max="100" value="50">
+              <div class="range-labels"><span>Not for me</span><span>Love it</span></div>
+              <button class="primary" id="rateButton" disabled type="button">Save rating</button>
+            </div>
           </div>
         </div>
 
@@ -2288,12 +2347,7 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 
             <button class="generate-button" id="anotherButton" type="button">Next Song →</button>
 
-            <div class="rating-area" id="ratingArea">
-              <div class="rating-top"><div class="rating-title">YOUR RATING</div><div class="rating-value" id="rateValue">— / 100</div></div>
-              <input id="ratingSlider" type="range" min="1" max="100" value="50">
-              <div class="range-labels"><span>Not for me</span><span>Love it</span></div>
-              <button class="primary" id="rateButton" disabled type="button">⭐ Rate this song</button>
-            </div>
+
           </div>
         </aside>
       </div>
@@ -2437,7 +2491,7 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 </div>
 <div class="settings-panel-content" data-settings-panel="about">
 <div class="settings-panel-title">About TuneTrail</div>
-<div class="stat setting-card"><strong>Your personal music discovery journey</strong><p id="aboutVersion">Version 10.0 · A Fresh New TuneTrail</p><button class="secondary" id="aboutUpdatesButton">📰 View update notes</button></div>
+<div class="stat setting-card"><strong>Your personal music discovery journey</strong><p id="aboutVersion">Version 15.5 · Simplified Music Discovery</p><button class="secondary" id="aboutUpdatesButton">📰 View update notes</button></div>
 </div>
 </div>
 </div>
