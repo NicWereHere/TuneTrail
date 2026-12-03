@@ -2257,16 +2257,18 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 
 </style>
 
-<style id="tt-lobby-corner-controls-v158">
+<style id="tt-lobby-left-panel-controls-v159">
+/* Keep the artwork clipped cleanly; the lobby controls now live in the Play panel. */
 #game-home #tlAvatars{position:relative!important;isolation:isolate!important;overflow:visible!important}
-#game-home .tl-roadtrip{overflow:visible!important}
-#game-home .tl-lobby-actions{position:absolute!important;z-index:1000!important;top:clamp(2px,1vw,12px)!important;left:clamp(2px,1vw,12px)!important;right:clamp(2px,1vw,12px)!important;display:flex!important;justify-content:space-between!important;align-items:flex-start!important;gap:12px!important;pointer-events:none!important}
-#game-home .tl-invite-button,#game-home .tl-join-button{pointer-events:auto!important;position:relative!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;min-height:42px!important;padding:9px 15px!important;border:2px solid #f8e7b4!important;border-radius:12px 12px 7px 7px!important;font:900 12px/1 Arial,sans-serif!important;letter-spacing:.8px!important;color:#fff!important;text-shadow:0 1px 2px #0008!important;cursor:pointer!important;touch-action:manipulation!important;box-shadow:0 4px 0 #152333,0 6px 12px #0007!important;z-index:1001!important}
-#game-home .tl-invite-button{background:linear-gradient(180deg,#e65b3c,#a92e25)!important}
-#game-home .tl-join-button{background:linear-gradient(180deg,#2588bb,#15527d)!important}
-#game-home .tl-invite-button:active,#game-home .tl-join-button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #152333,0 3px 8px #0007!important}
-#game-home .tl-invite-button:disabled{opacity:.75!important;cursor:wait!important}
-@media(max-width:700px){#game-home .tl-lobby-actions{top:3px!important;left:5px!important;right:5px!important;gap:8px!important}#game-home .tl-invite-button,#game-home .tl-join-button{min-height:38px!important;padding:8px 11px!important;font-size:10px!important;letter-spacing:.5px!important}}
+#game-home .tl-roadtrip{overflow:hidden!important}
+#game-home .tl-mode .tl-lobby-actions{position:static!important;inset:auto!important;z-index:5!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;margin:12px 0 2px!important;padding:0!important;pointer-events:auto!important}
+#game-home .tl-mode .tl-invite-button,#game-home .tl-mode .tl-join-button{position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-height:44px!important;padding:10px 9px!important;border:2px solid #fff!important;border-radius:10px!important;font:1000 11px/1.1 Arial,sans-serif!important;letter-spacing:.65px!important;color:#fff!important;text-shadow:0 1px 2px #0009!important;cursor:pointer!important;touch-action:manipulation!important;box-shadow:0 4px 0 #101d2b,0 6px 10px #0005!important;z-index:6!important}
+/* Invite: warm red shop-service badge. Join: cool blue/teal garage-entry badge. */
+#game-home .tl-mode .tl-invite-button{background:linear-gradient(180deg,#f07845 0%,#c63d32 100%)!important;border-color:#ffd1a6!important}
+#game-home .tl-mode .tl-join-button{background:linear-gradient(180deg,#39b9bd 0%,#176b91 100%)!important;border-color:#b8f5f0!important}
+#game-home .tl-mode .tl-invite-button:active,#game-home .tl-mode .tl-join-button:active{transform:translateY(2px)!important;box-shadow:0 2px 0 #101d2b,0 3px 6px #0005!important}
+#game-home .tl-mode .tl-invite-button:disabled{opacity:.75!important;cursor:wait!important}
+@media(max-width:700px){#game-home .tl-mode .tl-lobby-actions{gap:7px!important;margin-top:9px!important}#game-home .tl-mode .tl-invite-button,#game-home .tl-mode .tl-join-button{min-height:40px!important;padding:8px 6px!important;font-size:10px!important;letter-spacing:.35px!important}}
 </style>
 
 </head>
@@ -2290,7 +2292,7 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 <header class="tl-global"><button id="ttHomeButton" data-go="game-home" hidden>Home</button><div class="tl-top"><div class="tl-logo">Tune<span>Trail</span></div><div class="tl-tabs"><button id="tlLobby" data-go="game-home">PLAY</button><button id="tlLocker">LOCKER</button><button data-go="game-levels">LEVELS</button><button data-go="library">LIBRARY</button><button data-go="game-arcade" data-home-daily="true">QUESTS</button><button data-go="duo">DUO</button><button data-go="settings">SETTINGS</button><button data-go="daily-mix">DAILY MIX</button></div><details class="tl-quick"><summary>More</summary><div class="tl-quick-items"><div class="header-actions"><button id="ttFull" type="button">Fullscreen</button><button id="drivingModeButton" type="button">🚗 Drive</button><button class="updates-button" id="updatesButton" aria-label="What's new">🔔 Updates<span class="updates-dot" aria-hidden="true"></span></button><div id="saved">● Saved</div></div></div></details></div></header>
 
 <main>
-<section id="game-home" class="section"><div class="tt-home"><svg class="tt-title-scene" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tt-mountains" d="M0 260L100 145 210 250 345 160 510 250 650 140 720 230V440H0Z"/><path class="tt-hills" d="M0 280Q180 210 360 280T720 260V440H0Z"/><path class="tt-grass" d="M0 330Q180 250 360 300T720 280V440H0Z"/><path class="tt-road" d="M275 260Q140 310 220 360L320 440H580Q240 320 300 260Z"/><path d="M288 263Q190 310 260 360L448 440" fill="none" stroke="#ffe292" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="tl-stage"><aside class="tl-mode"><div id="tlModeInfo"></div><button id="tlChange" type="button">CHANGE MODE</button><button id="tlPlay">PLAY!</button><p id="tlPlayQuip" class="tl-play-quip" aria-live="polite"></p></aside><div id="tlAvatars" class="tl-avatars"></div><aside class="tl-quests"><h3>DAILY CHALLENGES</h3><div id="tlQuestInfo"></div></aside></div><div id="tlPicker" hidden><div class="tl-picker-head"><h2>SELECT GAME MODE</h2><button id="tlPickerClose">Close</button></div><div id="tlModes" class="tl-modes"></div></div><small class="tl-version">V15.6 • SINGLE-PLAYER LOBBY + REAL DUO LEAVE · DEC 3, 2026 · 2:57 PM ET</small><div id="tlEdit" hidden></div></div></section>
+<section id="game-home" class="section"><div class="tt-home"><svg class="tt-title-scene" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tt-mountains" d="M0 260L100 145 210 250 345 160 510 250 650 140 720 230V440H0Z"/><path class="tt-hills" d="M0 280Q180 210 360 280T720 260V440H0Z"/><path class="tt-grass" d="M0 330Q180 250 360 300T720 280V440H0Z"/><path class="tt-road" d="M275 260Q140 310 220 360L320 440H580Q240 320 300 260Z"/><path d="M288 263Q190 310 260 360L448 440" fill="none" stroke="#ffe292" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="tl-stage"><aside class="tl-mode"><div id="tlModeInfo"></div><button id="tlChange" type="button">CHANGE MODE</button><button id="tlPlay">PLAY!</button><p id="tlPlayQuip" class="tl-play-quip" aria-live="polite"></p></aside><div id="tlAvatars" class="tl-avatars"></div><aside class="tl-quests"><h3>DAILY CHALLENGES</h3><div id="tlQuestInfo"></div></aside></div><div id="tlPicker" hidden><div class="tl-picker-head"><h2>SELECT GAME MODE</h2><button id="tlPickerClose">Close</button></div><div id="tlModes" class="tl-modes"></div></div><small class="tl-version">V15.9 • INVITE + JOIN MOVED INTO PLAY PANEL · DEC 3, 2026 · 3:43 PM ET</small><div id="tlEdit" hidden></div></div></section>
 <section id="game-levels" class="section"><div class="tt-shell tt-level-shell"><h1>LEVELS</h1><div id="ttLevelCards"></div><h2>XP REWARDS</h2><div class="tt-level-rewards"><span>Rate a song <b>+25</b></span><span>90+ rating bonus <b>+25</b></span><span>Arcade game <b>+50</b></span><span>High score bonus <b>+100</b></span><span>Daily Delivery <b>+150</b></span><span>Daily challenge <b>+100</b></span><span>All challenges bonus <b>+250</b></span></div><h2 class="tt-recent-heading">RECENT XP</h2><div id="ttLevelRecent" class="tt-level-recent-compact"></div></div></section><section id="game-arcade" class="section"><div class="tt-shell"><div class="tt-top"><div><small>TUNETRAIL / PLAY</small><h1>THE ARCADE</h1></div><button id="ttBack">Choose Game</button></div><div id="ttQuestProgressBoard" class="tt-quest-progress-board"><h2>DAILY CHALLENGES</h2><p class="tt-quest-board-note">Your progress today — tap a challenge to continue.</p><div id="ttQuestProgressCards"></div></div><div id="ttGame"></div></div></section>
 
 
@@ -3967,10 +3969,24 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
 </script>
 
 
-<script id="tt-lobby-controls-delegated-v158">
+<script id="tt-lobby-controls-delegated-v159">
 (function(){
-  if(window.__ttLobbyControls158) return;
-  window.__ttLobbyControls158=true;
+  if(window.__ttLobbyControls159) return;
+  window.__ttLobbyControls159=true;
+  function placeLobbyControls(){
+    const avatars=document.getElementById('tlAvatars');
+    const mode=document.querySelector('#game-home .tl-mode');
+    const play=document.getElementById('tlPlay');
+    if(!avatars||!mode||!play) return;
+    const actions=avatars.querySelector('.tl-lobby-actions');
+    if(!actions) return;
+    const previous=mode.querySelector('.tl-lobby-actions');
+    if(previous&&previous!==actions) previous.remove();
+    play.insertAdjacentElement('afterend',actions);
+  }
+  placeLobbyControls();
+  const avatars=document.getElementById('tlAvatars');
+  if(avatars){new MutationObserver(placeLobbyControls).observe(avatars,{childList:true,subtree:true});}
   document.addEventListener('click', async function(event){
     const invite=event.target && event.target.closest ? event.target.closest('#tlInviteLobby') : null;
     const join=event.target && event.target.closest ? event.target.closest('#tlJoinLobby') : null;
@@ -3981,10 +3997,6 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
       if(typeof showTab==='function') showTab('duo');
       const code=document.getElementById('duoJoinCode');
       if(code){code.focus({preventScroll:true});code.scrollIntoView({behavior:'smooth',block:'center'});}
-      const panel=document.getElementById('duoRoomPanel');
-      if(panel) panel.hidden=false;
-      const gate=document.getElementById('duoAccountGate');
-      if(gate) gate.hidden=false;
       return;
     }
     if(invite){
@@ -3992,12 +4004,13 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
       const old=invite.innerHTML; invite.disabled=true; invite.textContent='CREATING LOBBY…';
       try{
         if(typeof showTab==='function') showTab('duo');
-        if(typeof duoCreateRoom!=='function') throw new Error('Lobby service is still loading. Please refresh and try again.');
-        await duoCreateRoom(true);
+        if(duoRoomCode&&typeof duoCopyCode==='function') await duoCopyCode();
+        else if(typeof duoCreateRoom==='function') await duoCreateRoom(true);
+        else throw new Error('Lobby service is still loading. Please refresh and try again.');
       }catch(error){
         if(typeof showTab==='function') showTab('duo');
-        if(typeof duoMessage==='function') duoMessage('Could not create lobby: '+(error && error.message ? error.message : 'Please try again.'),true);
-        else alert('Could not create lobby: '+(error && error.message ? error.message : 'Please try again.'));
+        if(typeof duoMessage==='function') duoMessage('Could not create invite: '+(error && error.message ? error.message : 'Please try again.'),true);
+        else alert('Could not create invite: '+(error && error.message ? error.message : 'Please try again.'));
       }finally{invite.disabled=false;invite.innerHTML=old;}
     }
   }, true);
