@@ -3381,7 +3381,9 @@ function avatar(a,rear=false){
   const longBack=a.style==='long'?`<path d="M48 48Q33 66 36 111L39 157Q43 166 55 163L53 111Q51 78 65 56Z M112 48Q127 66 124 111L121 157Q117 166 105 163L107 111Q109 78 95 56Z" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
   const pony=a.style==='ponytail'?`<path d="M108 57Q132 61 127 94Q124 119 105 143L91 137Q109 111 107 87Z" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
   const bun=a.style==='bun'?`<ellipse cx="80" cy="22" rx="19" ry="16" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
-  const fringe=a.style==='buzz'?'':a.style==='messy'?`<path d="M43 59L59 50 68 60 80 46 92 60 106 49 118 63 111 70 98 64 89 71 79 59 68 72 57 64 49 71Z" fill="${h}" stroke="#222638" stroke-width="2"/>`:`<path d="M48 57Q62 39 80 43Q100 40 113 58L106 64Q96 55 88 59L78 51 66 63 57 58Z" fill="${h}" stroke="#222638" stroke-width="2"/>`;
+  // Front hair is one continuous lock that overlaps the crown silhouette,
+  // preventing a floating-bangs effect at different avatar sizes.
+  const fringe=a.style==='buzz'?'':a.style==='messy'?`<path d="M43 60Q47 43 60 39L65 31 79 39 91 29 101 39 116 36Q123 47 118 63L112 72 101 65 91 73 80 61 68 74 57 66 49 73Z" fill="${h}" stroke="#222638" stroke-width="3"/>`:`<path d="M45 62Q46 43 61 37Q70 32 80 39Q96 32 109 43Q118 50 116 64L109 72Q103 64 96 62L88 69 79 58 68 70 58 63 50 72Z" fill="${h}" stroke="#222638" stroke-width="3"/>`;
   const outfit={
     hoodie:`<path d="M52 119Q80 100 108 119L100 145H60Z" fill="${sh}" stroke="#222638"/><path d="M67 126V151M93 126V151" stroke="#eee"/>`,
     jacket:'<path d="M80 120V180" stroke="#eee" stroke-width="3"/>',
