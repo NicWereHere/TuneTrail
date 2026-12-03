@@ -2568,6 +2568,24 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 @media(hover:hover){:root[data-theme] .tl-global .tl-tabs button:hover{transform:translateY(-2px)!important;filter:brightness(1.08)}}
 @media(max-width:700px){:root[data-theme] .tl-global .tl-tabs button{flex:0 0 auto!important;padding:8px 11px!important}}
 </style>
+
+<style id="tt-navigation-scroll-repair-v166">
+/* Let Levels and Settings grow with the document and scroll normally. */
+html,body{min-height:100%;height:auto!important;overflow-y:auto!important;overscroll-behavior-y:auto!important}
+body{min-height:100dvh}
+main{height:auto!important;min-height:0!important;overflow:visible!important;flex:1 0 auto!important}
+main>.section{height:auto!important;min-height:100dvh!important;overflow:visible!important;flex:0 0 auto!important}
+main>.section.active{display:flex;overflow:visible!important}
+#game-levels .tt-level-shell{height:auto!important;min-height:0!important;overflow:visible!important}
+#settings .settings-layout,#settings .settings-panel-content{height:auto!important;max-height:none!important;overflow:visible!important}
+#settings .settings-inner-scroll{height:auto!important;max-height:none!important;overflow:visible!important}
+/* The garage home remains an immersive fixed-height scene. */
+:root[data-theme] main:has(#game-home.active){height:100%!important;overflow:hidden!important;flex:1 1 auto!important}
+:root[data-theme] #game-home.active{height:100%!important;min-height:0!important;overflow:hidden!important}
+#drivingModeButton{white-space:nowrap}
+@media(max-width:700px){.tl-tabs{flex-wrap:wrap}.tl-tabs button{flex:1 1 auto;min-width:max-content}}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -2586,7 +2604,7 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 </div>
 
 
-<header class="tl-global"><button id="ttHomeButton" data-go="game-home" hidden>Home</button><div class="tl-top"><div class="tl-logo">Tune<span>Trail</span></div><div class="tl-tabs"><button id="tlLobby" data-go="game-home">PLAY</button><button id="tlLocker">LOCKER</button><button data-go="game-levels">LEVELS</button><button data-go="library">LIBRARY</button><button data-go="game-arcade" data-home-daily="true">QUESTS</button><button data-go="duo">DUO</button><button data-go="settings">SETTINGS</button><button data-go="daily-mix">DAILY MIX</button></div><details class="tl-quick"><summary>More</summary><div class="tl-quick-items"><div class="header-actions"><button id="ttFull" type="button">Fullscreen</button><button id="drivingModeButton" type="button">🚗 Drive</button><button class="updates-button" id="updatesButton" aria-label="What's new">🔔 Updates<span class="updates-dot" aria-hidden="true"></span></button><div id="saved">● Saved</div></div></div></details></div></header>
+<header class="tl-global"><button id="ttHomeButton" data-go="game-home" hidden>Home</button><div class="tl-top"><div class="tl-logo">Tune<span>Trail</span></div><div class="tl-tabs"><button id="tlLobby" data-go="game-home">PLAY</button><button id="tlLocker">LOCKER</button><button data-go="game-levels">LEVELS</button><button data-go="library">LIBRARY</button><button data-go="game-arcade" data-home-daily="true">QUESTS</button><button data-go="duo">DUO</button><button id="drivingModeButton" type="button">🚗 DRIVE MODE</button><button data-go="daily-mix">DAILY MIX</button></div><details class="tl-quick"><summary>More</summary><div class="tl-quick-items"><div class="header-actions"><button data-go="settings" type="button">⚙️ Settings</button><button id="ttFull" type="button">Fullscreen</button><button class="updates-button" id="updatesButton" aria-label="What's new">🔔 Updates<span class="updates-dot" aria-hidden="true"></span></button><div id="saved">● Saved</div></div></div></details></div></header>
 
 <main>
 <section id="game-home" class="section"><div class="tt-home"><svg class="tt-title-scene" viewBox="0 0 720 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="tt-mountains" d="M0 260L100 145 210 250 345 160 510 250 650 140 720 230V440H0Z"/><path class="tt-hills" d="M0 280Q180 210 360 280T720 260V440H0Z"/><path class="tt-grass" d="M0 330Q180 250 360 300T720 280V440H0Z"/><path class="tt-road" d="M275 260Q140 310 220 360L320 440H580Q240 320 300 260Z"/><path d="M288 263Q190 310 260 360L448 440" fill="none" stroke="#ffe292" stroke-width="5" stroke-dasharray="16 12"/></svg><div class="tl-stage"><aside class="tl-mode"><div id="tlModeInfo"></div><button id="tlChange" type="button">CHANGE MODE</button><button id="tlPlay">PLAY!</button><p id="tlPlayQuip" class="tl-play-quip" aria-live="polite"></p></aside><div id="tlAvatars" class="tl-avatars"></div><aside class="tl-quests"><h3>DAILY CHALLENGES</h3><div id="tlQuestInfo"></div></aside></div><div id="tlPicker" hidden><div class="tl-picker-head"><h2>SELECT GAME MODE</h2><button id="tlPickerClose">Close</button></div><div id="tlModes" class="tl-modes"></div></div><small class="tl-version">V15.9 • INVITE + JOIN MOVED INTO PLAY PANEL · DEC 3, 2026 · 3:43 PM ET</small><div id="tlEdit" hidden></div></div></section>
