@@ -2646,6 +2646,40 @@ main > section.section,
 }
 </style>
 
+
+<style id="tunetrail-home-bottom-overflow-fix">
+/* Keep the home page's full content inside the main scroll area. */
+#game-home,
+#game-home.active {
+  display:flex!important;
+  flex:0 0 auto!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#game-home .tt-home {
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:calc(100dvh - 110px)!important;
+  max-height:none!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+  padding-bottom:max(48px,env(safe-area-inset-bottom))!important;
+}
+#game-home .tt-home > :last-child {
+  margin-bottom:12px!important;
+}
+@media(max-width:700px) {
+  #game-home .tt-home {
+    min-height:calc(100dvh - 90px)!important;
+    padding-bottom:max(56px,env(safe-area-inset-bottom))!important;
+  }
+}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -4487,6 +4521,87 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
   document.addEventListener('DOMContentLoaded',repairLevels,{once:true});
 })();
 </script>
+
+
+<style id="tunetrail-final-page-scroll-fix">
+/* Final scroll repair: use the document as the scroll container on every tab. */
+html {
+  height:auto!important;
+  min-height:100%!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+}
+body {
+  display:flex!important;
+  flex-direction:column!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  overflow-x:hidden!important;
+  overflow-y:visible!important;
+}
+body > main, main {
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  position:relative;
+}
+main > .section,
+main > section.section,
+main > .section.active,
+main > section.section.active {
+  display:none;
+  flex:none!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-x:clip!important;
+  overflow-y:visible!important;
+  box-sizing:border-box!important;
+}
+/* Keep the home scene's artwork visible while allowing the page itself to grow. */
+#game-home.active {
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#game-home.active .tt-home {
+  min-height:100dvh!important;
+  height:auto!important;
+  overflow:visible!important;
+}
+#settings.section.active,
+#game-levels.section.active {
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+#settings .settings-layout,
+#settings .settings-panel,
+#settings .settings-panel-content.active,
+#settings .settings-inner-scroll,
+#game-levels .tt-level-shell,
+#game-levels #ttLevelRecent {
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+}
+@media (max-width:700px) {
+  body { min-height:100dvh!important; }
+  main > .section.active { padding-bottom:calc(24px + env(safe-area-inset-bottom))!important; }
+}
+</style>
 
 </body>
 
