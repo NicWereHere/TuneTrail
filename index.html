@@ -3411,8 +3411,10 @@ function avatar(a,rear=false){
   }
   let base=avatarBase(a);
   base=base.replace('<path d="M49 173',`${longBack}${pony}${bun}<path d="M49 173`);
-  base=base.replace('<ellipse cx="80" cy="76"',`<path d="${cap}" fill="${h}" stroke="#222638" stroke-width="3"/><ellipse cx="80" cy="76"`);
-  base=base.replace('<path d="M57 73',`${fringe}<path d="M57 73`);
+  // Draw the complete connected hair silhouette in front of the face ellipse.
+  // The scalp and fringe are one SVG path, not two disconnected layers.
+  base=base.replace('<ellipse cx="80" cy="76"', '<ellipse cx="80" cy="76"');
+  base=base.replace('<path d="M57 73',`<path d="${cap}" fill="${h}" stroke="#222638" stroke-width="3"/><path d="M57 73`);
   return base.replace('</svg>',`${outfit}${acc}${beard}</svg>`);
 }
 function carPaint(){try{return col(localStorage.getItem(key()+'-car'),'#df4358')}catch{return '#df4358'}}function render(){const quips=["Warning: may cause uncontrollable shoulder dancing.","Your ears called. They said ‘FINALLY.’","Caution: vibes may exceed the speed limit.","Press play. Blame the playlist later.","Side effects include legendary car concerts.","No thoughts. Just bangers.","Your next favourite song is hiding in here.","Prepare for a highly questionable dance move.","Turn it up. The neighbours love surprises.","Music so good your socks might leave.","Go on. Make your playlist proud.","Warning: spontaneous air-guitar expected.","This button has excellent taste. Probably.","Adventure first. Chores can wait.","May contain 100% certified earworms.","Your inner DJ is wearing sunglasses.","Let's find a tune worth losing your keys to.","Press play like nobody's judging your dance.","Buckle up. The shuffle goblin is driving.","Today's forecast: 100% chance of bops."];const quip=$('tlPlayQuip');if(quip)quip.textContent=quips[Math.floor(Math.random()*quips.length)];let a=read();$('tlAvatars').innerHTML=`<div class="tl-roadtrip"><svg class="garage141" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
