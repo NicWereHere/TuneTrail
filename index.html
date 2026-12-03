@@ -2459,6 +2459,24 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 #game-home .tl-roadtrip .tt-ad-style-classified .tt-billboard-name{font-family:Georgia,serif!important;font-style:normal!important;text-transform:none!important;}
 </style>
 
+
+<style id="tt-billboard-logo-and-no-ellipsis-v165">
+/* The selected company marks and compact arena-ribbon typography */
+@media (min-width:701px){
+  #game-home .tl-roadtrip .tt-public-billboard{height:58px!important;min-height:58px!important;top:1.2vh!important;padding:4px 7px!important;}
+  #game-home .tl-roadtrip .tt-billboard-screen{height:100%!important;}
+  #game-home .tl-roadtrip .tt-billboard-ad{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:flex-start!important;gap:clamp(8px,1.2vw,18px)!important;padding:2px clamp(10px,1.5vw,24px)!important;white-space:nowrap!important;}
+  #game-home .tl-roadtrip .tt-billboard-art{flex:0 0 42px!important;width:42px!important;height:42px!important;font-size:27px!important;display:flex!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important;overflow:visible!important;border-radius:10px!important;}
+  #game-home .tl-roadtrip .tt-billboard-copy{flex:1 1 auto!important;min-width:0!important;max-width:none!important;display:flex!important;flex-direction:row!important;align-items:center!important;gap:clamp(8px,1.3vw,20px)!important;white-space:nowrap!important;overflow:visible!important;}
+  #game-home .tl-roadtrip .tt-billboard-kicker{display:none!important;}
+  #game-home .tl-roadtrip .tt-billboard-name{flex:0 1 auto!important;min-width:0!important;max-width:58%!important;font-size:clamp(12px,1.35vw,19px)!important;line-height:1!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;letter-spacing:.25px!important;}
+  #game-home .tl-roadtrip .tt-billboard-tag{flex:1 1 auto!important;min-width:0!important;max-width:42%!important;font-size:clamp(9px,.9vw,12px)!important;line-height:1!important;white-space:nowrap!important;overflow:visible!important;text-overflow:clip!important;}
+  #game-home .tl-roadtrip .tt-billboard-ad:after{font-size:5px!important;right:5px!important;bottom:2px!important;}
+}
+/* Never show ellipses on the mobile billboard either; keep its compact layout. */
+#game-home .tt-billboard-name,#game-home .tt-billboard-tag{ text-overflow:clip!important; }
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -4210,24 +4228,24 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
 (function(){
   if(window.__ttPublicBillboard160)return;window.__ttPublicBillboard160=true;
   const ads=[
-    {name:"GALACTIC GULP",style:"neon",tag:"Tastes like space. Probably safe.",kicker:"INTERGALACTIC REFRESHMENTS",art:"🛸",bg:"linear-gradient(115deg,#39216f,#126d91 55%,#1bc6c1)",color:"#fff0a8"},
-    {name:"RACCOON AUTO REPAIR",style:"garage",tag:"We work nights. We take snacks.",kicker:"OPEN WHEN THE MOON IS OUT",art:"🦝",bg:"linear-gradient(115deg,#34404a,#8b5b37)",color:"#ffe0a3"},
-    {name:"FROG'S SPEEDY PADS",style:"eco",tag:"Hop in. We'll get you there.",kicker:"PREMIUM LILY-PAD TIRES",art:"🐸",bg:"linear-gradient(115deg,#174d35,#62a83e)",color:"#e8ff9d"},
-    {name:"ROYAL HAIR & REPAIR",style:"royal",tag:"Your majesty deserves a tune-up.",kicker:"BY APPOINTMENT, YOUR HIGHNESS",art:"👑",bg:"linear-gradient(115deg,#622d78,#c05a9d)",color:"#ffe7a7"},
-    {name:"BIG SPOILER ENERGY",style:"racing",tag:"More spoiler. Less control.",kicker:"PERFORMANCE PARTS & BAD IDEAS",art:"🏎️",bg:"linear-gradient(115deg,#7b1d25,#e65b36)",color:"#fff0bf"},
-    {name:"SQUEAKY CLEAN CAR WASH",style:"bubble",tag:"We wash away your bad decisions.",kicker:"FREE PICKLE AIR FRESHENER",art:"🫧",bg:"linear-gradient(115deg,#075a86,#35bfc9)",color:"#e4ffff"},
-    {name:"UNCLE WIGGLY'S BURGERS",style:"diner",tag:"Legally considered food.",kicker:"FRESH-ish OFF THE GRILL",art:"🍔",bg:"linear-gradient(115deg,#873b1d,#d88935)",color:"#fff0a7"},
-    {name:"HOP SHAKE",style:"pop",tag:"One sip and you'll leap for joy.",kicker:"LILY-PAD DAIRY SPECIAL",art:"🥤",bg:"linear-gradient(115deg,#286d37,#9bc63f)",color:"#f3ffb4"},
-    {name:"UFO PIZZA",style:"cosmic",tag:"Out of this world. Literally.",kicker:"DELIVERED BY BEAM-ME-UP",art:"🍕",bg:"linear-gradient(115deg,#303a83,#8a4da8)",color:"#fff1ad"},
-    {name:"THE DOG HOUSE",style:"roadside",tag:"We relish your business.",kicker:"HOT DOGS • COLD SODAS",art:"🌭",bg:"linear-gradient(115deg,#9c2f28,#e58b38)",color:"#fff3bd"},
-    {name:"WIZARD'S WARRANTIES",style:"mystic",tag:"We guarantee absolutely nothing.",kicker:"MAGICALLY NON-REFUNDABLE",art:"🧙",bg:"linear-gradient(115deg,#35205e,#7255a7)",color:"#f1dcff"},
-    {name:"LILY PAD LUXURY HOMES",style:"estate",tag:"Waterfront living. Literally.",kicker:"NOW LEASING • NO DRY LAND",art:"🏡",bg:"linear-gradient(115deg,#17645b,#5caa76)",color:"#e0ffda"},
-    {name:"PIGGY BANK LOANS",style:"finance",tag:"Borrow now. Oink later.",kicker:"APPROVAL MAY REQUIRE SNOUT",art:"🐷",bg:"linear-gradient(115deg,#8f3f65,#e58cae)",color:"#fff0f6"},
-    {name:"DJ DINO'S RECORD SHOP",style:"music",tag:"We sell hits. Not fossils.",kicker:"VINYL • MIXTAPES • ROAR MIXES",art:"🦖",bg:"linear-gradient(115deg,#135b59,#299e91)",color:"#e3fff0"},
-    {name:"THE SILENT DISCO",style:"club",tag:"Nobody knows what you're listening to.",kicker:"HEADPHONES REQUIRED • DANCING OPTIONAL",art:"🎧",bg:"linear-gradient(115deg,#24245f,#b23f88)",color:"#ffe2fb"},
-    {name:"GRANDMA'S MIXTAPES",style:"retro",tag:"She has better taste than you.",kicker:"HAND-DUBBED WITH LOVE",art:"📼",bg:"linear-gradient(115deg,#8b4b27,#d59b4b)",color:"#fff0c9"},
-    {name:"BREAKING NEWS",style:"news",tag:"Local frog wins race. Says it was just hopping.",kicker:"TUNETRAIL EVENING EDITION",art:"🐸",bg:"linear-gradient(115deg,#183d58,#3d7793)",color:"#fff4a8"},
-    {name:"NOW HIRING: COUCH TESTERS",style:"classified",tag:"Must be able to nap professionally.",kicker:"BENEFITS INCLUDE MORE NAPPING",art:"🛋️",bg:"linear-gradient(115deg,#6a442e,#b17b4c)",color:"#fff0c9"}
+    {name:"GALACTIC GULP",style:"neon",tag:"Tastes like space. Probably safe.",kicker:"INTERGALACTIC REFRESHMENTS",art:"🛸🥤",bg:"linear-gradient(115deg,#39216f,#126d91 55%,#1bc6c1)",color:"#fff0a8"},
+    {name:"RACCOON AUTO REPAIR",style:"garage",tag:"We work nights. We take snacks.",kicker:"OPEN WHEN THE MOON IS OUT",art:"🦝🧢",bg:"linear-gradient(115deg,#34404a,#8b5b37)",color:"#ffe0a3"},
+    {name:"FROG'S SPEEDY PADS",style:"eco",tag:"Hop in. We'll get you there.",kicker:"PREMIUM LILY-PAD TIRES",art:"🐾🐸",bg:"linear-gradient(115deg,#174d35,#62a83e)",color:"#e8ff9d"},
+    {name:"ROYAL HAIR & REPAIR",style:"royal",tag:"Your majesty deserves a tune-up.",kicker:"BY APPOINTMENT, YOUR HIGHNESS",art:"👑💇",bg:"linear-gradient(115deg,#622d78,#c05a9d)",color:"#ffe7a7"},
+    {name:"BIG SPOILER ENERGY",style:"racing",tag:"More spoiler. Less control.",kicker:"PERFORMANCE PARTS & BAD IDEAS",art:"🏎️🏁",bg:"linear-gradient(115deg,#7b1d25,#e65b36)",color:"#fff0bf"},
+    {name:"SQUEAKY CLEAN CAR WASH",style:"bubble",tag:"We wash away your bad decisions.",kicker:"FREE PICKLE AIR FRESHENER",art:"🫧✨",bg:"linear-gradient(115deg,#075a86,#35bfc9)",color:"#e4ffff"},
+    {name:"UNCLE WIGGLY'S BURGERS",style:"diner",tag:"Legally considered food.",kicker:"FRESH-ish OFF THE GRILL",art:"🍔〰️",bg:"linear-gradient(115deg,#873b1d,#d88935)",color:"#fff0a7"},
+    {name:"HOP SHAKE",style:"pop",tag:"One sip and you'll leap for joy.",kicker:"LILY-PAD DAIRY SPECIAL",art:"🥤🐸",bg:"linear-gradient(115deg,#286d37,#9bc63f)",color:"#f3ffb4"},
+    {name:"UFO PIZZA",style:"cosmic",tag:"Out of this world. Literally.",kicker:"DELIVERED BY BEAM-ME-UP",art:"🛸🍕",bg:"linear-gradient(115deg,#303a83,#8a4da8)",color:"#fff1ad"},
+    {name:"THE DOG HOUSE",style:"roadside",tag:"We relish your business.",kicker:"HOT DOGS • COLD SODAS",art:"🐶🌭",bg:"linear-gradient(115deg,#9c2f28,#e58b38)",color:"#fff3bd"},
+    {name:"WIZARD'S WARRANTIES",style:"mystic",tag:"We guarantee absolutely nothing.",kicker:"MAGICALLY NON-REFUNDABLE",art:"🧙🔧",bg:"linear-gradient(115deg,#35205e,#7255a7)",color:"#f1dcff"},
+    {name:"LILY PAD LUXURY HOMES",style:"estate",tag:"Waterfront living. Literally.",kicker:"NOW LEASING • NO DRY LAND",art:"🏡🪷",bg:"linear-gradient(115deg,#17645b,#5caa76)",color:"#e0ffda"},
+    {name:"PIGGY BANK LOANS",style:"finance",tag:"Borrow now. Oink later.",kicker:"APPROVAL MAY REQUIRE SNOUT",art:"🐷👔",bg:"linear-gradient(115deg,#8f3f65,#e58cae)",color:"#fff0f6"},
+    {name:"DJ DINO'S RECORD SHOP",style:"music",tag:"We sell hits. Not fossils.",kicker:"VINYL • MIXTAPES • ROAR MIXES",art:"🦖💿",bg:"linear-gradient(115deg,#135b59,#299e91)",color:"#e3fff0"},
+    {name:"THE SILENT DISCO",style:"club",tag:"Nobody knows what you're listening to.",kicker:"HEADPHONES REQUIRED • DANCING OPTIONAL",art:"🎧🕺",bg:"linear-gradient(115deg,#24245f,#b23f88)",color:"#ffe2fb"},
+    {name:"GRANDMA'S MIXTAPES",style:"retro",tag:"She has better taste than you.",kicker:"HAND-DUBBED WITH LOVE",art:"📼🌼",bg:"linear-gradient(115deg,#8b4b27,#d59b4b)",color:"#fff0c9"},
+    {name:"BREAKING NEWS",style:"news",tag:"Local frog wins race. Says it was just hopping.",kicker:"TUNETRAIL EVENING EDITION",art:"📺",bg:"linear-gradient(115deg,#183d58,#3d7793)",color:"#fff4a8"},
+    {name:"NOW HIRING: COUCH TESTERS",style:"classified",tag:"Must be able to nap professionally.",kicker:"BENEFITS INCLUDE MORE NAPPING",art:"🛋️😴",bg:"linear-gradient(115deg,#6a442e,#b17b4c)",color:"#fff0c9"}
   ];
   let index=Math.floor(Math.random()*ads.length),timer=null,root=null;
   function panel(ad,cls){const el=document.createElement('div');el.className='tt-billboard-ad tt-ad-style-'+(ad.style||'classic')+' '+(cls||'');el.dataset.adStyle=ad.style||'classic';el.style.background=ad.bg;el.style.color=ad.color;el.innerHTML='<div class="tt-billboard-art" aria-hidden="true">'+ad.art+'</div><div class="tt-billboard-copy"><span class="tt-billboard-kicker">'+ad.kicker+'</span><strong class="tt-billboard-name">'+ad.name+'</strong><span class="tt-billboard-tag">'+ad.tag+'</span></div>';return el;}
