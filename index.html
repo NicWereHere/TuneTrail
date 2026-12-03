@@ -2271,6 +2271,27 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 @media(max-width:700px){#game-home .tl-mode .tl-lobby-actions{gap:7px!important;margin-top:9px!important}#game-home .tl-mode .tl-invite-button,#game-home .tl-mode .tl-join-button{min-height:40px!important;padding:8px 6px!important;font-size:10px!important;letter-spacing:.35px!important}}
 </style>
 
+
+<style id="tt-auto-billboard-v160">
+#game-home .tt-public-billboard{position:absolute;z-index:4;top:1.2%;left:50%;transform:translateX(-50%);width:min(48%,620px);height:clamp(58px,11.5%,112px);min-height:58px;padding:7px 10px 9px;background:linear-gradient(180deg,#89949b,#34434c 18%,#18232b 20%,#0b141b 83%,#52616a 85%,#18232b);border:3px solid #c4cbd0;border-radius:8px;box-shadow:0 4px 0 #101820,0 7px 14px #0009,inset 0 0 0 2px #667780;overflow:hidden;pointer-events:none}
+#game-home .tt-public-billboard:before{content:"";position:absolute;inset:5px;border:1px solid #e3c477;border-radius:3px;opacity:.8;pointer-events:none}
+#game-home .tt-billboard-screen{position:relative;width:100%;height:100%;overflow:hidden;background:#131c24;border:2px solid #080e13;border-radius:3px;box-shadow:inset 0 0 12px #000b}
+#game-home .tt-billboard-ad{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.4vw,18px);padding:5px 12px;color:#fff;text-align:left;will-change:transform}
+#game-home .tt-billboard-ad.tt-enter{animation:ttBillboardEnter .8s cubic-bezier(.2,.75,.25,1) both}
+#game-home .tt-billboard-ad.tt-exit{animation:ttBillboardExit .8s cubic-bezier(.7,0,.8,.25) both}
+#game-home .tt-billboard-art{flex:0 0 auto;width:clamp(34px,6vw,68px);height:clamp(34px,6vw,68px);display:grid;place-items:center;border-radius:50%;font-size:clamp(25px,4.5vw,48px);line-height:1;background:radial-gradient(circle at 35% 28%,#fff8,#fff0 65%);filter:drop-shadow(0 2px 2px #0008)}
+#game-home .tt-billboard-copy{min-width:0;display:flex;flex-direction:column;gap:2px;text-shadow:0 2px 2px #0009}
+#game-home .tt-billboard-kicker{font:900 clamp(7px,1vw,10px)/1 Arial,sans-serif;letter-spacing:1.8px;text-transform:uppercase;opacity:.9}
+#game-home .tt-billboard-name{font:1000 italic clamp(13px,2.3vw,27px)/.98 Impact,'Arial Black',sans-serif;letter-spacing:.3px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game-home .tt-billboard-tag{font:800 clamp(8px,1.15vw,13px)/1.1 Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game-home .tt-billboard-ad:after{content:"TUNETRAIL • LOCAL";position:absolute;right:8px;bottom:3px;font:900 6px/1 Arial,sans-serif;letter-spacing:1px;opacity:.55}
+@keyframes ttBillboardEnter{from{transform:translateX(105%)}to{transform:translateX(0)}}
+@keyframes ttBillboardExit{from{transform:translateX(0)}to{transform:translateX(-105%)}}
+@media(max-width:700px){#game-home .tt-public-billboard{top:1.5%;width:62%;height:clamp(54px,24%,72px);min-height:54px;padding:5px 6px 7px;border-width:2px}#game-home .tt-billboard-ad{gap:5px;padding:4px 8px}#game-home .tt-billboard-art{width:34px;height:34px;font-size:25px}#game-home .tt-billboard-kicker{font-size:6px;letter-spacing:1px}#game-home .tt-billboard-name{font-size:clamp(12px,3.6vw,17px)}#game-home .tt-billboard-tag{font-size:8px}#game-home .tt-billboard-ad:after{font-size:5px;right:5px}}
+:root[data-theme] #game-home .tl-roadtrip .tt-billboard-ad.tt-enter{animation:ttBillboardEnter .8s cubic-bezier(.2,.75,.25,1) both!important}:root[data-theme] #game-home .tl-roadtrip .tt-billboard-ad.tt-exit{animation:ttBillboardExit .8s cubic-bezier(.7,0,.8,.25) both!important}
+@media(prefers-reduced-motion:reduce){:root[data-theme] #game-home .tl-roadtrip .tt-billboard-ad.tt-enter,:root[data-theme] #game-home .tl-roadtrip .tt-billboard-ad.tt-exit{animation-duration:.01ms!important}}
+</style>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -4014,6 +4035,40 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
       }finally{invite.disabled=false;invite.innerHTML=old;}
     }
   }, true);
+})();
+</script>
+
+
+<script id="tt-auto-billboard-script-v160">
+(function(){
+  if(window.__ttPublicBillboard160)return;window.__ttPublicBillboard160=true;
+  const ads=[
+    {name:"GALACTIC GULP",tag:"Tastes like space. Probably safe.",kicker:"INTERGALACTIC REFRESHMENTS",art:"🛸",bg:"linear-gradient(115deg,#39216f,#126d91 55%,#1bc6c1)",color:"#fff0a8"},
+    {name:"RACCOON AUTO REPAIR",tag:"We work nights. We take snacks.",kicker:"OPEN WHEN THE MOON IS OUT",art:"🦝",bg:"linear-gradient(115deg,#34404a,#8b5b37)",color:"#ffe0a3"},
+    {name:"FROG'S SPEEDY PADS",tag:"Hop in. We'll get you there.",kicker:"PREMIUM LILY-PAD TIRES",art:"🐸",bg:"linear-gradient(115deg,#174d35,#62a83e)",color:"#e8ff9d"},
+    {name:"ROYAL HAIR & REPAIR",tag:"Your majesty deserves a tune-up.",kicker:"BY APPOINTMENT, YOUR HIGHNESS",art:"👑",bg:"linear-gradient(115deg,#622d78,#c05a9d)",color:"#ffe7a7"},
+    {name:"BIG SPOILER ENERGY",tag:"More spoiler. Less control.",kicker:"PERFORMANCE PARTS & BAD IDEAS",art:"🏎️",bg:"linear-gradient(115deg,#7b1d25,#e65b36)",color:"#fff0bf"},
+    {name:"SQUEAKY CLEAN CAR WASH",tag:"We wash away your bad decisions.",kicker:"FREE PICKLE AIR FRESHENER",art:"🫧",bg:"linear-gradient(115deg,#075a86,#35bfc9)",color:"#e4ffff"},
+    {name:"UNCLE WIGGLY'S BURGERS",tag:"Legally considered food.",kicker:"FRESH-ish OFF THE GRILL",art:"🍔",bg:"linear-gradient(115deg,#873b1d,#d88935)",color:"#fff0a7"},
+    {name:"HOP SHAKE",tag:"One sip and you'll leap for joy.",kicker:"LILY-PAD DAIRY SPECIAL",art:"🥤",bg:"linear-gradient(115deg,#286d37,#9bc63f)",color:"#f3ffb4"},
+    {name:"UFO PIZZA",tag:"Out of this world. Literally.",kicker:"DELIVERED BY BEAM-ME-UP",art:"🍕",bg:"linear-gradient(115deg,#303a83,#8a4da8)",color:"#fff1ad"},
+    {name:"THE DOG HOUSE",tag:"We relish your business.",kicker:"HOT DOGS • COLD SODAS",art:"🌭",bg:"linear-gradient(115deg,#9c2f28,#e58b38)",color:"#fff3bd"},
+    {name:"WIZARD'S WARRANTIES",tag:"We guarantee absolutely nothing.",kicker:"MAGICALLY NON-REFUNDABLE",art:"🧙",bg:"linear-gradient(115deg,#35205e,#7255a7)",color:"#f1dcff"},
+    {name:"LILY PAD LUXURY HOMES",tag:"Waterfront living. Literally.",kicker:"NOW LEASING • NO DRY LAND",art:"🏡",bg:"linear-gradient(115deg,#17645b,#5caa76)",color:"#e0ffda"},
+    {name:"PIGGY BANK LOANS",tag:"Borrow now. Oink later.",kicker:"APPROVAL MAY REQUIRE SNOUT",art:"🐷",bg:"linear-gradient(115deg,#8f3f65,#e58cae)",color:"#fff0f6"},
+    {name:"DJ DINO'S RECORD SHOP",tag:"We sell hits. Not fossils.",kicker:"VINYL • MIXTAPES • ROAR MIXES",art:"🦖",bg:"linear-gradient(115deg,#135b59,#299e91)",color:"#e3fff0"},
+    {name:"THE SILENT DISCO",tag:"Nobody knows what you're listening to.",kicker:"HEADPHONES REQUIRED • DANCING OPTIONAL",art:"🎧",bg:"linear-gradient(115deg,#24245f,#b23f88)",color:"#ffe2fb"},
+    {name:"GRANDMA'S MIXTAPES",tag:"She has better taste than you.",kicker:"HAND-DUBBED WITH LOVE",art:"📼",bg:"linear-gradient(115deg,#8b4b27,#d59b4b)",color:"#fff0c9"},
+    {name:"BREAKING NEWS",tag:"Local frog wins race. Says it was just hopping.",kicker:"TUNETRAIL EVENING EDITION",art:"🐸",bg:"linear-gradient(115deg,#183d58,#3d7793)",color:"#fff4a8"},
+    {name:"NOW HIRING: COUCH TESTERS",tag:"Must be able to nap professionally.",kicker:"BENEFITS INCLUDE MORE NAPPING",art:"🛋️",bg:"linear-gradient(115deg,#6a442e,#b17b4c)",color:"#fff0c9"}
+  ];
+  let index=Math.floor(Math.random()*ads.length),timer=null,root=null;
+  function panel(ad,cls){const el=document.createElement('div');el.className='tt-billboard-ad '+(cls||'');el.style.background=ad.bg;el.style.color=ad.color;el.innerHTML='<div class="tt-billboard-art" aria-hidden="true">'+ad.art+'</div><div class="tt-billboard-copy"><span class="tt-billboard-kicker">'+ad.kicker+'</span><strong class="tt-billboard-name">'+ad.name+'</strong><span class="tt-billboard-tag">'+ad.tag+'</span></div>';return el;}
+  function mount(){const road=document.querySelector('#game-home .tl-roadtrip');if(!road)return;if(root&&root.isConnected)return;root=document.createElement('div');root.className='tt-public-billboard';root.setAttribute('aria-label','Automatic rotating fictional local advertisements');const screen=document.createElement('div');screen.className='tt-billboard-screen';screen.appendChild(panel(ads[index],''));root.appendChild(screen);road.appendChild(root);}
+  function rotate(){if(!root||!root.isConnected){mount();return;}const screen=root.querySelector('.tt-billboard-screen');if(!screen)return;const next=(index+1)%ads.length;const old=screen.querySelector('.tt-billboard-ad');const incoming=panel(ads[next],'tt-enter');if(old){old.classList.add('tt-exit');old.addEventListener('animationend',()=>old.remove(),{once:true});}screen.appendChild(incoming);index=next;}
+  function schedule(){if(timer)clearInterval(timer);timer=setInterval(()=>{if(document.hidden||!document.querySelector('#game-home.active'))return;rotate();},6500);}
+  function init(){mount();schedule();const home=document.getElementById('game-home');if(home)new MutationObserver(()=>{if(!document.querySelector('#game-home .tt-public-billboard')){root=null;mount();}}).observe(home,{childList:true,subtree:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
 
