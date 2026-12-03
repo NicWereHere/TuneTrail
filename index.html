@@ -2071,6 +2071,36 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
 :root[data-tt-motion=off] #game-home .tl-foreground-person svg,:root[data-tt-paused=yes] #game-home .tl-foreground-person svg{animation:none!important}
 @media(prefers-reduced-motion:reduce){#game-home .tl-foreground-person svg{animation:none!important}}
 </style>
+
+<style id="tunetrail-home-car-depth-fix">
+/* Keep the full race car as one unified background illustration; bring mascots down into the foreground. */
+:root[data-theme] #game-home .tl-car{
+  position:absolute!important; left:50%!important; right:auto!important; top:auto!important; bottom:1%!important;
+  width:min(78%,760px)!important; max-width:760px!important; aspect-ratio:720/330!important;
+  transform:translateX(-50%)!important; z-index:1!important; opacity:1!important;
+  filter:drop-shadow(0 15px 13px #000b)!important; animation:none!important;
+}
+:root[data-theme] #game-home .tl-carbody{
+  position:absolute!important; inset:0!important; width:100%!important; height:100%!important;
+  z-index:1!important; overflow:visible!important; transform:none!important;
+}
+:root[data-theme] #game-home .tl-seats{display:none!important}
+:root[data-theme] #game-home .tl-foreground-avatars{
+  left:5%!important; bottom:1%!important; width:56%!important; height:61%!important;
+  z-index:4!important; align-items:flex-end!important;
+}
+:root[data-theme] #game-home .tl-foreground-person{height:100%!important; justify-content:flex-end!important}
+:root[data-theme] #game-home .tl-foreground-person svg{height:calc(100% - 22px)!important; max-height:100%!important}
+@media(max-width:700px){
+  :root[data-theme] #game-home .tl-car{left:53%!important; right:auto!important; bottom:2%!important; width:88%!important; max-width:none!important; transform:translateX(-50%)!important}
+  :root[data-theme] #game-home .tl-foreground-avatars{left:2%!important; bottom:1%!important; width:70%!important; height:57%!important}
+  :root[data-theme] #game-home .tl-foreground-person svg{height:calc(100% - 20px)!important}
+}
+@media(max-width:390px){
+  :root[data-theme] #game-home .tl-car{width:94%!important}
+  :root[data-theme] #game-home .tl-foreground-avatars{width:74%!important; height:54%!important}
+}
+</style>
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
