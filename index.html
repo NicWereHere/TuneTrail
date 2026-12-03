@@ -1834,60 +1834,198 @@ button.primary:active, button.generate-button:active, button.winner-button:activ
 }
 </style>
 
-<style id="tunetrail-spotify-now-playing">
-/* Spotify-like Now Playing treatment for Music Garage. Visual-only overrides; all TuneTrail markup and JS are retained. */
-#discover.garage-discover{box-sizing:border-box!important;min-height:100%!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;padding:12px 16px 34px!important;color:#fff!important;background:radial-gradient(ellipse at 50% 0%,#55312e 0%,#30201e 36%,#191515 70%,#121212 100%)!important}
-#discover.garage-discover .garage-topline{display:flex!important;justify-content:center!important;align-items:center!important;margin:0 auto 8px!important;padding:3px!important;color:#eee!important;font-size:10px!important;letter-spacing:1.4px!important}
-#discover.garage-discover .garage-topline span:first-child{display:none!important}#discover.garage-discover .garage-topline span:last-child{display:block!important;color:#eee!important}
-#discover.garage-discover .garage-heading{max-width:650px!important;margin:0 auto 10px!important;text-align:center!important}
-#discover.garage-discover .garage-heading .greeting,#discover.garage-discover .garage-heading p{display:none!important}
-#discover.garage-discover .garage-heading h1{margin:0!important;color:#f5f5f5!important;font-size:12px!important;font-weight:700!important;letter-spacing:1.5px!important}
-#discover.garage-discover .garage-bay{max-width:720px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+<style id="tunetrail-spotify-garage-redesign">
+/* TuneTrail Music Garage: Spotify-inspired now-playing layout.
+   Presentation-only overrides: all original controls, IDs, data and JS remain intact. */
+#discover.garage-discover{
+  --tt-player-bg:#321715; --tt-player-deep:#1c0d0d; --tt-player-accent:#1ed760;
+  background:radial-gradient(ellipse at 50% 15%,#71302a 0%,#431d1a 48%,#210f10 100%)!important;
+  color:#fff!important; overflow-y:auto!important; overscroll-behavior:contain;
+  padding:16px clamp(14px,4vw,34px) max(30px,env(safe-area-inset-bottom))!important;
+}
+#discover.garage-discover .garage-topline{
+  display:flex!important; justify-content:center!important; margin:0 auto 12px!important;
+  color:#e6c7c1!important; font-size:10px!important; letter-spacing:1.8px!important;
+}
+#discover.garage-discover .garage-topline span:last-child{display:none!important}
+#discover.garage-discover .garage-heading{
+  text-align:center!important; margin:0 auto 16px!important; max-width:620px!important;
+}
+#discover.garage-discover .garage-heading .greeting{display:none!important}
+#discover.garage-discover .garage-heading h1{
+  font-family:inherit!important; font-size:13px!important; letter-spacing:2.4px!important;
+  color:#f1d6d1!important; font-weight:750!important; margin:0 0 4px!important;
+}
+#discover.garage-discover .garage-heading p{font-size:12px!important;color:#c6a7a2!important}
+#discover.garage-discover .garage-bay{
+  max-width:760px!important; margin:0 auto!important; padding:0!important;
+  border:0!important; border-radius:0!important; background:transparent!important;
+  box-shadow:none!important; overflow:visible!important;
+}
 #discover.garage-discover .garage-sign{display:none!important}
-#discover.garage-discover .garage-toolbar{display:flex!important;justify-content:center!important;gap:8px!important;margin:0 auto 8px!important;padding:0!important;border:0!important;background:transparent!important}
-#discover.garage-discover .mode-button{min-height:32px!important;padding:7px 13px!important;border:1px solid #ffffff35!important;border-radius:999px!important;background:#ffffff12!important;color:#fff!important;font-size:10px!important;font-weight:700!important}
-#discover.garage-discover .mode-button.active{background:#fff!important;color:#171717!important;border-color:#fff!important}
-#discover.garage-discover .mode-caption{margin:0 auto 10px!important;padding:0 5px!important;background:transparent!important;color:#bdbdbd!important;text-align:center!important;font-size:10px!important}
-#discover.garage-discover .garage-intensity{max-width:580px!important;margin:0 auto 12px!important;padding:8px 12px!important;display:flex!important;gap:10px!important;align-items:center!important;border:1px solid #ffffff20!important;border-radius:12px!important;background:#ffffff0d!important;color:#eee!important}
-#discover.garage-discover .garage-intensity input{accent-color:#1ed760!important}#discover.garage-discover .garage-intensity strong{color:#1ed760!important}
-#discover.garage-discover .garage-floor{padding:clamp(12px,3vw,24px)!important;border:1px solid #ffffff12!important;border-radius:20px!important;background:linear-gradient(160deg,#51302d 0%,#332321 38%,#211a19 76%,#171414 100%)!important;box-shadow:0 18px 50px #0008!important;overflow:visible!important}
-#discover.garage-discover .garage-floor:before,#discover.garage-discover .garage-floor:after{display:none!important}
-#discover.garage-discover .garage-workbench{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;width:100%!important;min-height:0!important}
-#discover.garage-discover .garage-art-zone{display:contents!important}
-#discover.garage-discover .garage-art-frame{display:block!important;width:min(78vw,440px)!important;max-width:100%!important;height:auto!important;aspect-ratio:1/1!important;margin:2px auto 20px!important;padding:0!important;overflow:hidden!important;border:0!important;border-radius:3px!important;background:#292929!important;box-shadow:0 18px 40px #0009!important}
+#discover.garage-discover .garage-toolbar{
+  display:flex!important; justify-content:center!important; gap:8px!important;
+  background:transparent!important; border:0!important; padding:0 0 8px!important;
+}
+#discover.garage-discover .mode-button{
+  min-height:34px!important; padding:7px 13px!important; border-radius:999px!important;
+  background:#ffffff12!important; border:1px solid #ffffff35!important;
+  color:#f6e9e7!important; font-size:10px!important; letter-spacing:.7px!important;
+}
+#discover.garage-discover .mode-button.active{
+  background:#ffffff!important;color:#351817!important;border-color:#fff!important;
+}
+#discover.garage-discover .mode-caption{
+  background:transparent!important; color:#d1b5b0!important;
+  text-align:center!important; font-size:10px!important; padding:0 8px 12px!important;
+}
+#discover.garage-discover .garage-intensity{
+  max-width:420px!important; margin:0 auto 16px!important; padding:8px 12px!important;
+  display:flex!important; align-items:center!important; gap:10px!important;
+  background:#ffffff0d!important; border:1px solid #ffffff20!important;
+  border-radius:12px!important; color:#f0d8d3!important;
+}
+#discover.garage-discover .garage-intensity label{font-size:9px!important;letter-spacing:1px!important}
+#discover.garage-discover .garage-intensity input{accent-color:#1ed760!important}
+#discover.garage-discover .garage-intensity strong{color:#1ed760!important;font-size:11px!important}
+#discover.garage-discover .garage-floor{
+  padding:0!important; background:transparent!important; border:0!important;
+  box-shadow:none!important; overflow:visible!important;
+}
+#discover.garage-discover .garage-floor:before,
+#discover.garage-discover .garage-floor:after{display:none!important}
+#discover.garage-discover .garage-workbench{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  gap:16px!important; min-height:0!important; width:100%!important;
+}
+#discover.garage-discover .garage-art-zone{
+  display:flex!important; flex-direction:column!important; align-items:stretch!important;
+  width:100%!important; min-width:0!important; gap:0!important;
+}
+#discover.garage-discover .garage-art-frame{
+  display:block!important; width:min(82vw,430px)!important; max-width:100%!important;
+  aspect-ratio:1/1!important; height:auto!important; margin:0 auto 22px!important;
+  border:0!important; border-radius:5px!important; overflow:hidden!important;
+  background:#4a2824!important; box-shadow:0 22px 55px #09050588!important;
+}
 #discover.garage-discover .garage-art-frame:before{display:none!important}
-#discover.garage-discover #art{width:100%!important;height:100%!important;min-height:0!important;aspect-ratio:1/1!important;border:0!important;border-radius:3px!important;background-size:cover!important;background-position:center!important}
-#discover.garage-discover #art img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;border-radius:3px!important}
+#discover.garage-discover #art{
+  width:100%!important;height:100%!important;min-height:0!important;
+  aspect-ratio:1/1!important; border:0!important;border-radius:5px!important;
+  background:#4a2824!important; background-size:cover!important;background-position:center!important;
+}
+#discover.garage-discover #art img{
+  display:block!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;border-radius:5px!important;
+}
 #discover.garage-discover .garage-art-caption{display:none!important}
-#discover.garage-discover .garage-song-card{display:block!important;width:100%!important;max-width:580px!important;margin:0 auto!important;padding:0 1px 16px!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;text-align:left!important}
-#discover.garage-discover .garage-song-card .sub{display:block!important;margin:0 0 5px!important;color:#bdbdbd!important;font-size:10px!important;letter-spacing:1px!important}
-#discover.garage-discover .garage-song-card h2{margin:0!important;color:#fff!important;font-size:clamp(23px,5vw,32px)!important;font-weight:800!important;line-height:1.12!important;letter-spacing:-.6px!important}
-#discover.garage-discover .garage-song-card .song-link{color:#fff!important;text-decoration:none!important}
-#discover.garage-discover .garage-song-card #artist{margin:4px 0 0!important;color:#d0c8c6!important;font-size:15px!important;font-weight:500!important}
-#discover.garage-discover .garage-song-card .album{margin-top:4px!important;color:#b7aaa7!important;font-size:11px!important}
-#discover.garage-discover .garage-song-card .why{margin-top:12px!important;padding:10px 12px!important;border:1px solid #ffffff1c!important;border-left:3px solid #1ed760!important;border-radius:8px!important;background:#ffffff0d!important;color:#eee!important}
-#discover.garage-discover .why-label{color:#1ed760!important}
-#discover.garage-discover .garage-console{display:block!important;width:100%!important;max-width:580px!important;margin:0 auto!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#discover.garage-discover .garage-song-card{
+  width:100%!important; max-width:620px!important; margin:0 auto!important;
+  padding:0 2px!important; text-align:left!important; background:transparent!important;
+  border:0!important; border-radius:0!important; box-shadow:none!important;
+}
+#discover.garage-discover .garage-song-card .sub{display:none!important}
+#discover.garage-discover .garage-song-card h2{
+  font-family:inherit!important;font-size:clamp(25px,6vw,34px)!important;
+  font-weight:850!important;letter-spacing:-1px!important;line-height:1.12!important;
+  margin:0 0 5px!important;color:#fff!important;
+}
+#discover.garage-discover .garage-song-card .song-link{color:#fff!important}
+#discover.garage-discover .garage-song-card #artist{
+  color:#d7c4c1!important;font-size:17px!important;font-weight:500!important;margin:0!important;
+}
+#discover.garage-discover .garage-song-card .album{
+  color:#b99b96!important;font-size:12px!important;margin-top:3px!important;
+}
+#discover.garage-discover .garage-song-card .why{
+  margin-top:12px!important;padding:10px 12px!important;border-radius:12px!important;
+  background:#ffffff10!important;border:1px solid #ffffff1c!important;color:#f0dfdc!important;
+}
+#discover.garage-discover .garage-song-card .why-label{color:#1ed760!important}
+#discover.garage-discover .garage-console{
+  width:100%!important;max-width:620px!important;margin:0 auto!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;overflow:visible!important;
+}
 #discover.garage-discover .console-head{display:none!important}
-#discover.garage-discover .console-body{display:flex!important;flex-direction:column!important;gap:13px!important;padding:0!important}
-#discover.garage-discover .audio-preview{display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;align-items:center!important;gap:9px!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important}
-#discover.garage-discover #audioPlayButton,#discover.garage-discover #audioMuteButton{min-height:42px!important;padding:9px 13px!important;border:0!important;border-radius:999px!important;font-weight:800!important}
-#discover.garage-discover #audioPlayButton{background:#fff!important;color:#171717!important}#discover.garage-discover #audioMuteButton{background:#ffffff1c!important;color:#fff!important}
-#discover.garage-discover .preview-timeline{grid-column:1/-1!important;margin:5px 0 0!important}
-#discover.garage-discover .preview-timeline-head{display:flex!important;justify-content:space-between!important;color:#c7c0be!important;font-size:10px!important}
-#discover.garage-discover .preview-track{height:4px!important;margin-top:7px!important;border-radius:99px!important;background:#ffffff55!important}
-#discover.garage-discover .preview-track-fill{border-radius:99px!important;background:#1ed760!important}
-#discover.garage-discover .audio-preview-status{grid-column:1/-1!important;color:#bdbdbd!important;font-size:10px!important}
-#discover.garage-discover .spotify-button{order:2!important;display:flex!important;justify-content:center!important;align-items:center!important;min-height:44px!important;padding:10px 16px!important;border:0!important;border-radius:999px!important;background:#1ed760!important;color:#071b0e!important;font-weight:850!important}
-#discover.garage-discover #anotherButton{order:3!important;width:100%!important;min-height:46px!important;border:0!important;border-radius:999px!important;background:#fff!important;color:#171717!important;font-size:14px!important;font-weight:850!important}
-#discover.garage-discover .rating-area{order:4!important;margin:4px 0 0!important;padding:14px!important;border:1px solid #ffffff20!important;border-radius:14px!important;background:#ffffff0d!important;color:#fff!important}
-#discover.garage-discover .rating-title{color:#eee!important}#discover.garage-discover .rating-value{color:#1ed760!important}#discover.garage-discover #ratingSlider{accent-color:#1ed760!important}#discover.garage-discover .range-labels{color:#bbb!important}
-#discover.garage-discover #rateButton{min-height:42px!important;border:0!important;border-radius:999px!important;background:#1ed760!important;color:#071b0e!important}
-#discover.garage-discover .garage-bottom{display:flex!important;flex-wrap:wrap!important;gap:10px!important;max-width:580px!important;margin:14px auto 0!important;padding:0!important;border:0!important;background:transparent!important}
-#discover.garage-discover .garage-bottom .status{color:#ddd!important}#discover.garage-discover .garage-bottom .secondary,#discover.garage-discover .search-panel summary{border:1px solid #ffffff30!important;border-radius:999px!important;background:#ffffff14!important;color:#fff!important}
-#discover.garage-discover .search-panel{max-width:580px!important;margin:15px auto 0!important;padding:12px!important;border:1px solid #ffffff24!important;border-radius:14px!important;background:#ffffff0d!important;color:#fff!important}
-#discover.garage-discover .search-inner input{border:1px solid #ffffff35!important;background:#181818!important;color:#fff!important}
-@media(max-width:600px){#discover.garage-discover{padding:9px 12px 28px!important}#discover.garage-discover .garage-floor{padding:12px!important;border-radius:16px!important}#discover.garage-discover .garage-art-frame{width:min(82vw,420px)!important;margin-bottom:18px!important}#discover.garage-discover .garage-song-card h2{font-size:25px!important}#discover.garage-discover .garage-song-card #artist{font-size:14px!important}}
+#discover.garage-discover .console-body{
+  display:flex!important;flex-direction:column!important;gap:14px!important;
+  padding:0!important;
+}
+#discover.garage-discover .spotify-button{
+  display:inline-flex!important;align-self:flex-start!important;order:0!important;
+  background:#1ed760!important;color:#102314!important;border:0!important;
+  border-radius:999px!important;padding:9px 16px!important;font-weight:800!important;
+}
+#discover.garage-discover .audio-preview{
+  display:grid!important;grid-template-columns:auto auto minmax(0,1fr)!important;
+  align-items:center!important;gap:9px!important;padding:12px 0 4px!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+}
+#discover.garage-discover #audioPlayButton,
+#discover.garage-discover #audioMuteButton{
+  min-height:42px!important;padding:9px 14px!important;border:0!important;
+  border-radius:999px!important;font-weight:800!important;
+}
+#discover.garage-discover #audioPlayButton{background:#fff!important;color:#321715!important}
+#discover.garage-discover #audioMuteButton{background:#ffffff18!important;color:#fff!important}
+#discover.garage-discover .preview-timeline{grid-column:1/-1!important;margin:4px 0 0!important}
+#discover.garage-discover .preview-timeline-head{
+  color:#d8c1bd!important;font-size:10px!important;display:flex!important;
+  justify-content:space-between!important;
+}
+#discover.garage-discover .preview-track{height:5px!important;background:#ffffff40!important;border-radius:99px!important}
+#discover.garage-discover .preview-track-fill{background:#1ed760!important;border-radius:99px!important}
+#discover.garage-discover .audio-preview-status{
+  grid-column:1/-1!important;color:#cbb1ad!important;font-size:11px!important;
+}
+#discover.garage-discover #anotherButton{
+  order:2!important;width:100%!important;min-height:48px!important;
+  border:0!important;border-radius:999px!important;background:#1ed760!important;
+  color:#102314!important;font-weight:850!important;font-size:15px!important;
+}
+#discover.garage-discover .rating-area{
+  order:3!important;margin-top:2px!important;padding:16px!important;
+  background:#ffffff10!important;border:1px solid #ffffff20!important;
+  border-radius:16px!important;color:#fff!important;
+}
+#discover.garage-discover .rating-title{color:#e9d4d0!important}
+#discover.garage-discover .rating-value{color:#1ed760!important}
+#discover.garage-discover #ratingSlider{accent-color:#1ed760!important}
+#discover.garage-discover .range-labels{color:#cbb1ad!important}
+#discover.garage-discover #rateButton{
+  background:#fff!important;color:#321715!important;border:0!important;
+  border-radius:999px!important;min-height:44px!important;
+}
+#discover.garage-discover .garage-bottom{
+  max-width:620px!important;margin:14px auto 0!important;padding:0!important;
+  display:flex!important;flex-wrap:wrap!important;gap:10px!important;
+  background:transparent!important;border:0!important;
+}
+#discover.garage-discover .garage-bottom .status{color:#d7c2be!important}
+#discover.garage-discover .garage-bottom .secondary,
+#discover.garage-discover .search-panel summary{
+  color:#fff!important;background:#ffffff14!important;border:1px solid #ffffff30!important;
+  border-radius:999px!important;
+}
+#discover.garage-discover .search-panel{
+  max-width:620px!important;margin:16px auto 0!important;padding:12px 15px!important;
+  background:#ffffff0d!important;border:1px solid #ffffff24!important;
+  border-radius:15px!important;color:#fff!important;
+}
+#discover.garage-discover .search-panel summary{display:list-item!important;padding:10px!important}
+#discover.garage-discover .search-inner input{
+  background:#180d0d!important;color:#fff!important;border:1px solid #ffffff35!important;
+}
+#discover.garage-discover .search-inner .result{border-bottom:1px solid #ffffff25!important;color:#fff!important}
+@media(max-width:600px){
+  #discover.garage-discover{padding:12px 18px max(34px,env(safe-area-inset-bottom))!important}
+  #discover.garage-discover .garage-heading{margin-bottom:12px!important}
+  #discover.garage-discover .garage-art-frame{width:min(84vw,430px)!important;margin-bottom:19px!important}
+  #discover.garage-discover .garage-song-card h2{font-size:27px!important}
+  #discover.garage-discover .garage-song-card #artist{font-size:16px!important}
+  #discover.garage-discover .audio-preview{grid-template-columns:auto auto minmax(0,1fr)!important}
+}
 </style>
 
 </head>
@@ -3211,7 +3349,72 @@ showTab("game-home");
 (()=>{const root=document.documentElement;const defaults={cycle:'auto',quality:'high',motion:true,particles:true,transitions:true};let cfg={...defaults};try{cfg={...cfg,...JSON.parse(localStorage.getItem('ttGraphics11')||'{}')}}catch(e){};const controls={cycle:'ttCycle',quality:'ttQuality',motion:'ttMotion',particles:'ttParticles',transitions:'ttTransitions'};function apply(){let h=new Date().getHours();root.dataset.ttTime=cfg.cycle==='auto'?(h<6||h>=21?'night':h<9?'dawn':h<18?'day':'sunset'):cfg.cycle;root.dataset.ttQuality=cfg.quality;for(const k of ['motion','particles','transitions'])root.dataset['tt'+k[0].toUpperCase()+k.slice(1)]=cfg[k]?'on':'off';root.dataset.ttPaused=document.hidden||document.getElementById('drivingMode').classList.contains('open')?'yes':'no'}for(const [k,id] of Object.entries(controls)){const el=document.getElementById(id);if(el.type==='checkbox')el.checked=cfg[k];else el.value=cfg[k];el.addEventListener('change',()=>{cfg[k]=el.type==='checkbox'?el.checked:el.value;try{localStorage.setItem('ttGraphics11',JSON.stringify(cfg))}catch(e){}apply()})}for(let i=0;i<48;i++){let el=document.createElement('i');el.style.left=((i*137+17)%997)/10+'%';el.style.top=((i*47+9)%991)/10+'%';el.style.animationDelay=-(i%9)+'s';document.querySelector('.ttStars').append(el)}for(let i=0;i<16;i++){let el=document.createElement('i');el.textContent='✿';el.style.left=(i*37%100)+'%';el.style.animationDelay=-(i*3%22)+'s';document.querySelector('.ttPetals').append(el)}document.addEventListener('visibilitychange',apply);new MutationObserver(apply).observe(document.getElementById('drivingMode'),{attributes:true,attributeFilter:['class']});setInterval(apply,30000);apply()})();
 </script>
 <script>
-(()=>{const $=id=>document.getElementById(id), modes=[['discover','Music Discovery','Discover new music and expand your taste.'],...ttGames.filter(x=>x[0]!=='daily')], colors=['#2479bc','#ba692e','#218263','#8052a9','#b94052','#a18326','#a64491','#a67429'];let index=0;try{index=Math.max(0,modes.findIndex(m=>m[0]===localStorage.getItem('tlMode12')))}catch{};const defaults=[{hair:'#8b432e',skin:'#f0c4a6',shirt:'#a9c9e3',pants:'#34343e',shoes:'#f1eee5',style:'long',accessory:'rings'},{hair:'#49372c',skin:'#e9b99a',shirt:'#202f58',pants:'#555763',shoes:'#e7e9ef',style:'messy',accessory:'mustache'}];const key=()=> 'tlLocker12-'+activeProfileId;function read(){try{let a=JSON.parse(localStorage.getItem(key()));if(Array.isArray(a)&&a.length===2)return defaults.map((d,i)=>({...d,...a[i]}))}catch{}return defaults.map(d=>({...d}))}const col=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;function avatarBase(a){let h=col(a.hair,'#49372c'),sk=col(a.skin,'#e9b99a'),sh=col(a.shirt,'#202f58'),p=col(a.pants,'#555763'),shoe=col(a.shoes,'#eeeeee');return `<svg viewBox="0 0 160 300" role="img" aria-label="Custom cartoon character"><g stroke="#222638" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${a.style==='long'?`<path d="M43 39Q20 70 30 125Q17 145 38 165L121 162Q140 143 129 119Q143 58 110 32Z" fill="${h}"/>`:''}<path d="M49 173L42 250 36 275 67 277 80 205 92 277 124 275 116 249 111 173Z" fill="${p}"/><path d="M39 265Q25 274 28 285H70L69 268ZM93 268L92 285H134Q138 275 121 265Z" fill="${shoe}"/><path d="M33 280H69M94 280H132" fill="none" stroke="#777"/><path d="M47 114Q34 121 29 147L25 180Q28 191 40 184L49 153M113 114Q126 121 131 147L135 180Q132 191 120 184L111 153" fill="${sk}"/><path d="M62 104V118H98V104" fill="${sk}"/><path d="M62 112Q80 127 98 112L119 123 130 149 112 158 109 181Q80 192 51 181L48 158 30 149 41 123Z" fill="${sh}"/><path d="M65 145Q80 130 95 145L80 160Z" fill="#ffffff" opacity=".7" stroke="none"/><ellipse cx="80" cy="76" rx="39" ry="43" fill="${sk}"/><path d="M43 70Q31 44 53 31Q75 13 104 29Q128 39 119 71L106 52 92 61 78 47 65 60 51 53Z" fill="${h}"/>${a.style==='messy'?`<path d="M40 52L31 42 48 39 42 27 61 31 68 17 82 29 96 19 104 31 121 27 117 42 130 47 117 58 105 48 91 60 80 48 67 58 57 48Z" fill="${h}"/>`:a.style==='long'?`<path d="M80 31Q47 24 38 58L39 94 49 79 53 55 80 40Q111 45 120 77L122 53Q113 25 80 31Z" fill="${h}"/>`:''}<path d="M57 73L69 71M91 71L103 73" fill="none" stroke="${h}"/><ellipse cx="65" cy="80" rx="4" ry="5" fill="#263342" stroke="none"/><ellipse cx="95" cy="80" rx="4" ry="5" fill="#263342" stroke="none"/><path d="M77 88L75 93 81 94M70 101Q80 106 90 101" fill="none" stroke="#9b6256" stroke-width="2"/>${a.accessory==='mustache'?`<path d="M68 98Q74 92 80 97Q86 92 92 98" stroke="${h}" fill="none" stroke-width="3"/>`:a.accessory==='rings'?'<circle cx="43" cy="91" r="5" fill="none" stroke="#e8b83f"/><circle cx="117" cy="91" r="5" fill="none" stroke="#e8b83f"/><path d="M85 91q5 5 0 7" fill="none" stroke="#e8b83f" stroke-width="2"/>':a.accessory==='headphones'?'<path d="M39 73V57Q39 16 80 16Q121 16 121 57V73" fill="none" stroke="#263342" stroke-width="7"/><rect x="32" y="65" width="13" height="27" rx="5" fill="#ffd84c"/><rect x="115" y="65" width="13" height="27" rx="5" fill="#ffd84c"/>':a.accessory==='glasses'?'<rect x="53" y="72" width="24" height="15" rx="4" fill="#263342"/><rect x="83" y="72" width="24" height="15" rx="4" fill="#263342"/><path d="M77 77H83"/>':''}</g></svg>`}function avatar(a,rear=false){let h=col(a.hair,'#49372c'),sk=col(a.skin,'#e9b99a'),sh=col(a.shirt,'#202f58'),eye=col(a.eye,'#263342');let hair={short:'M42 69Q33 25 80 25Q124 25 119 69L110 90H50Z',messy:'M39 70L30 43 48 39 42 25 65 31 80 15 94 29 119 23 115 40 130 47 120 86 105 98H54Z',long:'M38 64Q25 23 80 23Q130 23 126 65L137 151Q80 170 23 151Z',curly:'M40 83Q18 66 36 48Q25 25 52 26Q65 8 82 22Q104 9 114 32Q138 34 123 58Q139 81 116 98H48Z',wavy:'M39 70Q22 30 60 25Q102 8 123 44Q140 65 122 92Q142 115 121 140Q100 128 80 144Q58 128 35 140Q15 110 38 88Z',buzz:'M43 62Q45 31 80 31Q115 31 117 62L112 74H48Z',ponytail:'M40 75Q30 24 80 24Q130 24 120 75L109 96H50Z M75 76Q115 73 110 112L98 152 77 143 85 110Z',bun:'M42 70Q32 30 80 30Q128 30 118 70L110 94H50Z M62 32Q48 4 80 4Q112 4 98 32Z'}[a.style]||'';let acc={cap:'<path d="M39 59Q36 18 80 18Q124 18 124 59Z" fill="#365c87"/><path d="M39 59H120L137 66H70Z" fill="#243c60"/>',beanie:'<path d="M39 60Q33 13 80 13Q127 13 121 60Z" fill="#b54b65"/><rect x="39" y="51" width="82" height="15" rx="5" fill="#74344a"/>',headphones:'<path d="M39 76V55Q39 15 80 15Q121 15 121 55V76" fill="none" stroke="#263342" stroke-width="7"/><rect x="32" y="65" width="13" height="27" rx="5" fill="#ffd84c"/><rect x="115" y="65" width="13" height="27" rx="5" fill="#ffd84c"/>',rings:'<circle cx="42" cy="91" r="5" fill="none" stroke="#e8b83f"/><circle cx="118" cy="91" r="5" fill="none" stroke="#e8b83f"/>',necklace:'<path d="M60 112Q80 145 100 112" fill="none" stroke="#e8b83f" stroke-width="3"/>',glasses:'<path d="M39 75H49M111 75H121" stroke="#222" stroke-width="4"/>',sunglasses:'<path d="M39 75H49M111 75H121" stroke="#222" stroke-width="5"/>'}[a.accessory]||'';let outfit={hoodie:`<path d="M52 119Q80 100 108 119L100 145H60Z" fill="${sh}" stroke="#222638"/><path d="M67 126V151M93 126V151" stroke="#eee"/>`,jacket:'<path d="M80 120V180" stroke="#eee" stroke-width="3"/>',flannel:'<path d="M52 138H108M52 155H108M65 120V180M95 120V180" stroke="#fff" opacity=".35" stroke-width="5"/>',tank:`<path d="M42 123L57 118 62 155 48 158Z M118 123L103 118 98 155 112 158Z" fill="${sk}"/>`}[a.outfit]||'';if(rear)return `<svg viewBox="0 0 160 182" aria-label="Rear view character"><g stroke="#222638" stroke-width="3" stroke-linejoin="round"><path d="M42 125Q80 105 118 125L133 170H27Z" fill="${sh}"/><path d="M64 99V121H96V99" fill="${sk}"/><ellipse cx="80" cy="76" rx="39" ry="43" fill="${sk}"/><ellipse cx="42" cy="83" rx="7" ry="12" fill="${sk}"/><ellipse cx="118" cy="83" rx="7" ry="12" fill="${sk}"/><path d="${hair}" fill="${h}"/>${outfit}${acc}</g></svg>`;let base=avatarBase({...a,accessory:'none'}).replaceAll('fill="#263342" stroke="none"',`fill="${eye}" stroke="none"`);let extraHair=hair?`<path d="${hair}" fill="${h}" stroke="#222638" stroke-width="2"/>`:'';base=base.replace('<ellipse cx="80" cy="76"',extraHair+'<ellipse cx="80" cy="76"');let face=a.facial|| (a.accessory==='mustache'?'mustache':'none');let beard={mustache:`<path d="M68 98Q74 92 80 97Q86 92 92 98" stroke="${h}" fill="none" stroke-width="3"/>`,stubble:`<path d="M54 92Q80 126 106 92" stroke="${h}" opacity=".45" stroke-width="5" fill="none"/>`,goatee:`<path d="M73 103H87L80 116Z" fill="${h}"/>`,beard:`<path d="M50 87Q80 115 110 87Q105 122 80 124Q55 122 50 87Z" fill="${h}"/>`}[face]||'';let glasses=['glasses','sunglasses'].includes(a.accessory)?`<g stroke="#222" stroke-width="3" fill="${a.accessory==='sunglasses'?'#263342':'none'}"><rect x="53" y="72" width="24" height="15" rx="4"/><rect x="83" y="72" width="24" height="15" rx="4"/><path d="M77 77H83"/></g>`:'';return base.replace('</svg>',`${outfit}${acc}${beard}${glasses}</svg>`)}
+(()=>{const $=id=>document.getElementById(id), modes=[['discover','Music Discovery','Discover new music and expand your taste.'],...ttGames.filter(x=>x[0]!=='daily')], colors=['#2479bc','#ba692e','#218263','#8052a9','#b94052','#a18326','#a64491','#a67429'];let index=0;try{index=Math.max(0,modes.findIndex(m=>m[0]===localStorage.getItem('tlMode12')))}catch{};const defaults=[{hair:'#8b432e',skin:'#f0c4a6',shirt:'#a9c9e3',pants:'#34343e',shoes:'#f1eee5',style:'long',accessory:'rings'},{hair:'#49372c',skin:'#e9b99a',shirt:'#202f58',pants:'#555763',shoes:'#e7e9ef',style:'messy',accessory:'mustache'}];const key=()=> 'tlLocker12-'+activeProfileId;function read(){try{let a=JSON.parse(localStorage.getItem(key()));if(Array.isArray(a)&&a.length===2)return defaults.map((d,i)=>({...d,...a[i]}))}catch{}return defaults.map(d=>({...d}))}const col=(v,d)=>/^#[0-9a-f]{6}$/i.test(v)?v:d;function avatarBase(a){
+  const h=col(a.hair,'#49372c'),sk=col(a.skin,'#e9b99a'),sh=col(a.shirt,'#202f58'),p=col(a.pants,'#555763'),shoe=col(a.shoes,'#eeeeee');
+  return `<svg viewBox="0 0 160 300" role="img" aria-label="Custom cartoon character"><g stroke="#222638" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M49 173L42 250 36 275 67 277 80 205 92 277 124 275 116 249 111 173Z" fill="${p}"/>
+    <path d="M39 265Q25 274 28 285H70L69 268ZM93 268L92 285H134Q138 275 121 265Z" fill="${shoe}"/>
+    <path d="M33 280H69M94 280H132" fill="none" stroke="#777"/>
+    <path d="M47 114Q34 121 29 147L25 180Q28 191 40 184L49 153M113 114Q126 121 131 147L135 180Q132 191 120 184L111 153" fill="${sk}"/>
+    <path d="M62 104V118H98V104" fill="${sk}"/>
+    <path d="M62 112Q80 127 98 112L119 123 130 149 112 158 109 181Q80 192 51 181L48 158 30 149 41 123Z" fill="${sh}"/>
+    <path d="M65 145Q80 130 95 145L80 160Z" fill="#ffffff" opacity=".7" stroke="none"/>
+    <ellipse cx="80" cy="76" rx="39" ry="43" fill="${sk}"/>
+    <path d="M57 73L69 71M91 71L103 73" fill="none" stroke="${h}"/>
+    <ellipse cx="65" cy="80" rx="4" ry="5" fill="${col(a.eye,'#263342')}" stroke="none"/><ellipse cx="95" cy="80" rx="4" ry="5" fill="${col(a.eye,'#263342')}" stroke="none"/>
+    <path d="M77 88L75 93 81 94M70 101Q80 106 90 101" fill="none" stroke="#9b6256" stroke-width="2"/>
+  </g></svg>`;
+}
+function avatar(a,rear=false){
+  const h=col(a.hair,'#49372c'),sk=col(a.skin,'#e9b99a'),sh=col(a.shirt,'#202f58');
+  const hairCaps={
+    short:'M42 69Q33 25 80 25Q124 25 119 69L108 58Q99 47 91 51L80 43 68 54 55 49Z',
+    messy:'M43 68L30 43 48 39 42 25 65 31 80 15 94 29 119 23 115 40 130 47 119 69 107 57 94 62 80 48 66 61 54 53Z',
+    long:'M42 69Q33 25 80 25Q124 25 119 69L108 58Q99 47 91 51L80 43 68 54 55 49Z',
+    curly:'M42 75Q25 68 31 51Q22 35 42 29Q45 10 65 22Q79 7 91 21Q111 12 117 33Q139 38 126 58Q132 73 116 80L106 59 94 63 80 47 66 63 54 57Z',
+    wavy:'M42 70Q26 51 39 35Q52 17 70 25Q92 11 111 31Q132 47 119 70L107 59 94 62 80 47 66 61 54 54Z',
+    buzz:'M44 65Q46 31 80 31Q114 31 116 65L106 58H54Z',
+    ponytail:'M42 69Q33 25 80 25Q124 25 119 69L108 58Q99 47 91 51L80 43 68 54 55 49Z',
+    bun:'M42 69Q33 25 80 25Q124 25 119 69L108 58Q99 47 91 51L80 43 68 54 55 49Z'
+  };
+  const cap=hairCaps[a.style]||hairCaps.short;
+  const longBack=a.style==='long'?`<path d="M48 48Q33 66 36 111L39 157Q43 166 55 163L53 111Q51 78 65 56Z M112 48Q127 66 124 111L121 157Q117 166 105 163L107 111Q109 78 95 56Z" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
+  const pony=a.style==='ponytail'?`<path d="M108 57Q132 61 127 94Q124 119 105 143L91 137Q109 111 107 87Z" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
+  const bun=a.style==='bun'?`<ellipse cx="80" cy="22" rx="19" ry="16" fill="${h}" stroke="#222638" stroke-width="3"/>`:'';
+  const fringe=a.style==='buzz'?'':a.style==='messy'?`<path d="M43 59L59 50 68 60 80 46 92 60 106 49 118 63 111 70 98 64 89 71 79 59 68 72 57 64 49 71Z" fill="${h}" stroke="#222638" stroke-width="2"/>`:`<path d="M48 57Q62 39 80 43Q100 40 113 58L106 64Q96 55 88 59L78 51 66 63 57 58Z" fill="${h}" stroke="#222638" stroke-width="2"/>`;
+  const outfit={
+    hoodie:`<path d="M52 119Q80 100 108 119L100 145H60Z" fill="${sh}" stroke="#222638"/><path d="M67 126V151M93 126V151" stroke="#eee"/>`,
+    jacket:'<path d="M80 120V180" stroke="#eee" stroke-width="3"/>',
+    flannel:'<path d="M52 138H108M52 155H108M65 120V180M95 120V180" stroke="#fff" opacity=".35" stroke-width="5"/>',
+    tank:`<path d="M42 123L57 118 62 155 48 158Z M118 123L103 118 98 155 112 158Z" fill="${sk}"/>`
+  }[a.outfit]||'';
+  const accessories={
+    cap:'<path d="M39 59Q36 18 80 18Q124 18 124 59Z" fill="#365c87"/><path d="M39 59H120L137 66H70Z" fill="#243c60"/>',
+    beanie:'<path d="M39 60Q33 13 80 13Q127 13 121 60Z" fill="#b54b65"/><rect x="39" y="51" width="82" height="15" rx="5" fill="#74344a"/>',
+    headphones:'<path d="M39 76V55Q39 15 80 15Q121 15 121 55V76" fill="none" stroke="#263342" stroke-width="7"/><rect x="32" y="65" width="13" height="27" rx="5" fill="#ffd84c"/><rect x="115" y="65" width="13" height="27" rx="5" fill="#ffd84c"/>',
+    rings:'<circle cx="42" cy="91" r="5" fill="none" stroke="#e8b83f"/><circle cx="118" cy="91" r="5" fill="none" stroke="#e8b83f"/>',
+    necklace:'<path d="M60 112Q80 145 100 112" fill="none" stroke="#e8b83f" stroke-width="3"/>',
+    glasses:'<g fill="none" stroke="#222" stroke-width="3"><rect x="53" y="72" width="24" height="15" rx="4"/><rect x="83" y="72" width="24" height="15" rx="4"/><path d="M77 77H83"/></g>',
+    sunglasses:'<g fill="#263342" stroke="#222" stroke-width="3"><rect x="53" y="72" width="24" height="15" rx="4"/><rect x="83" y="72" width="24" height="15" rx="4"/><path d="M77 77H83"/></g>'
+  };
+  const acc=accessories[a.accessory]||'';
+  const face=a.facial||(a.accessory==='mustache'?'mustache':'none');
+  const beard={
+    mustache:`<path d="M68 98Q74 92 80 97Q86 92 92 98" stroke="${h}" fill="none" stroke-width="3"/>`,
+    stubble:`<path d="M54 92Q80 126 106 92" stroke="${h}" opacity=".45" stroke-width="5" fill="none"/>`,
+    goatee:`<path d="M73 103H87L80 116Z" fill="${h}"/>`,
+    beard:`<path d="M50 87Q80 115 110 87Q105 122 80 124Q55 122 50 87Z" fill="${h}"/>`
+  }[face]||'';
+  if(rear){
+    const rearHair=`${longBack}${pony}${bun}<path d="${cap}" fill="${h}" stroke="#222638" stroke-width="3"/>`;
+    return `<svg viewBox="0 0 160 182" aria-label="Rear view character"><g stroke="#222638" stroke-width="3" stroke-linejoin="round"><path d="M42 125Q80 105 118 125L133 170H27Z" fill="${sh}"/><path d="M64 99V121H96V99" fill="${sk}"/><ellipse cx="80" cy="76" rx="39" ry="43" fill="${sk}"/><ellipse cx="42" cy="83" rx="7" ry="12" fill="${sk}"/><ellipse cx="118" cy="83" rx="7" ry="12" fill="${sk}"/>${rearHair}${outfit}${acc}</g></svg>`;
+  }
+  let base=avatarBase(a);
+  base=base.replace('<path d="M49 173',`${longBack}${pony}${bun}<path d="M49 173`);
+  base=base.replace('<ellipse cx="80" cy="76"',`<path d="${cap}" fill="${h}" stroke="#222638" stroke-width="3"/><ellipse cx="80" cy="76"`);
+  base=base.replace('<path d="M57 73',`${fringe}<path d="M57 73`);
+  return base.replace('</svg>',`${outfit}${acc}${beard}</svg>`);
+}
 function carPaint(){try{return col(localStorage.getItem(key()+'-car'),'#df4358')}catch{return '#df4358'}}function render(){const quips=["Warning: may cause uncontrollable shoulder dancing.","Your ears called. They said ‘FINALLY.’","Caution: vibes may exceed the speed limit.","Press play. Blame the playlist later.","Side effects include legendary car concerts.","No thoughts. Just bangers.","Your next favourite song is hiding in here.","Prepare for a highly questionable dance move.","Turn it up. The neighbours love surprises.","Music so good your socks might leave.","Go on. Make your playlist proud.","Warning: spontaneous air-guitar expected.","This button has excellent taste. Probably.","Adventure first. Chores can wait.","May contain 100% certified earworms.","Your inner DJ is wearing sunglasses.","Let's find a tune worth losing your keys to.","Press play like nobody's judging your dance.","Buckle up. The shuffle goblin is driving.","Today's forecast: 100% chance of bops."];const quip=$('tlPlayQuip');if(quip)quip.textContent=quips[Math.floor(Math.random()*quips.length)];let a=read();$('tlAvatars').innerHTML=`<div class="tl-roadtrip"><svg class="garage141" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
 <defs>
  <linearGradient id="shopWall" x2="0" y2="1"><stop stop-color="#526477"/><stop offset=".52" stop-color="#344454"/><stop offset="1" stop-color="#202d39"/></linearGradient>
