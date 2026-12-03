@@ -2680,6 +2680,38 @@ main > section.section,
 }
 </style>
 
+
+<style id="tt-build-indicator-style">
+#tt-build-indicator{
+ position:fixed!important;z-index:1000001!important;left:10px!important;
+ bottom:calc(76px + env(safe-area-inset-bottom))!important;
+ display:flex!important;align-items:center!important;gap:7px!important;
+ max-width:calc(100vw - 20px)!important;padding:5px 9px!important;
+ border:1px solid rgba(125,190,230,.55)!important;border-radius:999px!important;
+ background:rgba(10,25,42,.88)!important;color:#eaf6ff!important;
+ box-shadow:0 3px 12px rgba(0,0,0,.2)!important;
+ font:800 9px/1.2 system-ui,sans-serif!important;letter-spacing:.045em!important;
+ pointer-events:none!important;backdrop-filter:blur(8px)!important;
+}
+#tt-build-indicator .tt-build-dot{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#5ee0a0;box-shadow:0 0 7px #5ee0a0}
+#tt-build-indicator .tt-build-loaded{opacity:.78;font-weight:700}
+@media(min-width:701px){#tt-build-indicator{left:14px!important;bottom:78px!important;font-size:10px!important}}
+</style>
+<script id="tt-build-indicator-script">
+(function(){
+ const buildLabel="DEC 3, 2026 · BUILD 15.8";
+ const el=document.createElement("div");
+ el.id="tt-build-indicator";
+ el.setAttribute("role","status");
+ el.setAttribute("aria-label","TuneTrail build and page load time");
+ const loaded=new Date();
+ const time=loaded.toLocaleTimeString([], {hour:"numeric",minute:"2-digit",second:"2-digit"});
+ el.innerHTML='<span class="tt-build-dot" aria-hidden="true"></span><span>'+buildLabel+'</span><span class="tt-build-loaded">· LOADED '+time+'</span>';
+ document.addEventListener("DOMContentLoaded",function(){document.body.appendChild(el);});
+ if(document.readyState!=="loading")document.body.appendChild(el);
+})();
+</script>
+
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
@@ -4602,6 +4634,64 @@ main > section.section.active {
   main > .section.active { padding-bottom:calc(24px + env(safe-area-inset-bottom))!important; }
 }
 </style>
+
+
+<style id="tt-build-158-home-scroll-and-layout">
+/* The garage's older theme rule was more specific and kept its content clipped. */
+:root[data-theme] main:has(#game-home.active){
+  overflow-x:hidden!important;overflow-y:auto!important;height:auto!important;
+  max-height:none!important;min-height:0!important;
+}
+:root[data-theme] #game-home.active{
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;flex:0 0 auto!important;
+}
+:root[data-theme] #game-home .tt-home{
+  height:auto!important;min-height:100%!important;max-height:none!important;
+  overflow:visible!important;box-sizing:border-box!important;
+  padding-bottom:calc(96px + env(safe-area-inset-bottom))!important;
+}
+#game-home.active{height:auto!important;min-height:100%!important;overflow:visible!important}
+#game-home .tt-home{height:auto!important;min-height:100%!important;overflow:visible!important}
+main{scroll-padding-bottom:110px}
+</style>
+<script id="tt-build-158-navigation-repair">
+(function(){
+ const nav=document.querySelector('.tt-bottom-nav');
+ if(!nav) return;
+ const tabs=['game-home','discover','game-arcade','duo','locker'];
+ function activate(tab){
+   document.querySelectorAll('main .section').forEach(section=>{
+     section.classList.toggle('active',section.id===tab);
+   });
+   nav.querySelectorAll('button[data-tt-tab]').forEach(button=>{
+     button.classList.toggle('active',button.dataset.ttTab===tab);
+   });
+   if(typeof window.render==='function') window.render();
+   if(tab==='daily-mix' && typeof window.generateDailyMix==='function') window.generateDailyMix();
+   if(tab==='duo' && window.duoRoomCode && typeof window.duoRefreshRoom==='function') window.duoRefreshRoom();
+   if(tab==='game-home') document.querySelector('main').scrollTop=0;
+ }
+ nav.addEventListener('click',function(event){
+   const button=event.target.closest('button[data-tt-tab]');
+   if(!button) return;
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   const tab=button.dataset.ttTab;
+   if(tab==='locker'){
+     const lockerButton=document.getElementById('tlLocker');
+     if(lockerButton) lockerButton.click();
+     const panel=document.getElementById('tlEdit');
+     const mount=document.getElementById('lockerCharacterMount');
+     if(panel&&mount){mount.append(panel);panel.hidden=false;panel.style.display='block';}
+   }
+   activate(tab);
+ },true);
+ const initial=document.querySelector('main .section.active');
+ const start=initial&&tabs.includes(initial.id)?initial.id:'game-home';
+ activate(start);
+})();
+</script>
 
 </body>
 
