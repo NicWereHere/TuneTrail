@@ -3412,9 +3412,21 @@ function avatar(a,rear=false){
     return `<svg viewBox="0 0 160 182" aria-label="Rear view character"><g stroke="#222638" stroke-width="3" stroke-linejoin="round"><path d="M42 125Q80 105 118 125L133 170H27Z" fill="${sh}"/><path d="M64 99V121H96V99" fill="${sk}"/><ellipse cx="80" cy="76" rx="39" ry="43" fill="${sk}"/><ellipse cx="42" cy="83" rx="7" ry="12" fill="${sk}"/><ellipse cx="118" cy="83" rx="7" ry="12" fill="${sk}"/>${rearHair}${outfit}${acc}</g></svg>`;
   }
   let base=avatarBase(a);
+  // Draw the front hair as ONE closed silhouette: crown, temples and hairline
+  // are a single continuous shape, rather than a cap plus a separate fringe.
+  const sideLength=a.style==='long'?`L119 148Q115 161 103 158L103 101`:a.style==='ponytail'?`L116 101`:a.style==='bun'?`L116 101`:`L115 101`;
+  const topShape=a.style==='messy'
+    ? `M41 83Q29 68 35 48L27 42 47 39 43 25 65 31 80 15 94 29 119 23 115 40 132 47Q130 68 119 84`
+    : a.style==='curly'
+    ? `M41 83Q25 72 31 53Q22 35 42 29Q45 10 65 22Q79 7 91 21Q111 12 117 33Q139 38 126 58Q132 73 119 83`
+    : a.style==='wavy'
+    ? `M41 83Q26 62 39 35Q52 17 70 25Q92 11 111 31Q132 47 119 83`
+    : a.style==='buzz'
+    ? `M42 83Q39 55 48 39Q61 26 80 27Q101 26 113 40Q121 57 118 83`
+    : `M41 83Q33 60 39 42Q48 23 80 23Q112 23 121 42Q127 61 119 83`;
+  const unifiedHair=`<path d="${topShape}${sideLength} Q111 88 104 66 Q96 59 88 66 Q80 57 72 66 Q63 59 55 66 L49 84 Q42 91 41 83Z" fill="${h}" stroke="#222638" stroke-width="3" stroke-linejoin="round"/>`;
   base=base.replace('<path d="M49 173',`${longBack}${pony}${bun}<path d="M49 173`);
-  base=base.replace('<ellipse cx="80" cy="76"',`<path d="${cap}" fill="${h}" stroke="#222638" stroke-width="3"/><ellipse cx="80" cy="76"`);
-  base=base.replace('<path d="M57 73',`${fringe}<path d="M57 73`);
+  base=base.replace('</g></svg>',`${unifiedHair}</g></svg>`);
   return base.replace('</svg>',`${outfit}${acc}${beard}</svg>`);
 }
 function carPaint(){try{return col(localStorage.getItem(key()+'-car'),'#df4358')}catch{return '#df4358'}}function render(){const quips=["Warning: may cause uncontrollable shoulder dancing.","Your ears called. They said ‘FINALLY.’","Caution: vibes may exceed the speed limit.","Press play. Blame the playlist later.","Side effects include legendary car concerts.","No thoughts. Just bangers.","Your next favourite song is hiding in here.","Prepare for a highly questionable dance move.","Turn it up. The neighbours love surprises.","Music so good your socks might leave.","Go on. Make your playlist proud.","Warning: spontaneous air-guitar expected.","This button has excellent taste. Probably.","Adventure first. Chores can wait.","May contain 100% certified earworms.","Your inner DJ is wearing sunglasses.","Let's find a tune worth losing your keys to.","Press play like nobody's judging your dance.","Buckle up. The shuffle goblin is driving.","Today's forecast: 100% chance of bops."];const quip=$('tlPlayQuip');if(quip)quip.textContent=quips[Math.floor(Math.random()*quips.length)];let a=read();$('tlAvatars').innerHTML=`<div class="tl-roadtrip"><svg class="garage141" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
