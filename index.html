@@ -4351,3 +4351,17 @@ el('labRun').onclick=()=>run(false);el('labAll').onclick=()=>run(true);el('labSt
 </body>
 
 </html>
+
+<style id="tt-levels-recent-xp-full-section">
+/* Recent XP is a normal full-width section at the bottom of Levels, never an inner scroll area. */
+#game-levels .tt-level-shell{height:auto!important;max-height:none!important;overflow:visible!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+#game-levels .tt-level-shell>h1{order:0!important}
+#game-levels .tt-level-shell #ttLevelCards{order:1!important}
+#game-levels .tt-level-shell>h2:not(.tt-recent-heading){order:2!important;margin-top:16px!important}
+#game-levels .tt-level-shell .tt-level-rewards{order:3!important}
+#game-levels .tt-level-shell .tt-recent-heading{order:4!important;margin:20px 0 0!important;padding:16px 0 0!important;border-top:2px solid #ffffff55!important;font-size:17px!important;letter-spacing:.1em!important}
+#game-levels .tt-level-shell #ttLevelRecent{order:5!important;display:grid!important;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))!important;gap:10px!important;width:100%!important;max-height:none!important;height:auto!important;overflow:visible!important;padding:0 0 8px!important}
+#game-levels #ttLevelRecent.tt-level-recent-compact>div{min-width:0!important;width:auto!important;padding:12px 14px!important;border-radius:13px!important;font-size:13px!important;line-height:1.4!important;opacity:1!important}
+#game-levels #ttLevelRecent.tt-level-recent-compact b{display:block!important;margin:5px 0 0!important;font-size:13px!important}
+@media(max-width:560px){#game-levels .tt-level-shell #ttLevelRecent{grid-template-columns:1fr!important}}
+</style>
