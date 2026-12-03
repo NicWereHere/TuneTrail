@@ -2477,6 +2477,97 @@ html[data-theme="dark"] *::-webkit-scrollbar-thumb,:root[data-theme="dark"] *::-
 #game-home .tt-billboard-name,#game-home .tt-billboard-tag{ text-overflow:clip!important; }
 </style>
 
+<style id="tt-colorful-game-tabs-v166">
+/* A playful arcade treatment for every non-home destination. */
+:root{--tt-pop-pink:#ff78b7;--tt-pop-yellow:#ffd65a;--tt-pop-blue:#63c8f2;--tt-pop-purple:#a88bff;--tt-pop-green:#73d7ad}
+.section-head{position:relative;padding:16px 18px 14px!important;margin:0 0 12px!important;border:2px solid #ffffffa8!important;border-radius:20px!important;overflow:hidden!important;box-shadow:0 7px 0 #17243812,0 12px 24px #17243810!important}
+.section-head:after{content:'✦  ♪  ★';position:absolute;right:14px;top:12px;font-size:clamp(24px,5vw,42px);letter-spacing:8px;opacity:.22;transform:rotate(-9deg);pointer-events:none}
+.section-head h1{font-size:clamp(26px,5vw,38px)!important;letter-spacing:.02em!important;text-shadow:0 2px 0 #ffffff55}
+.section-head .section-description{font-size:12px!important;max-width:75%;line-height:1.45}
+.section-head .hero-line{width:76px!important;height:7px!important;border-radius:99px!important;margin:10px 0 0!important;background:linear-gradient(90deg,var(--tt-pop-yellow),var(--tt-pop-pink),var(--tt-pop-blue))!important}
+#daily-mix .section-head{background:linear-gradient(115deg,#5d4bc1,#a35dc9 54%,#ef8bb7)!important;color:white!important}
+#daily-mix .section-head .section-description{color:#fff!important;opacity:.9}
+#daily-mix .daily-mix-intro{border:0!important;border-radius:22px!important;padding:20px!important;color:#fff!important;background:linear-gradient(135deg,#ff8b70,#f4b34c 55%,#f5d66b)!important;box-shadow:0 7px 0 #b9693d44,0 12px 25px #b9693d22!important}
+#daily-mix .daily-mix-kicker,#daily-mix .daily-mix-intro p,#daily-mix .daily-mix-date{color:#fff!important}
+#daily-mix .daily-mix-intro h2{font-size:26px!important;color:#fff!important}
+#daily-mix .daily-mix-tracks{gap:12px!important}
+#daily-mix .daily-mix-track{border:2px solid #ffffff!important;border-radius:18px!important;padding:12px!important;background:linear-gradient(145deg,#fff,#fff2f7)!important;box-shadow:0 5px 0 #e9c5dc!important;transition:transform .18s ease,box-shadow .18s ease}
+#daily-mix .daily-mix-track:nth-child(4n+2){background:linear-gradient(145deg,#fff,#eff8ff)!important;box-shadow:0 5px 0 #b9d9ec!important}
+#daily-mix .daily-mix-track:nth-child(4n+3){background:linear-gradient(145deg,#fff,#f2fff6)!important;box-shadow:0 5px 0 #b8dfc9!important}
+#daily-mix .daily-mix-art{width:62px;height:62px;border-radius:13px;box-shadow:0 3px 8px #17243822}
+#library .section-head{background:linear-gradient(115deg,#168c9b,#36bca8 55%,#a4d86d)!important;color:white!important}
+#library .section-head .section-description{color:#fff!important}
+#history{gap:12px!important;padding:3px 2px 20px!important}
+#history .history{position:relative;min-height:86px;margin:0!important;padding:14px!important;border:2px solid #fff!important;border-radius:18px!important;background:linear-gradient(140deg,#fff,#eafaff)!important;box-shadow:0 5px 0 #b7dce4,0 9px 18px #183b4a12!important;transition:transform .18s ease}
+#history .history:nth-child(4n+2){background:linear-gradient(140deg,#fff,#fff0f6)!important;box-shadow:0 5px 0 #edc3d7,0 9px 18px #4a183012!important}
+#history .history:nth-child(4n+3){background:linear-gradient(140deg,#fff,#f4f0ff)!important;box-shadow:0 5px 0 #d0c3ee,0 9px 18px #2a184a12!important}
+#history .history strong{font-size:12px!important;color:#20344b!important}
+#history .score{background:#fff0a9;color:#74500b!important;padding:6px 9px;border-radius:12px;font-family:'Righteous';box-shadow:0 2px 0 #e7c65d}
+#history .edit-rating{border:0!important;background:#3d9ed0!important;color:white!important;border-radius:10px!important}
+#duo .section-head{background:linear-gradient(115deg,#ed659e,#a56ce0 55%,#667de5)!important;color:white!important}
+#duo .section-head .section-description{color:white!important}
+#duo .duo-card{position:relative;overflow:hidden;padding:17px!important;margin:0 0 12px!important;border:2px solid #fff!important;border-radius:20px!important;background:linear-gradient(145deg,#fff,#f5edff)!important;box-shadow:0 6px 0 #d6c3ec,0 12px 20px #34205a12!important}
+#duo .duo-card:nth-child(3n+2){background:linear-gradient(145deg,#fff,#fff0f6)!important;box-shadow:0 6px 0 #edc5d8,0 12px 20px #5a203012!important}
+#duo .duo-card:nth-child(3n){background:linear-gradient(145deg,#fff,#eaf8ff)!important;box-shadow:0 6px 0 #bfdeef,0 12px 20px #203d5a12!important}
+#duo .duo-card h3{font-size:17px!important;color:#493a80!important;margin:0 0 8px!important}
+#duo .duo-card p{font-size:12px!important;line-height:1.55!important;color:#56647a!important}
+#duo .duo-input,#duo .duo-select{border:2px solid #d9c9f2!important;border-radius:12px!important;padding:12px!important;background:#fff!important}
+#duo .duo-code{background:linear-gradient(135deg,#fff0a9,#ffe0ef)!important;border:2px dashed #bd82c9!important;color:#7545a4!important;border-radius:16px!important}
+#settings .section-head{background:linear-gradient(115deg,#3476c8,#43a9d5 55%,#65cbb7)!important;color:white!important}
+#settings .section-head .section-description{color:white!important}
+#settings .settings-side-button{border:2px solid transparent!important;border-radius:14px!important;padding:12px 10px!important;background:#fff!important;box-shadow:0 3px 0 #d7e1ed!important;color:#52637a!important}
+#settings .settings-side-button.active{background:linear-gradient(110deg,#347dcc,#55b9d5)!important;color:#fff!important;border-color:#fff!important;box-shadow:0 4px 0 #235c9b!important}
+#settings .settings-panel-content.active{gap:12px!important}
+#settings .setting-card{border:2px solid #fff!important;border-radius:17px!important;padding:15px!important;background:linear-gradient(145deg,#fff,#edf7ff)!important;box-shadow:0 5px 0 #c7ddeb!important}
+#settings .setting-card:nth-of-type(2n){background:linear-gradient(145deg,#fff,#f5efff)!important;box-shadow:0 5px 0 #d9c9ef!important}
+#settings .setting-card strong{color:#294d76!important;font-size:13px!important}
+#settings .setting-card p{font-size:11px!important;line-height:1.5!important}
+#locker .tt-locker-wrap{border:3px solid #fff!important;border-radius:26px!important;background:linear-gradient(145deg,#fff7d9,#ffe5ef 52%,#e4f5ff)!important;box-shadow:0 8px 0 #d9c8df,0 16px 30px #17243818!important}
+#locker .tt-locker-kicker{color:#8b55b5!important}
+#locker .tt-locker-wrap h1{color:#513a80!important;font-size:clamp(34px,7vw,52px)!important}
+#locker .tt-locker-wrap>p{color:#5d6078!important;font-weight:600}
+#locker .tt-locker-note{padding:12px 14px!important;border-radius:14px!important;background:#fff9!important;color:#695080!important;font-weight:800!important}
+#game-levels .tt-level-shell{border:3px solid #fff!important;border-radius:24px!important;background:linear-gradient(145deg,#1b4f83,#4b459b 58%,#853f85)!important;box-shadow:0 8px 0 #162b4b66,0 16px 30px #17243824!important}
+#game-levels .tt-level-card{border:2px solid #ffe58a!important;border-radius:18px!important;background:linear-gradient(145deg,#315e8b,#554b9b)!important;box-shadow:0 5px 0 #172e55!important}
+#game-levels .tt-level-card:nth-child(2n){background:linear-gradient(145deg,#8a4d86,#51458f)!important}
+#game-levels .tt-level-rewards span,#game-levels #ttLevelRecent div{border:1px solid #ffffff55!important;border-radius:13px!important;background:linear-gradient(135deg,#345d8b,#4d4b8c)!important}
+#game-arcade .tt-shell{border:3px solid #fff!important;border-radius:24px!important;background:radial-gradient(circle at 90% 0%,#6c55b6 0,transparent 32%),linear-gradient(145deg,#102e50,#1b496b 58%,#342c69)!important;box-shadow:0 8px 0 #10243c66,0 16px 30px #17243824!important}
+#game-arcade .tt-top h1{color:#ffe27a!important;text-shadow:0 3px 0 #8b5b24}
+#game-arcade #ttQuestProgressBoard{border:2px solid #fff!important;border-radius:19px!important;background:linear-gradient(135deg,#1a5675,#42458b 65%,#79458c)!important;box-shadow:0 6px 0 #10243c!important}
+#game-arcade #ttQuestProgressCards .quest125{border:2px solid #ffffff66!important;border-radius:15px!important;background:linear-gradient(145deg,#294d73,#453d79)!important;padding:12px!important;box-shadow:0 4px 0 #10243c!important}
+#game-arcade #ttGame [data-game]{border:2px solid #ffffff66!important;border-radius:17px!important;box-shadow:0 5px 0 #10243c!important}
+#game-arcade #ttGame [data-game]:nth-child(4n+2){filter:hue-rotate(25deg)}
+/* Gentle game-like motion without making controls harder to use. */
+@media(hover:hover){#history .history:hover,#daily-mix .daily-mix-track:hover,#duo .duo-card:hover{transform:translateY(-2px)} }
+@media(max-width:600px){
+ .section-head{padding:14px 15px 12px!important;border-radius:17px!important}
+ .section-head .section-description{max-width:82%}
+ #daily-mix .daily-mix-tracks{grid-template-columns:1fr!important}
+ #history{grid-template-columns:1fr!important}
+ #duoRoomPanel,#duoConnectedPanel{grid-template-columns:1fr!important}
+ #settings .settings-layout{grid-template-columns:1fr!important;gap:9px!important;overflow:visible!important}
+ #settings .settings-sidebar{display:flex!important;flex-direction:row!important;overflow-x:auto!important;padding:2px 2px 8px!important}
+ #settings .settings-side-button{flex:0 0 auto!important;width:auto!important;white-space:nowrap!important}
+ #settings .settings-panel-content.active{grid-template-columns:1fr!important}
+ #game-levels #ttLevelCards{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){#history .history,#daily-mix .daily-mix-track,#duo .duo-card{transition:none!important}}
+</style>
+
+
+<style id="tt-colorful-tab-navigation-v166">
+:root[data-theme] .tl-global .tl-tabs button{border:2px solid #ffffff55!important;border-radius:11px!important;padding:9px 12px!important;box-shadow:0 3px 0 #071a32!important;font-weight:900!important;transition:transform .16s ease,filter .16s ease!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+1){background:linear-gradient(135deg,#ffd95f,#ffad42)!important;color:#49320c!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+2){background:linear-gradient(135deg,#ff8fb9,#ec5d98)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+3){background:linear-gradient(135deg,#68c9f3,#438edc)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+4){background:linear-gradient(135deg,#a98bf2,#7655c9)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+5){background:linear-gradient(135deg,#8bdd9e,#40ad82)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+6){background:linear-gradient(135deg,#ff9c73,#e66a55)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n+7){background:linear-gradient(135deg,#6bc9cb,#32969f)!important}
+:root[data-theme] .tl-global .tl-tabs button:nth-child(8n){background:linear-gradient(135deg,#f0a1e7,#b46ed4)!important}
+@media(hover:hover){:root[data-theme] .tl-global .tl-tabs button:hover{transform:translateY(-2px)!important;filter:brightness(1.08)}}
+@media(max-width:700px){:root[data-theme] .tl-global .tl-tabs button{flex:0 0 auto!important;padding:8px 11px!important}}
+</style>
 </head>
 
 <body><div id="ttWorld" aria-hidden="true"><div class="ttSky"></div><div class="ttCelestial"></div><div class="ttStars"></div><div class="ttCloud c1"></div><div class="ttCloud c2"></div><div class="ttCloud c3"></div><div class="ttPetals"></div></div>
